@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aftabchandiotechnicalservices.ae/sitemap.xml
+Sitemap: https://aftabchandiotecnicalservices.ae/sitemap.xml
