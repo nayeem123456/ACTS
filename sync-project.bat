@@ -31,6 +31,7 @@ if not defined REMOTE (
 for /f "delims=" %%B in ('git branch --show-current 2^>nul') do set "BRANCH=%%B"
 if not defined BRANCH set "BRANCH=main"
 
+echo Target Repository: %REMOTE%
 echo Checking GitHub for updates (%BRANCH%)...
 git fetch origin %BRANCH%
 if errorlevel 1 (

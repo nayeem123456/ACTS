@@ -177,8 +177,8 @@ Ensure you have the following installed:
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/sayeemraza234/ACTS-House-Renovation.git
-   cd ACTS-House-Renovation
+   git clone https://github.com/nayeem123456/ACTS.git
+   cd ACTS
    ```
 
 2. **Install dependencies**:
