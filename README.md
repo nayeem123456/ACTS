@@ -12,7 +12,7 @@
 
 **A high-performance, bilingual web platform for ACTS (Aftab Chandio Technical Services & Landscape Gardening LLC) — premier UAE contractor delivering turnkey villa renovation, refurbishment, MEP engineering, swimming pools, landscaping, and technical fit-out solutions.**
 
-[Explore Live Demo](http://localhost:5173/) • [Key Features](#-key-features) • [Screenshots](#-screenshots) • [Getting Started](#-getting-started) • [Tech Stack](#-technology-stack)
+[Visit the live website](https://aftabchandiotecnicalservices.ae/) • [Key Features](#-key-features) • [Screenshots](#-screenshots) • [Getting Started](#-getting-started) • [Tech Stack](#-technology-stack)
 
 </div>
 
