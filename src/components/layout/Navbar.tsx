@@ -5,6 +5,8 @@ import { Sun, Moon, Search, ChevronDown, X } from 'lucide-react'
 import { useTheme } from '../../hooks/useTheme'
 import { useScrolled } from '../../hooks/useScrolled'
 import { serviceCategories } from '../../data/services'
+import { setPreferredLanguage } from '../../i18n'
+import { villaLanguageForPath, villaPaths } from '../../config/villaLocale'
 import { searchContent, SearchResult } from '../../utils/searchIndex'
 
 interface NavbarProps {
@@ -18,6 +20,9 @@ export function Navbar({ onOpenRFQ }: NavbarProps) {
   const { theme, toggleTheme } = useTheme()
   const scrolled = useScrolled(50)
   const location = useLocation()
+  const pilotLanguage = villaLanguageForPath(location.pathname)
+  const alternateLanguage = pilotLanguage === 'ar' ? 'en' : 'ar'
+  const languageLabel = alternateLanguage === 'ar' ? 'العربية' : 'English'
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -31,7 +36,7 @@ export function Navbar({ onOpenRFQ }: NavbarProps) {
   // Toggle Language
   const toggleLanguage = () => {
     const nextLang = currentLang === 'en' ? 'ar' : 'en'
-    i18n.changeLanguage(nextLang)
+    setPreferredLanguage(nextLang)
   }
 
   // Close menus on route change
@@ -272,15 +277,17 @@ export function Navbar({ onOpenRFQ }: NavbarProps) {
           </button>
 
           {/* Language Switcher */}
-          <button
-            type="button"
-            className="nav-control-btn lang-btn"
-            onClick={toggleLanguage}
-            aria-label="Toggle language between English and Arabic"
-            title={isArabic ? 'English' : 'العربية'}
-          >
-            {isArabic ? 'EN' : 'عربي'}
-          </button>
+          {pilotLanguage ? (
+            <Link to={villaPaths[alternateLanguage]} className="nav-control-btn lang-btn"
+              hrefLang={alternateLanguage} lang={alternateLanguage} aria-label={languageLabel} title={languageLabel}>
+              {alternateLanguage === 'en' ? 'EN' : 'عربي'}
+            </Link>
+          ) : (
+            <button type="button" className="nav-control-btn lang-btn" onClick={toggleLanguage}
+              aria-label="Toggle language between English and Arabic" title={isArabic ? 'English' : 'العربية'}>
+              {isArabic ? 'EN' : 'عربي'}
+            </button>
+          )}
 
           {/* Quote Button (Desktop) */}
           {onOpenRFQ && (
@@ -425,14 +432,18 @@ export function Navbar({ onOpenRFQ }: NavbarProps) {
               <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
 
-            <button
-              type="button"
-              className="btn btn--ghost btn--sm"
-              onClick={toggleLanguage}
-              style={{ flex: 1, justifyContent: 'center' }}
-            >
-              <span>{isArabic ? 'English' : 'العربية'}</span>
-            </button>
+            {pilotLanguage ? (
+              <Link to={villaPaths[alternateLanguage]} className="btn btn--ghost btn--sm"
+                hrefLang={alternateLanguage} lang={alternateLanguage}
+                style={{ flex: 1, justifyContent: 'center' }}>
+                {languageLabel}
+              </Link>
+            ) : (
+              <button type="button" className="btn btn--ghost btn--sm" onClick={toggleLanguage}
+                style={{ flex: 1, justifyContent: 'center' }}>
+                <span>{isArabic ? 'English' : 'العربية'}</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

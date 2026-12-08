@@ -22,10 +22,12 @@ import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
 import { siteConfig, toAbsoluteUrl } from '../config/site'
+import { villaPaths, villaSlug } from '../config/villaLocale'
 import { JsonLd } from '../components/ui/JsonLd'
 
-export function ServiceDetail() {
-  const { slug } = useParams<{ slug: string }>()
+export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
+  const params = useParams<{ slug: string }>()
+  const slug = pilotSlug ?? params.slug
   const { t, i18n } = useTranslation()
   const isArabic = i18n.language === 'ar'
 
@@ -83,12 +85,16 @@ export function ServiceDetail() {
   }
 
   const isRenovation = service.slug.includes('renovat')
+  const isVillaPilot = service.slug === villaSlug
+  const canonicalPath = isVillaPilot
+    ? pilotSlug ? villaPaths.ar : villaPaths.en
+    : `/services/${service.slug}`
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: title,
     description: intro,
-    url: toAbsoluteUrl(`/services/${service.slug}`),
+    url: toAbsoluteUrl(canonicalPath),
     provider: {
       '@type': 'Organization',
       name: siteConfig.companyName,
@@ -102,7 +108,8 @@ export function ServiceDetail() {
       <SEOHead
         title={dubaiSeo ? title : serviceData.pageTitle || `${title} — ACTS UAE`}
         description={dubaiSeo?.description || serviceData.metaDescription || intro}
-        canonicalUrl={`/services/${service.slug}`}
+        canonicalUrl={canonicalPath}
+        alternateLocales={isVillaPilot ? villaPaths : undefined}
       />
 
       {/* Hero Header */}

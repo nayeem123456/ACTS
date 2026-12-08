@@ -8,7 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const domain = (process.env.VITE_SITE_DOMAIN || 'https://aftabchandiotecnicalservices.ae').replace(/\/+$/, '')
 const servicesSource = readFileSync(resolve(root, 'src/data/services.ts'), 'utf8')
 const serviceSlugs = [...servicesSource.matchAll(/slug:\s*'([^']+)'/g)].map((match) => match[1])
-const routes = ['/', '/about', '/services', ...serviceSlugs.map((slug) => `/services/${slug}`), '/projects', '/contact']
+const routes = ['/', '/about', '/services', ...serviceSlugs.map((slug) => `/services/${slug}`), '/projects', '/contact', '/ar/services/villa-renovation-refurbishment']
 const uniqueRoutes = [...new Set(routes)]
 const lastmod = new Date().toISOString().slice(0, 10)
 

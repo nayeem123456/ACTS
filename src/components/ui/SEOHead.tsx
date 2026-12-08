@@ -6,6 +6,7 @@ interface SEOHeadProps {
   title?: string
   description?: string
   canonicalUrl?: string
+  alternateLocales?: Readonly<Record<'en' | 'ar', string>>
   ogImage?: string
   ogType?: string
   robots?: string
@@ -16,6 +17,7 @@ export function SEOHead({
   title,
   description,
   canonicalUrl,
+  alternateLocales,
   ogImage = '/hero-uae-skyline.jpg',
   ogType = 'website',
   robots = 'index,follow',
@@ -73,6 +75,19 @@ export function SEOHead({
       canonicalLink.setAttribute('href', absoluteCanonicalUrl)
     }
 
+    // Keep alternate locale links scoped to the villa pilot pair.
+    document.head.querySelectorAll('link[data-acts-locale-alternate]').forEach((tag) => tag.remove())
+    if (alternateLocales && !robots.includes('noindex')) {
+      for (const [hreflang, path] of Object.entries(alternateLocales)) {
+        const link = document.createElement('link')
+        link.rel = 'alternate'
+        link.hreflang = hreflang
+        link.href = toAbsoluteUrl(path)
+        link.dataset.actsLocaleAlternate = 'true'
+        document.head.appendChild(link)
+      }
+    }
+
     // 5. JSON-LD
     const existingJsonLd = document.head.querySelector('script[data-seo-json-ld="true"]')
     existingJsonLd?.remove()
@@ -83,7 +98,7 @@ export function SEOHead({
       jsonLd.textContent = JSON.stringify(structuredData)
       document.head.appendChild(jsonLd)
     }
-  }, [title, description, canonicalUrl, ogImage, ogType, robots, structuredData, currentLang])
+  }, [title, description, canonicalUrl, alternateLocales, ogImage, ogType, robots, structuredData, currentLang])
 
   return null
 }

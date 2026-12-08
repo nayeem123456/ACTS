@@ -2,13 +2,30 @@ import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import en from './locales/en'
 import ar from './locales/ar'
+import { villaLanguageForPath, type VillaLanguage } from '../config/villaLocale'
 
 const STORAGE_KEY = 'acts-lang'
 
-const savedLang =
-  typeof window !== 'undefined'
-    ? localStorage.getItem(STORAGE_KEY) || 'en'
-    : 'en'
+export function getPreferredLanguage(): VillaLanguage {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === 'ar' ? 'ar' : 'en'
+  } catch {
+    return 'en'
+  }
+}
+
+export function setPreferredLanguage(lang: VillaLanguage) {
+  try {
+    localStorage.setItem(STORAGE_KEY, lang)
+  } catch {
+    // Local storage is optional; the visible switch still works.
+  }
+  void i18n.changeLanguage(lang)
+}
+
+const savedLang = typeof window !== 'undefined'
+  ? villaLanguageForPath(window.location.pathname) ?? getPreferredLanguage()
+  : 'en'
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -23,11 +40,6 @@ i18n.use(initReactI18next).init({
 })
 
 i18n.on('languageChanged', (lang) => {
-  try {
-    localStorage.setItem(STORAGE_KEY, lang)
-  } catch {
-    // localStorage unavailable — graceful fallback
-  }
   const html = document.documentElement
   html.lang = lang
   html.dir = lang === 'ar' ? 'rtl' : 'ltr'
