@@ -17,6 +17,7 @@ import { SEOHead } from '../components/ui/SEOHead'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { NotFound } from './NotFound'
 import { getServiceBySlug, allServices, getServiceImage } from '../data/services'
+import { dubaiServiceSeo } from '../data/dubaiServiceSeo'
 import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
@@ -45,8 +46,11 @@ export function ServiceDetail() {
   const serviceKey = service.nameKey.split('.')[1]
   const serviceData = (i18n.getResourceBundle(i18n.language, 'translation')?.services || {})[serviceKey] || {}
 
-  const title = serviceData.name || t(service.nameKey)
-  const intro = serviceData.intro || serviceData.description || t(service.descriptionKey)
+  const dubaiSeo = Object.prototype.hasOwnProperty.call(dubaiServiceSeo, service.slug)
+    ? dubaiServiceSeo[service.slug][isArabic ? 'ar' : 'en']
+    : undefined
+  const title = dubaiSeo?.heading || serviceData.name || t(service.nameKey)
+  const intro = dubaiSeo?.description || serviceData.intro || serviceData.description || t(service.descriptionKey)
   const body = serviceData.body || ''
   const workTypes: string[] = serviceData.workTypes || []
   const benefits: string[] = serviceData.benefits || []
@@ -96,8 +100,8 @@ export function ServiceDetail() {
     <>
       <JsonLd data={serviceSchema} />
       <SEOHead
-        title={serviceData.pageTitle || `${title} — ACTS UAE`}
-        description={serviceData.metaDescription || intro}
+        title={dubaiSeo ? title : serviceData.pageTitle || `${title} — ACTS UAE`}
+        description={dubaiSeo?.description || serviceData.metaDescription || intro}
         canonicalUrl={`/services/${service.slug}`}
       />
 
@@ -152,12 +156,17 @@ export function ServiceDetail() {
                 className="btn btn--primary btn--lg"
                 onClick={() => setRfqOpen(true)}
               >
-                <span>{isArabic ? 'طلب استشارة فورية لهذه الخدمة' : 'Request Consultation For This Service'}</span>
+                <span>{dubaiSeo ? (isArabic ? 'اطلب عرض سعر' : 'Request a Quote') : (isArabic ? 'طلب استشارة فورية لهذه الخدمة' : 'Request Consultation For This Service')}</span>
                 <ArrowRight size={18} />
               </button>
               <Link to="/services" className="btn btn--outline btn--lg">
                 <span>{t('common.backToServices')}</span>
               </Link>
+              {dubaiSeo && (
+                <p style={{ flexBasis: '100%', color: 'var(--text-secondary)', maxWidth: '42rem' }}>
+                  {dubaiSeo.quoteHelp}
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -365,7 +374,7 @@ export function ServiceDetail() {
       <RFQModal
         isOpen={rfqOpen}
         onClose={() => setRfqOpen(false)}
-        initialData={{ serviceType: service.slug }}
+        initialData={{ serviceType: service.slug, serviceLabel: dubaiSeo ? title : undefined }}
       />
     </>
   )

@@ -2898,3 +2898,20 @@ video {
       transition: none;
     }
   }
+
+/* Allow long service text and grid children to shrink on narrow phones. */
+@media (max-width: 480px) {
+  .service-detail__layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow-wrap: anywhere;
+  }
+  .service-detail__layout > div {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .service-detail__layout .related-service-link > span {
+    min-width: 0;
+    white-space: normal !important;
+  }
+}

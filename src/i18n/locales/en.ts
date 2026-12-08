@@ -32,7 +32,7 @@ const en = {
     renovationSubtitle: 'Our Primary Service',
     renovationText:
       'From villa transformations to full interior refurbishments, ACTS manages every aspect of your renovation and refurbishment project — civil works, finishing, MEP coordination, and landscaping — with clear communication, smooth and better finish, and quality execution.',
-    renovationCta: 'Explore Renovation Services',
+    renovationCta: 'Explore Villa Renovation in Dubai',
     featuredProjectsTitle: 'Project Highlights',
     featuredProjectsNote:
       '[PENDING — Use actual ACTS project photos. Current images are from the client-supplied media library and have not yet been verified or captioned by the client.]',

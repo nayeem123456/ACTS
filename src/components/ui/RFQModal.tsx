@@ -8,6 +8,7 @@ interface RFQModalProps {
   onClose: () => void
   initialData?: {
     serviceType?: string
+    serviceLabel?: string
     propertyType?: string
     area?: number
     estimatedRange?: string
@@ -34,7 +35,11 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
   const waText = encodeURIComponent(
     initialData?.estimatedRange
       ? `Hello ACTS, I am inquiring about ${initialData.serviceType || 'a project'} (${initialData.propertyType || 'Villa'}, ~${initialData.area || 0} sq ft). Estimated budget: ${initialData.estimatedRange}.`
-      : `Hello ACTS, I would like to inquire about your renovation and technical contracting services in the UAE.`
+      : initialData?.serviceLabel
+        ? isArabic
+          ? `مرحبًا، أود طلب عرض سعر لخدمة: ${initialData.serviceLabel}.`
+          : `Hello ACTS, I would like to request a quote for: ${initialData.serviceLabel}.`
+        : `Hello ACTS, I would like to inquire about your renovation and technical contracting services in the UAE.`
   )
   const waUrl = `${siteConfig.whatsappLink}?text=${waText}`
 
@@ -62,7 +67,11 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
           background: 'var(--bg-surface)',
           border: '1px solid var(--border-subtle)',
           borderRadius: '16px',
-          padding: '2rem',
+          padding: 'clamp(1rem, 5vw, 2rem)',
+          maxHeight: 'calc(100dvh - 2.5rem)',
+          overflowY: 'auto',
+          minWidth: 0,
+          overflowWrap: 'anywhere',
           boxShadow: '0 24px 70px rgba(0,0,0,0.6)',
           position: 'relative',
         }}
@@ -128,7 +137,9 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '1rem 1.25rem',
+              padding: 'clamp(0.65rem, 3vw, 1rem)',
+              gap: '0.5rem',
+              minWidth: 0,
               borderRadius: '12px',
               background: 'linear-gradient(135deg, rgba(37, 211, 102, 0.15) 0%, rgba(37, 211, 102, 0.05) 100%)',
               border: '1px solid rgba(37, 211, 102, 0.4)',
@@ -137,7 +148,7 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
               transition: 'all 0.2s ease',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(0.55rem, 2.5vw, 1rem)', minWidth: 0 }}>
               <div
                 style={{
                   width: '44px',
@@ -172,7 +183,9 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '1rem 1.25rem',
+              padding: 'clamp(0.65rem, 3vw, 1rem)',
+              gap: '0.5rem',
+              minWidth: 0,
               borderRadius: '12px',
               background: 'rgba(212, 160, 23, 0.08)',
               border: '1px solid rgba(212, 160, 23, 0.3)',
@@ -181,7 +194,7 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
               transition: 'all 0.2s ease',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(0.55rem, 2.5vw, 1rem)', minWidth: 0 }}>
               <div
                 style={{
                   width: '44px',
@@ -216,7 +229,9 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '1rem 1.25rem',
+              padding: 'clamp(0.65rem, 3vw, 1rem)',
+              gap: '0.5rem',
+              minWidth: 0,
               borderRadius: '12px',
               background: 'rgba(99, 102, 241, 0.08)',
               border: '1px solid rgba(99, 102, 241, 0.3)',
@@ -225,7 +240,7 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
               transition: 'all 0.2s ease',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(0.55rem, 2.5vw, 1rem)', minWidth: 0 }}>
               <div
                 style={{
                   width: '44px',
