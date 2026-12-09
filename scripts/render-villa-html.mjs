@@ -87,6 +87,7 @@ const metadataServices = [
   ['renovation-refurbishment', 'generalRenovation'],
   ['annual-maintenance', 'annualMaintenance'],
   ['pest-control', 'pestControl'],
+  ['floor-wall-tiling', 'floorWallTiling'],
 ]
 for (const [slug, translationKey] of metadataServices) {
   const { pageTitle, metaDescription } = en.services[translationKey]

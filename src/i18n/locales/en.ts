@@ -357,13 +357,13 @@ const en = {
       name: 'Floor & Wall Tiling',
       description:
         'Professional floor and wall tiling installation for UAE residential and commercial interiors and exteriors.',
-      pageTitle: 'Floor & Wall Tiling — ACTS UAE',
+      pageTitle: 'Floor & Wall Tiling in Dubai',
       metaDescription:
-        'ACTS provides expert floor and wall tiling services for UAE homes and commercial spaces, covering all tile types and formats.',
+        'ACTS installs floor and wall tiles in Dubai for homes and commercial spaces, including ceramic and porcelain for bathrooms, kitchens and outdoor areas.',
       intro:
-        'Quality tiling is a key element of any renovation or fit-out. We install floor and wall tiles across all interior and exterior applications.',
+        'Planning a bathroom renovation, kitchen fit-out or outdoor upgrade in Dubai? ACTS installs floor and wall tiles for homes and commercial spaces.',
       body:
-        'We work with all tile types — ceramic, porcelain, marble, natural stone, and mosaic — for floors, walls, bathrooms, kitchens, pool surrounds, and outdoor areas. Layout, grouting, and finishing are carried out to a high standard.',
+        'We work with all tile types — ceramic, porcelain, marble, natural stone, and mosaic — for floors, walls, bathrooms, kitchens, pool surrounds, and outdoor areas. For a quote, tell us the area in square metres, where the tiles will go, which tiles you want to use, and whether old tiles need removing. Photos help us understand the job.',
       workTypes: [
         'Floor tiling',
         'Wall tiling',
