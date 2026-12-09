@@ -2,7 +2,7 @@ import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import en from './locales/en'
 import ar from './locales/ar'
-import { villaLanguageForPath, type VillaLanguage } from '../config/villaLocale'
+import { serviceLocaleForPath, type VillaLanguage } from '../config/villaLocale'
 
 const STORAGE_KEY = 'acts-lang'
 
@@ -24,7 +24,7 @@ export function setPreferredLanguage(lang: VillaLanguage) {
 }
 
 const savedLang = typeof window !== 'undefined'
-  ? villaLanguageForPath(window.location.pathname) ?? getPreferredLanguage()
+  ? serviceLocaleForPath(window.location.pathname)?.lang ?? getPreferredLanguage()
   : 'en'
 
 i18n.use(initReactI18next).init({

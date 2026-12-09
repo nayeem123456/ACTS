@@ -6,7 +6,7 @@ import { useTheme } from '../../hooks/useTheme'
 import { useScrolled } from '../../hooks/useScrolled'
 import { serviceCategories } from '../../data/services'
 import { setPreferredLanguage } from '../../i18n'
-import { villaLanguageForPath, villaPaths } from '../../config/villaLocale'
+import { serviceLocaleForPath } from '../../config/villaLocale'
 import { searchContent, SearchResult } from '../../utils/searchIndex'
 
 interface NavbarProps {
@@ -20,8 +20,8 @@ export function Navbar({ onOpenRFQ }: NavbarProps) {
   const { theme, toggleTheme } = useTheme()
   const scrolled = useScrolled(50)
   const location = useLocation()
-  const pilotLanguage = villaLanguageForPath(location.pathname)
-  const alternateLanguage = pilotLanguage === 'ar' ? 'en' : 'ar'
+  const serviceLocale = serviceLocaleForPath(location.pathname)
+  const alternateLanguage = serviceLocale?.lang === 'ar' ? 'en' : 'ar'
   const languageLabel = alternateLanguage === 'ar' ? 'العربية' : 'English'
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -277,8 +277,8 @@ export function Navbar({ onOpenRFQ }: NavbarProps) {
           </button>
 
           {/* Language Switcher */}
-          {pilotLanguage ? (
-            <Link to={villaPaths[alternateLanguage]} className="nav-control-btn lang-btn"
+          {serviceLocale ? (
+            <Link to={serviceLocale.paths[alternateLanguage]} className="nav-control-btn lang-btn"
               hrefLang={alternateLanguage} lang={alternateLanguage} aria-label={languageLabel} title={languageLabel}>
               {alternateLanguage === 'en' ? 'EN' : 'عربي'}
             </Link>
@@ -432,8 +432,8 @@ export function Navbar({ onOpenRFQ }: NavbarProps) {
               <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
 
-            {pilotLanguage ? (
-              <Link to={villaPaths[alternateLanguage]} className="btn btn--ghost btn--sm"
+            {serviceLocale ? (
+              <Link to={serviceLocale.paths[alternateLanguage]} className="btn btn--ghost btn--sm"
                 hrefLang={alternateLanguage} lang={alternateLanguage}
                 style={{ flex: 1, justifyContent: 'center' }}>
                 {languageLabel}

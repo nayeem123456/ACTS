@@ -12,7 +12,7 @@ const loadSourceData = async (file) => {
   const { outputText } = ts.transpileModule(input, { compilerOptions: { module: ts.ModuleKind.ESNext } })
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 }
-const { villaPaths, villaSlug } = await loadSourceData('src/config/villaLocale.ts')
+const { localizedServiceRoutes, poolSlug, villaSlug } = await loadSourceData('src/config/villaLocale.ts')
 const { dubaiServiceSeo, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
 
 const { serviceCategories, getServiceBySlug } = await loadSourceData('src/data/services.ts')
@@ -26,8 +26,9 @@ function replace(html, pattern, replacement) {
   return html.replace(pattern, () => replacement)
 }
 
-const localeRoutes = Object.entries(villaPaths).map(([lang, path]) => ({ lang, path, slug: villaSlug }))
-const englishPriorityRoutes = ['landscaping', 'swimming-pool-construction'].map((slug) => ({
+const localeRoutes = localizedServiceRoutes.flatMap(({ slug, paths }) =>
+  Object.entries(paths).map(([lang, path]) => ({ lang, path, slug, paths })))
+const englishPriorityRoutes = ['landscaping'].map((slug) => ({
   lang: 'en', path: `/services/${slug}`, slug,
 }))
 
@@ -39,7 +40,7 @@ const technicalRoutes = Object.keys(technicalServices).map((slug) => ({
   lang: 'en', path: `/services/${slug}`, slug,
 }))
 
-for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes, ...technicalRoutes]) {
+for (const { lang, path, slug, paths } of [...localeRoutes, ...englishPriorityRoutes, ...technicalRoutes]) {
   const isVilla = slug === villaSlug
   const other = lang === 'ar' ? 'en' : 'ar'
   const dir = lang === 'ar' ? 'rtl' : 'ltr'
@@ -56,10 +57,11 @@ for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes, .
   }
   const schemaScript = `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
   // React replaces the fallback root with its own Service JSON-LD on startup.
-  const languageNav = isVilla ? `<nav aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a data-villa-switch href="${villaPaths[other]}" hreflang="${other}" lang="${other}">${other === 'ar' ? 'العربية' : 'English'}</a></nav>` : ''
-  const relatedNav = isVilla ? '' : technicalServices[slug]
+  const languageNav = paths ? `<nav${isVilla ? '' : ' style="min-height:44px;margin-bottom:12px"'} aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a data-${isVilla ? 'villa' : 'pool'}-switch href="${paths[other]}" hreflang="${other}" lang="${other}">${other === 'ar' ? 'العربية' : 'English'}</a></nav>` : ''
+  const relatedNav = isVilla ? '' : slug === poolSlug && lang === 'ar'
+    ? '<nav aria-label="خدمات ذات صلة"><ul><li><a href="/ar/services/villa-renovation-refurbishment">تجديد الفلل في دبي</a></li></ul></nav>' : technicalServices[slug]
     ? `<nav aria-label="Related services"><ul>${technicalServices[slug].map(([linkSlug, label]) => `<li><a href="/services/${esc(linkSlug)}">${esc(label)}</a></li>`).join('')}</ul></nav>`
-    : `<nav aria-label="Related services"><ul>${[...englishPriorityRoutes, ...localeRoutes.filter((entry) => entry.lang === 'en')]
+    : `<nav aria-label="Related services"><ul>${[...englishPriorityRoutes, ...localeRoutes.filter((entry) => entry.lang === 'en').reverse()]
     .filter((entry) => entry.path !== path)
     .map((entry) => `<li><a href="${esc(entry.path)}">${esc(dubaiServiceSeo[entry.slug].en.heading)}</a></li>`).join('')}</ul></nav>`
   const example = villaGalleryExample[lang]
@@ -70,12 +72,12 @@ for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes, .
   const planningSection = isVilla
     ? `<section aria-labelledby="villa-planning-guide-title"><h2 id="villa-planning-guide-title">${esc(guide.heading)}</h2>${guide.questions.map(({ question, answer }) => `<h3>${esc(question)}</h3><p>${esc(answer)}</p>`).join('')}</section>`
     : ''
-  const poolPhoto = slug === 'swimming-pool-construction' ? getServiceBySlug(slug) : null
+  const poolPhoto = slug === poolSlug ? getServiceBySlug(slug) : null
   const poolImage = poolPhoto
-    ? `<img src="${esc(poolPhoto.imageUrl)}" alt="${esc(poolPhoto.alt)}" width="960" height="1280" loading="lazy" decoding="async" style="display:block;width:100%;max-width:35rem;height:auto;margin-top:1rem" />`
+    ? `<img src="${esc(poolPhoto.imageUrl)}" alt="${esc(lang === 'ar' ? 'حمام سباحة مكتمل مع موزاييك وعشب صناعي وحديقة منسقة' : poolPhoto.alt)}" width="960" height="1280" loading="lazy" decoding="async" style="display:block;width:100%;max-width:35rem;height:auto;margin-top:1rem" />`
     : ''
   const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${poolImage}${relatedNav}${planningSection}${gallerySection}</main></div>`
-  const alternates = isVilla ? Object.entries(villaPaths).map(([language, localePath]) => `<link rel="alternate" hreflang="${language}" href="${esc(domain + localePath)}" data-acts-locale-alternate="true" />`).join('') : ''
+  const alternates = paths ? Object.entries(paths).map(([language, localePath]) => `<link rel="alternate" hreflang="${language}" href="${esc(domain + localePath)}" data-acts-locale-alternate="true" />`).join('') : ''
   let html = replace(template, /<html lang="en" dir="ltr">/, `<html lang="${lang}" dir="${dir}">`)
   html = replace(html, /<title>.*?<\/title>/, `<title>${title}</title>`)
   // The shared SPA shell intentionally has no canonical. Generated service

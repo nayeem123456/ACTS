@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowRight,
@@ -22,10 +22,11 @@ import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
 import { siteConfig, toAbsoluteUrl } from '../config/site'
-import { villaPaths, villaSlug } from '../config/villaLocale'
+import { poolSlug, serviceLocaleForPath, villaSlug } from '../config/villaLocale'
 import { JsonLd } from '../components/ui/JsonLd'
 
 export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
+  const { pathname } = useLocation()
   const params = useParams<{ slug: string }>()
   const slug = pilotSlug ?? params.slug
   const { t, i18n } = useTranslation()
@@ -88,9 +89,11 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
   const isVillaPilot = service.slug === villaSlug
   const planningGuide = isVillaPilot ? villaPlanningGuide[isArabic ? 'ar' : 'en'] : null
   const galleryExample = isVillaPilot ? villaGalleryExample[isArabic ? 'ar' : 'en'] : null
-  const canonicalPath = isVillaPilot
-    ? pilotSlug ? villaPaths.ar : villaPaths.en
-    : `/services/${service.slug}`
+  const serviceLocale = serviceLocaleForPath(pathname)
+  const canonicalPath = serviceLocale?.paths[serviceLocale.lang] ?? `/services/${service.slug}`
+  const poolAltArabic = service.slug === poolSlug && isArabic
+    ? mediaManifest.find((media) => media.optimizedPath === service.imageUrl)?.altAr
+    : undefined
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -111,8 +114,8 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
         title={dubaiSeo ? title : serviceData.pageTitle || `${title} — ACTS UAE`}
         description={dubaiSeo?.description || serviceData.metaDescription || intro}
         canonicalUrl={canonicalPath}
-        ogImage={service.slug === 'swimming-pool-construction' ? service.imageUrl : undefined}
-        alternateLocales={isVillaPilot ? villaPaths : undefined}
+        ogImage={service.slug === poolSlug ? service.imageUrl : undefined}
+        alternateLocales={serviceLocale?.paths}
       />
 
       {/* Hero Header */}
@@ -203,7 +206,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                 >
                   <img
                     src={getServiceImage(service)}
-                    alt={service.alt || title}
+                    alt={poolAltArabic || service.alt || title}
                   decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />

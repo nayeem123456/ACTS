@@ -5,7 +5,22 @@ export const villaPaths = {
   ar: '/ar/services/villa-renovation-refurbishment',
 } as const
 
-export function villaLanguageForPath(pathname: string): VillaLanguage | undefined {
+export const poolSlug = 'swimming-pool-construction'
+export const poolPaths = {
+  en: '/services/swimming-pool-construction',
+  ar: '/ar/services/swimming-pool-construction',
+} as const
+
+export const localizedServiceRoutes = [
+  { slug: villaSlug, paths: villaPaths },
+  { slug: poolSlug, paths: poolPaths },
+] as const
+
+export function serviceLocaleForPath(pathname: string) {
   const path = pathname.replace(/\/+$/, '')
-  return path === villaPaths.ar ? 'ar' : path === villaPaths.en ? 'en' : undefined
+  for (const { slug, paths } of localizedServiceRoutes) {
+    if (path === paths.ar) return { slug, paths, lang: 'ar' as const }
+    if (path === paths.en) return { slug, paths, lang: 'en' as const }
+  }
+  return undefined
 }
