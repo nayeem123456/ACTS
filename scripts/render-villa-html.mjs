@@ -220,3 +220,30 @@ for (const [key, value] of Object.entries(directoryMeta)) {
 }
 directoryHtml = replace(directoryHtml, /<div id="root"><\/div>/, directoryRoot)
 await writeFile(resolve(dist, '.' + directoryPath + '.html'), directoryHtml)
+
+// Keep the portfolio useful without JavaScript. Project media is intentionally
+// excluded from the fallback until its manifest records approval.
+const projectsPath = '/projects'
+const projectsTitle = 'Projects Portfolio (50+ Projects) — ACTS UAE'
+let projectsHtml = replace(template, /<title>.*?<\/title>/, `<title>${esc(projectsTitle)}</title>`)
+projectsHtml = replace(projectsHtml, /<\/head>/i, `<link rel="canonical" href="${esc(domain + projectsPath)}" />\n</head>`)
+const projectsMeta = {
+  'name:description': en.projects.metaDescription,
+  'property:og:title': projectsTitle,
+  'property:og:description': en.projects.metaDescription,
+  'property:og:url': domain + projectsPath,
+  'name:twitter:title': projectsTitle,
+  'name:twitter:description': en.projects.metaDescription,
+}
+for (const [key, value] of Object.entries(projectsMeta)) {
+  const [attribute, name] = key.split(/:(.*)/s)
+  projectsHtml = replace(projectsHtml, new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`), `<meta ${attribute}="${name}" content="${esc(value)}" />`)
+}
+const projectsLinks = [villaSlug, landscapingSlug, poolSlug, 'civil-works'].map((slug) => {
+  const service = getServiceBySlug(slug)
+  if (!service) throw new Error(`Unknown portfolio service: ${slug}`)
+  return `<li><a href="/services/${esc(slug)}">${englishLabel(service.nameKey)}</a></li>`
+}).join('')
+const projectsRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(en.projects.headline)}</h1><p>${esc(en.projects.subheadline)}</p><nav aria-label="Related services"><h2>Explore services featured in the gallery</h2><ul>${projectsLinks}</ul></nav><p><a href="/contact">Contact ACTS</a></p></main></div>`
+projectsHtml = replace(projectsHtml, /<div id="root"><\/div>/, projectsRoot)
+await writeFile(resolve(dist, '.' + projectsPath + '.html'), projectsHtml)
