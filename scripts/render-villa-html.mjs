@@ -117,14 +117,17 @@ const mepPages = new Map([
   ['plumbing', 'plumbing'],
   ['hvac', 'hvac'],
 ])
-const renovationPages = new Map([
+const interiorScopePages = new Map([
   ['renovation-refurbishment', 'generalRenovation'],
   ['interior-painting', 'interiorPainting'],
   ['kitchen-joinery', 'kitchenJoinery'],
+  ['civil-works', 'civilWorks'],
+  ['carpentry', 'carpentry'],
+  ['gypsum-partitions', 'gypsumPartitions'],
 ])
 const metadataServices = [
   ...mepPages,
-  ...renovationPages,
+  ...interiorScopePages,
   ['annual-maintenance', 'annualMaintenance'],
   ['pest-control', 'pestControl'],
   ['floor-wall-tiling', 'floorWallTiling'],
@@ -147,16 +150,16 @@ for (const [slug, translationKey] of metadataServices) {
     const pattern = new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`)
     html = replace(html, pattern, `<meta ${attribute}="${name}" content="${esc(value)}" />`)
   }
-  if (slug === 'floor-wall-tiling' || slug === 'annual-maintenance' || mepPages.has(slug) || renovationPages.has(slug)) {
+  if (slug === 'floor-wall-tiling' || slug === 'annual-maintenance' || mepPages.has(slug) || interiorScopePages.has(slug)) {
     const serviceSchema = {
       '@context': 'https://schema.org', '@type': 'Service',
-      name: (mepPages.has(slug) || renovationPages.has(slug)) ? en.services[translationKey].name : pageTitle, description: metaDescription, url: canonical,
+      name: (mepPages.has(slug) || interiorScopePages.has(slug)) ? en.services[translationKey].name : pageTitle, description: metaDescription, url: canonical,
       provider: { '@type': 'Organization', name: 'ACTS', url: domain + '/' },
     }
     const annualScope = slug === 'annual-maintenance'
       ? `<h2>What the contract covers</h2><ul>${en.services[translationKey].workTypes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul><nav aria-label="Related services"><ul><li><a href="/services/electrical-works">Electrical works</a></li><li><a href="/services/plumbing">Plumbing</a></li><li><a href="/services/hvac">HVAC</a></li></ul></nav>`
       : ''
-    const renovationScope = renovationPages.has(slug)
+    const interiorScope = interiorScopePages.has(slug)
       ? `<h2>What we do</h2><ul>${en.services[translationKey].workTypes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul><nav aria-label="Related services"><ul>${getServiceBySlug(slug).relatedSlugs.map((relatedSlug) => {
         const related = getServiceBySlug(relatedSlug)
         if (!related) throw new Error(`Missing related service: ${relatedSlug}`)
@@ -166,8 +169,8 @@ for (const [slug, translationKey] of metadataServices) {
       : ''
     const serviceScope = mepPages.has(slug)
       ? `<h2>What we do</h2><ul>${en.services[translationKey].workTypes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul><nav aria-label="Related services"><ul><li><a href="/services/mechanical-works">Mechanical works</a></li><li><a href="/services/annual-maintenance">Annual maintenance</a></li></ul></nav>`
-      : annualScope || renovationScope
-    const heading = (mepPages.has(slug) || renovationPages.has(slug)) ? en.services[translationKey].name : pageTitle
+      : annualScope || interiorScope
+    const heading = (mepPages.has(slug) || interiorScopePages.has(slug)) ? en.services[translationKey].name : pageTitle
     const fallback = `<div id="root"><script type="application/ld+json">${JSON.stringify(serviceSchema).replace(/</g, '\\u003c')}</script><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(heading)}</h1><p>${esc(intro)}</p><p>${esc(body)}</p><a href="/contact">Contact ACTS</a>${serviceScope}</main></div>`
     html = replace(html, /<div id="root"><\/div>/, fallback)
   }
