@@ -109,7 +109,7 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
 }
 
 // Give these existing services their English metadata before React starts.
-// Keep their app shell and visible content unchanged.
+// For selected routes, show the existing service copy before the app starts.
 const { default: en } = await loadSourceData('src/i18n/locales/en.ts')
 const metadataServices = [
   ['renovation-refurbishment', 'generalRenovation'],
@@ -135,13 +135,16 @@ for (const [slug, translationKey] of metadataServices) {
     const pattern = new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`)
     html = replace(html, pattern, `<meta ${attribute}="${name}" content="${esc(value)}" />`)
   }
-  if (slug === 'floor-wall-tiling') {
-    const tilingSchema = {
+  if (slug === 'floor-wall-tiling' || slug === 'annual-maintenance') {
+    const serviceSchema = {
       '@context': 'https://schema.org', '@type': 'Service',
       name: pageTitle, description: metaDescription, url: canonical,
       provider: { '@type': 'Organization', name: 'ACTS', url: domain + '/' },
     }
-    const fallback = `<div id="root"><script type="application/ld+json">${JSON.stringify(tilingSchema).replace(/</g, '\\u003c')}</script><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(pageTitle)}</h1><p>${esc(intro)}</p><p>${esc(body)}</p><a href="/contact">Contact ACTS</a></main></div>`
+    const annualScope = slug === 'annual-maintenance'
+      ? `<h2>What the contract covers</h2><ul>${en.services[translationKey].workTypes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul><nav aria-label="Related services"><ul><li><a href="/services/electrical-works">Electrical works</a></li><li><a href="/services/plumbing">Plumbing</a></li><li><a href="/services/hvac">HVAC</a></li></ul></nav>`
+      : ''
+    const fallback = `<div id="root"><script type="application/ld+json">${JSON.stringify(serviceSchema).replace(/</g, '\\u003c')}</script><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(pageTitle)}</h1><p>${esc(intro)}</p><p>${esc(body)}</p><a href="/contact">Contact ACTS</a>${annualScope}</main></div>`
     html = replace(html, /<div id="root"><\/div>/, fallback)
   }
   await writeFile(resolve(dist, '.' + path + '.html'), html)
