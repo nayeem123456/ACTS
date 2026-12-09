@@ -29,6 +29,18 @@ export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSe
       quoteHelp: 'لطلب عرض سعر، أرسل الموقع ونوع المبنى، واذكر ما إذا كنت تحتاج إلى تركيب جديد أو تحديث أو صيانة. حدّد المعدات أو المناطق المعنية وأي قيود على الدخول إلى الموقع.',
     },
   },
+  'epoxy-floor': {
+    en: {
+      heading: 'Epoxy Floor Coating & Line Marking in Dubai',
+      description: 'ACTS applies epoxy floor coatings and marks safety lanes, bays and storage zones in Dubai warehouses, workshops and commercial spaces.',
+      quoteHelp: 'For a quote, share your location, approximate floor area, and whether you need a new coating, line marking or both. A floor plan or photos can help show the lanes and bays you want marked.',
+    },
+    ar: {
+      heading: 'طلاء الأرضيات بالإيبوكسي وتخطيط المسارات في دبي',
+      description: 'تقدّم أكتس خدمات طلاء الأرضيات بالإيبوكسي وتخطيط مسارات السلامة ومناطق العمل والتخزين في مستودعات دبي وورشها ومنشآتها التجارية.',
+      quoteHelp: 'لطلب عرض سعر، أرسل الموقع والمساحة التقريبية للأرضية، واذكر ما إذا كنت تحتاج إلى طلاء جديد أو تخطيط المسارات أو كليهما. يساعد إرفاق مخطط أو صور في توضيح المسارات والمناطق المطلوب تحديدها.',
+    },
+  },
   landscaping: {
     en: {
       heading: 'Landscaping in Dubai',
