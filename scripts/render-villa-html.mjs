@@ -20,32 +20,42 @@ function esc(value) {
 }
 
 function replace(html, pattern, replacement) {
-  if (!pattern.test(html)) throw new Error(`Cannot locate villa HTML template element: ${pattern}`)
+  if (!pattern.test(html)) throw new Error(`Cannot locate service HTML template element: ${pattern}`)
   return html.replace(pattern, () => replacement)
 }
 
-for (const lang of ['en', 'ar']) {
+const localeRoutes = Object.entries(villaPaths).map(([lang, path]) => ({ lang, path, slug: villaSlug }))
+const englishPriorityRoutes = ['landscaping', 'swimming-pool-construction'].map((slug) => ({
+  lang: 'en', path: `/services/${slug}`, slug,
+}))
+
+for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes]) {
+  const isVilla = slug === villaSlug
   const other = lang === 'ar' ? 'en' : 'ar'
   const dir = lang === 'ar' ? 'rtl' : 'ltr'
-  const { heading, description, quoteHelp } = dubaiServiceSeo[villaSlug][lang]
+  const { heading, description, quoteHelp } = dubaiServiceSeo[slug][lang]
   const title = esc(`${heading} | ACTS UAE`)
-  const canonical = esc(`${domain}${villaPaths[lang]}`)
+  const canonical = esc(domain + path)
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: heading,
     description,
-    url: domain + villaPaths[lang],
+    url: domain + path,
     provider: { '@type': 'Organization', name: 'ACTS', url: domain + '/' },
   }
   const schemaScript = `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
   // React replaces the fallback root with its own Service JSON-LD on startup.
-  const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem"><nav aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a data-villa-switch href="${villaPaths[other]}" hreflang="${other}" lang="${other}">${other === 'ar' ? 'العربية' : 'English'}</a></nav><h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a></main></div>`
-  const alternates = Object.entries(villaPaths).map(([language, path]) => `<link rel="alternate" hreflang="${language}" href="${esc(domain + path)}" data-acts-locale-alternate="true" />`).join('')
+  const languageNav = isVilla ? `<nav aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a data-villa-switch href="${villaPaths[other]}" hreflang="${other}" lang="${other}">${other === 'ar' ? 'العربية' : 'English'}</a></nav>` : ''
+  const relatedNav = isVilla ? '' : `<nav aria-label="Related services"><ul>${[...englishPriorityRoutes, ...localeRoutes.filter((entry) => entry.lang === 'en')]
+    .filter((entry) => entry.path !== path)
+    .map((entry) => `<li><a href="${esc(entry.path)}">${esc(dubaiServiceSeo[entry.slug].en.heading)}</a></li>`).join('')}</ul></nav>`
+  const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${relatedNav}</main></div>`
+  const alternates = isVilla ? Object.entries(villaPaths).map(([language, localePath]) => `<link rel="alternate" hreflang="${language}" href="${esc(domain + localePath)}" data-acts-locale-alternate="true" />`).join('') : ''
   let html = replace(template, /<html lang="en" dir="ltr">/, `<html lang="${lang}" dir="${dir}">`)
   html = replace(html, /<title>.*?<\/title>/, `<title>${title}</title>`)
-  // The shared SPA shell intentionally has no canonical. Only these two
-  // generated documents receive initial canonical and language metadata.
+  // The shared SPA shell intentionally has no canonical. Generated service
+  // documents get their own canonical; only translated pairs get alternates.
   if (/<link\b[^>]*\brel=["']canonical["']/i.test(html)) {
     throw new Error('The shared SPA shell must not declare a canonical URL')
   }
@@ -54,7 +64,7 @@ for (const lang of ['en', 'ar']) {
     'name:description': description,
     'property:og:title': `${heading} | ACTS UAE`,
     'property:og:description': description,
-    'property:og:url': domain + villaPaths[lang],
+    'property:og:url': domain + path,
     'property:og:locale': `${lang}_AE`,
     'name:twitter:title': `${heading} | ACTS UAE`,
     'name:twitter:description': description,
@@ -65,7 +75,7 @@ for (const lang of ['en', 'ar']) {
   }
   html = replace(html, /<div id="root"><\/div>/, root)
   // Flat HTML assets keep the slashless URLs used by the canonical, links and sitemap.
-  const output = resolve(dist, '.' + villaPaths[lang] + '.html')
+  const output = resolve(dist, '.' + path + '.html')
   await mkdir(dirname(output), { recursive: true })
   await writeFile(output, html)
 }
