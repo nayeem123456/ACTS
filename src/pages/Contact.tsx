@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, Clock, MessageCircle, ArrowRight, ShieldCheck, Che
 import { SEOHead } from '../components/ui/SEOHead'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { siteConfig } from '../config/site'
+import { contactPageText } from '../data/contactPageText'
 
 export function Contact() {
   const { t, i18n } = useTranslation()
@@ -11,11 +12,11 @@ export function Contact() {
   return (
     <>
       <SEOHead
-        title={isArabic ? 'اتصل بنا مباشرة للطوارئ (24/7 عبر الاتصال) — أكتس الإمارات' : 'Contact Us Directly for Emergencies (24/7 Call Only) — ACTS UAE'}
+        title={isArabic ? 'اتصل بنا مباشرة للطوارئ (24/7 عبر الاتصال) — أكتس الإمارات' : contactPageText.title}
         description={
           isArabic
-            ? 'تواصل مباشرة مع أكتس (24/7): مقاول مسجل لدى شركاء مشاريع في الإمارات، 10 سنوات شركة، 22 سنة خبرة، وتشطيبات أكثر سلاسة وجودة.'
-            : 'Connect directly with ACTS for emergencies (24/7 active only in emergency conditions via call only): Quality-first UAE project delivery. 10 years company, 22 years experience, and smooth and better finish.'
+            ? 'تواصل مع أكتس للاستفسار عن مشاريع التجديد وتنسيق الحدائق وبناء المسابح في الإمارات. دعم الطوارئ متاح على مدار الساعة عبر الهاتف فقط.'
+            : contactPageText.description
         }
         canonicalUrl="/contact"
       />
@@ -31,12 +32,12 @@ export function Contact() {
           />
           <span className="section-label reveal-badge">{isArabic ? 'استجابة الطوارئ 24/7 عبر الاتصال فقط' : '24/7 Emergency Call Support Only'}</span>
           <h1 className="page-header__title reveal-text delay-1">
-            {isArabic ? 'تواصل معنا مباشرة' : 'Direct Client Communication'}
+            {isArabic ? 'تواصل معنا مباشرة' : contactPageText.heading}
           </h1>
           <p className="page-header__subtitle reveal-text delay-2">
             {isArabic
-              ? 'تواصل بشكل فوري ومباشر مع المهندس المختص عبر واتساب أو الاتصال الهاتفي أو البريد الإلكتروني — استجابة سريعة 24/7 دون أي وسطاء أو نماذج معقدة.'
-              : 'Connect with our senior project engineers by phone for emergencies — 24/7 active only in emergency conditions via call only, with direct contractor accountability.'}
+              ? 'تواصل عبر واتساب أو البريد الإلكتروني للاستفسارات عن المشاريع. في حالات الطوارئ، اتصل بنا هاتفياً على مدار الساعة.'
+              : contactPageText.introduction}
           </p>
 
           {/* Credentials Pills */}
@@ -120,15 +121,15 @@ export function Contact() {
                     marginBottom: '0.75rem',
                   }}
                 >
-                  {isArabic ? 'القناة الأسرع للرد (24/7)' : 'Fastest Response (24/7)'}
+                  {isArabic ? 'استفسارات المشاريع' : 'Project enquiries'}
                 </span>
                 <h2 style={{ fontSize: '1.4rem', fontWeight: 700, margin: '0 0 0.5rem', color: 'var(--text-primary)' }}>
-                  {isArabic ? 'محادثة واتساب فورية' : 'WhatsApp Instant Chat'}
+                  {isArabic ? 'التواصل عبر واتساب' : 'WhatsApp'}
                 </h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, margin: '0 0 1.5rem' }}>
                   {isArabic
-                    ? 'أرسل تفاصيل مشروعك أو صور الموقع أو مخططات الفيلا مباشرة للحصول على مراجعة فورية.'
-                    : 'Send project details, site photos, or drawings directly to our senior project lead for instant feedback.'}
+                    ? 'أرسل تفاصيل مشروعك أو صور الموقع أو المخططات عبر واتساب.'
+                    : 'Send project details, site photos, or drawings via WhatsApp.'}
                 </p>
               </div>
 

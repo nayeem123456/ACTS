@@ -7,8 +7,8 @@ import ts from 'typescript'
 const dist = resolve('dist')
 const template = await readFile(resolve(dist, 'index.html'), 'utf8')
 const domain = (process.env.VITE_SITE_DOMAIN || 'https://aftabchandiotecnicalservices.ae').replace(/\/+$/, '')
-const loadSourceData = async (file) => {
-  const input = await readFile(resolve(file), 'utf8')
+const loadSourceData = async (file, mapInput = (input) => input) => {
+  const input = mapInput(await readFile(resolve(file), 'utf8'))
   const { outputText } = ts.transpileModule(input, { compilerOptions: { module: ts.ModuleKind.ESNext } })
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 }
@@ -134,7 +134,14 @@ const specialtyScopePages = new Map([
   ['underground-armoured-cable', 'undergroundCable'],
   ['signboard-works', 'signboardWorks'],
 ])
+// Finish the existing sitemap inventory without expanding service claims.
+const compactScopePages = new Map([
+  ['solar-systems', 'solarSystems'],
+  ['government-e-tendering', 'eTendering'],
+  ['fumigation', 'fumigation'],
+])
 const metadataServices = [
+  ...compactScopePages,
   ...mepPages,
   ...specialtyScopePages,
   ['annual-maintenance', 'annualMaintenance'],
@@ -143,7 +150,8 @@ const metadataServices = [
 ]
 for (const [slug, translationKey] of metadataServices) {
   const { pageTitle, metaDescription, intro, body } = en.services[translationKey]
-  const title = ((mepPages.has(slug) || ['cement-board-partitions', 'office-workstations', 'acoustic-panels', 'parking-sheds', 'fencing-works', 'home-automation', 'underground-armoured-cable', 'signboard-works'].includes(slug)) ? pageTitle.replace(/ — ACTS UAE$/, '') : pageTitle) + ' | ACTS UAE'
+  const compact = compactScopePages.has(slug)
+  const title = ((compact || mepPages.has(slug) || ['cement-board-partitions', 'office-workstations', 'acoustic-panels', 'parking-sheds', 'fencing-works', 'home-automation', 'underground-armoured-cable', 'signboard-works'].includes(slug)) ? pageTitle.replace(/ — ACTS UAE$/, '') : pageTitle) + ' | ACTS UAE'
   const path = '/services/' + slug
   const canonical = domain + path
   let html = replace(template, /<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
@@ -158,6 +166,17 @@ for (const [slug, translationKey] of metadataServices) {
   ]) {
     const pattern = new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`)
     html = replace(html, pattern, `<meta ${attribute}="${name}" content="${esc(value)}" />`)
+  }
+  if (compact) {
+    const { name, description } = en.services[translationKey]
+    const related = getServiceBySlug(slug).relatedSlugs.map((relatedSlug) => {
+      const service = getServiceBySlug(relatedSlug)
+      if (!service) throw new Error(`Missing related service: ${relatedSlug}`)
+      const label = service.nameKey.split('.').reduce((entry, part) => entry?.[part], en)
+      return `<li><a href="/services/${esc(relatedSlug)}">${esc(label)}</a></li>`
+    }).join('')
+    const root = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(name)}</h1><p>${esc(description)}</p><p><a href="/contact">Contact ACTS</a></p><nav aria-label="Related services"><ul>${related}</ul></nav></main></div>`
+    html = replace(html, /<div id="root"><\/div>/, root)
   }
   if (slug === 'floor-wall-tiling' || slug === 'annual-maintenance' || mepPages.has(slug) || specialtyScopePages.has(slug)) {
     const serviceSchema = {
@@ -247,3 +266,48 @@ const projectsLinks = [villaSlug, landscapingSlug, poolSlug, 'civil-works'].map(
 const projectsRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(en.projects.headline)}</h1><p>${esc(en.projects.subheadline)}</p><nav aria-label="Related services"><h2>Explore services featured in the gallery</h2><ul>${projectsLinks}</ul></nav><p><a href="/contact">Contact ACTS</a></p></main></div>`
 projectsHtml = replace(projectsHtml, /<div id="root"><\/div>/, projectsRoot)
 await writeFile(resolve(dist, '.' + projectsPath + '.html'), projectsHtml)
+
+const aboutPath = '/about'
+const aboutTitle = en.about.pageTitle + ' | ACTS UAE'
+let aboutHtml = replace(template, /<title>.*?<\/title>/, `<title>${esc(aboutTitle)}</title>`)
+aboutHtml = replace(aboutHtml, /<\/head>/i, `<link rel="canonical" href="${esc(domain + aboutPath)}" />\n</head>`)
+const aboutMeta = {
+  'name:description': en.about.metaDescription,
+  'property:og:title': aboutTitle,
+  'property:og:description': en.about.metaDescription,
+  'property:og:url': domain + aboutPath,
+  'name:twitter:title': aboutTitle,
+  'name:twitter:description': en.about.metaDescription,
+}
+for (const [key, value] of Object.entries(aboutMeta)) {
+  const [attribute, ...rest] = key.split(':')
+  const name = rest.join(':')
+  aboutHtml = replace(aboutHtml, new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`), `<meta ${attribute}="${name}" content="${esc(value)}" />`)
+}
+const aboutRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(en.about.headline)}</h1><p>${esc(en.about.overviewText)}</p><nav aria-label="Explore ACTS"><ul><li><a href="/services">Explore ACTS services</a></li><li><a href="/projects">See the project gallery</a></li><li><a href="/contact">Contact ACTS</a></li></ul></nav></main></div>`
+aboutHtml = replace(aboutHtml, /<div id="root"><\/div>/, aboutRoot)
+await writeFile(resolve(dist, '.' + aboutPath + '.html'), aboutHtml)
+
+const { contactPageText } = await loadSourceData('src/data/contactPageText.ts')
+const { siteConfig: contactSite } = await loadSourceData('src/config/site.ts', (source) =>
+  source.replaceAll('import.meta.env.', 'process.env.'))
+const contactPath = '/contact'
+const contactTitle = contactPageText.title + ' | ' + contactSite.companyName + ' UAE'
+let contactHtml = replace(template, /<title>.*?<\/title>/, `<title>${esc(contactTitle)}</title>`)
+contactHtml = replace(contactHtml, /<\/head>/i, `<link rel="canonical" href="${esc(domain + contactPath)}" />\n</head>`)
+const contactMeta = {
+  'name:description': contactPageText.description,
+  'property:og:title': contactTitle,
+  'property:og:description': contactPageText.description,
+  'property:og:url': domain + contactPath,
+  'name:twitter:title': contactTitle,
+  'name:twitter:description': contactPageText.description,
+}
+for (const [key, value] of Object.entries(contactMeta)) {
+  const [attribute, ...rest] = key.split(':')
+  const name = rest.join(':')
+  contactHtml = replace(contactHtml, new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`), `<meta ${attribute}="${name}" content="${esc(value)}" />`)
+}
+const contactRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(contactPageText.heading)}</h1><p>${esc(contactPageText.introduction)}</p><ul><li><a href="${esc('tel:' + contactSite.phone)}">Call ACTS</a></li><li><a href="${esc(contactSite.whatsappLink)}">Message ACTS on WhatsApp</a></li><li><a href="${esc('mailto:' + contactSite.email)}">Email ACTS</a></li></ul><p><a href="/services">Explore ACTS services</a></p></main></div>`
+contactHtml = replace(contactHtml, /<div id="root"><\/div>/, contactRoot)
+await writeFile(resolve(dist, '.' + contactPath + '.html'), contactHtml)
