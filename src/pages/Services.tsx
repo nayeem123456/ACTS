@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Search, ArrowRight, ShieldCheck, Award, Clock, Activity, Layers3, HardHat, Ruler } from 'lucide-react'
 import { SEOHead } from '../components/ui/SEOHead'
 import { siteConfig } from '../config/site'
+import { localizedServiceRoutes } from '../config/villaLocale'
+import { dubaiServiceSeo } from '../data/dubaiServiceSeo'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { serviceCategories, allServices, ServiceItem, getServiceImage } from '../data/services'
 
@@ -139,6 +141,18 @@ export function Services() {
       {/* Services List and Category Filters */}
       <div className="section">
         <div className="container">
+          <nav aria-label={isArabic ? 'الخدمات باللغة العربية' : 'Services in Arabic'} style={{ marginBottom: '1.25rem' }}>
+            <span className="section-label" lang="ar" dir="rtl">الخدمات باللغة العربية</span>
+            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem', margin: '0.5rem 0 0', listStyle: 'none', padding: 0 }}>
+              {localizedServiceRoutes.map(({ slug, paths }) => (
+                <li key={slug}>
+                  <Link to={paths.ar} hrefLang="ar" lang="ar" dir="rtl" className="filter-btn" style={{ display: "inline-block" }}>
+                    {dubaiServiceSeo[slug].ar.heading}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           {/* Category Tabs */}
           <div className="gallery-filters reveal-on-scroll delay-1" style={{ marginBottom: '2.5rem' }}>
             {categories.map((cat) => (
@@ -159,11 +173,13 @@ export function Services() {
               {filteredServices.map((service, index) => {
                 const title = t(service.nameKey)
                 const desc = t(service.descriptionKey)
+                const localized = localizedServiceRoutes.find(({ slug }) => slug === service.slug)
+                const servicePath = isArabic && localized ? localized.paths.ar : `/services/${service.slug}`
 
                 return (
                   <Link
                     key={service.id}
-                    to={`/services/${service.slug}`}
+                    to={servicePath}
                     className={`service-card reveal-card delay-${(index % 3) + 1}`}
                   >
                     <div className="service-card__img-wrap">

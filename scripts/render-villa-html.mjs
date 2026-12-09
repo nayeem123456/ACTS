@@ -191,7 +191,10 @@ const directoryGroups = serviceCategories.map(({ nameKey, services }) =>
     .map(({ slug, nameKey }) => `<li><a href="/services/${esc(slug)}">${englishLabel(nameKey)}</a></li>`)
     .join('')}</ul></section>`
 ).join('')
-const directoryRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>Technical Contracting &amp; Renovation Services</h1><p>${esc(directoryDescription)}</p><nav aria-label="Dubai services">${directoryGroups}</nav></main></div>`
+const arabicDirectoryLinks = `<nav aria-label="Services in Arabic"><h2 lang="ar" dir="rtl">الخدمات باللغة العربية</h2><ul>${localizedServiceRoutes
+  .map(({ slug, paths }) => `<li><a href="${esc(paths.ar)}" hreflang="ar" lang="ar" dir="rtl">${esc(dubaiServiceSeo[slug].ar.heading)}</a></li>`)
+  .join('')}</ul></nav>`
+const directoryRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>Technical Contracting &amp; Renovation Services</h1><p>${esc(directoryDescription)}</p><nav aria-label="Dubai services">${directoryGroups}</nav>${arabicDirectoryLinks}</main></div>`
 let directoryHtml = replace(template, /<title>.*?<\/title>/, `<title>${esc(directoryTitle)}</title>`)
 directoryHtml = replace(directoryHtml, /<\/head>/i, `<link rel="canonical" href="${directoryCanonical}" />\n</head>`)
 const directoryMeta = {
