@@ -111,7 +111,13 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
 // Give these existing services their English metadata before React starts.
 // For selected routes, show the existing service copy before the app starts.
 const { default: en } = await loadSourceData('src/i18n/locales/en.ts')
+const mepPages = new Map([
+  ['electrical-works', 'electricalWorks'],
+  ['plumbing', 'plumbing'],
+  ['hvac', 'hvac'],
+])
 const metadataServices = [
+  ...mepPages,
   ['renovation-refurbishment', 'generalRenovation'],
   ['annual-maintenance', 'annualMaintenance'],
   ['pest-control', 'pestControl'],
@@ -119,7 +125,7 @@ const metadataServices = [
 ]
 for (const [slug, translationKey] of metadataServices) {
   const { pageTitle, metaDescription, intro, body } = en.services[translationKey]
-  const title = pageTitle + ' | ACTS UAE'
+  const title = (mepPages.has(slug) ? pageTitle.replace(/ — ACTS UAE$/, '') : pageTitle) + ' | ACTS UAE'
   const path = '/services/' + slug
   const canonical = domain + path
   let html = replace(template, /<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
@@ -135,16 +141,20 @@ for (const [slug, translationKey] of metadataServices) {
     const pattern = new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`)
     html = replace(html, pattern, `<meta ${attribute}="${name}" content="${esc(value)}" />`)
   }
-  if (slug === 'floor-wall-tiling' || slug === 'annual-maintenance') {
+  if (slug === 'floor-wall-tiling' || slug === 'annual-maintenance' || mepPages.has(slug)) {
     const serviceSchema = {
       '@context': 'https://schema.org', '@type': 'Service',
-      name: pageTitle, description: metaDescription, url: canonical,
+      name: mepPages.has(slug) ? en.services[translationKey].name : pageTitle, description: metaDescription, url: canonical,
       provider: { '@type': 'Organization', name: 'ACTS', url: domain + '/' },
     }
     const annualScope = slug === 'annual-maintenance'
       ? `<h2>What the contract covers</h2><ul>${en.services[translationKey].workTypes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul><nav aria-label="Related services"><ul><li><a href="/services/electrical-works">Electrical works</a></li><li><a href="/services/plumbing">Plumbing</a></li><li><a href="/services/hvac">HVAC</a></li></ul></nav>`
       : ''
-    const fallback = `<div id="root"><script type="application/ld+json">${JSON.stringify(serviceSchema).replace(/</g, '\\u003c')}</script><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(pageTitle)}</h1><p>${esc(intro)}</p><p>${esc(body)}</p><a href="/contact">Contact ACTS</a>${annualScope}</main></div>`
+    const serviceScope = mepPages.has(slug)
+      ? `<h2>What we do</h2><ul>${en.services[translationKey].workTypes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul><nav aria-label="Related services"><ul><li><a href="/services/mechanical-works">Mechanical works</a></li><li><a href="/services/annual-maintenance">Annual maintenance</a></li></ul></nav>`
+      : annualScope
+    const heading = mepPages.has(slug) ? en.services[translationKey].name : pageTitle
+    const fallback = `<div id="root"><script type="application/ld+json">${JSON.stringify(serviceSchema).replace(/</g, '\\u003c')}</script><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(heading)}</h1><p>${esc(intro)}</p><p>${esc(body)}</p><a href="/contact">Contact ACTS</a>${serviceScope}</main></div>`
     html = replace(html, /<div id="root"><\/div>/, fallback)
   }
   await writeFile(resolve(dist, '.' + path + '.html'), html)
