@@ -113,15 +113,23 @@ for (const [slug, translationKey] of metadataServices) {
   }
   await writeFile(resolve(dist, '.' + path + '.html'), html)
 }
-// The public directory already links to these same pages after React starts.
-// Serve its priority links in a standalone HTML asset, never in the shared SPA shell.
+// Use the same catalogue and labels as the interactive public directory.
+const { serviceCategories } = await loadSourceData('src/data/services.ts')
 const directoryPath = '/services'
 const directoryTitle = 'Comprehensive Services Directory — ACTS UAE'
 const directoryDescription = 'Explore ACTS technical contracting and renovation services, including villa renovation, landscaping and swimming pool construction in Dubai.'
 const directoryCanonical = esc(domain + directoryPath)
-const directoryLinks = [...localeRoutes.filter(({ lang }) => lang === 'en'), ...englishPriorityRoutes]
-  .map(({ path, slug }) => `<li><a href="${esc(path)}">${esc(dubaiServiceSeo[slug].en.heading)}</a></li>`).join('')
-const directoryRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>Technical Contracting &amp; Renovation Services</h1><p>${esc(directoryDescription)}</p><nav aria-label="Dubai services"><ul>${directoryLinks}</ul></nav></main></div>`
+const englishLabel = (key) => {
+  const value = key.split('.').reduce((entry, part) => entry?.[part], en)
+  if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing directory label: ${key}`)
+  return esc(value)
+}
+const directoryGroups = serviceCategories.map(({ nameKey, services }) =>
+  `<section><h2>${englishLabel(nameKey)}</h2><ul>${services
+    .map(({ slug, nameKey }) => `<li><a href="/services/${esc(slug)}">${englishLabel(nameKey)}</a></li>`)
+    .join('')}</ul></section>`
+).join('')
+const directoryRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>Technical Contracting &amp; Renovation Services</h1><p>${esc(directoryDescription)}</p><nav aria-label="Dubai services">${directoryGroups}</nav></main></div>`
 let directoryHtml = replace(template, /<title>.*?<\/title>/, `<title>${esc(directoryTitle)}</title>`)
 directoryHtml = replace(directoryHtml, /<\/head>/i, `<link rel="canonical" href="${directoryCanonical}" />\n</head>`)
 const directoryMeta = {
