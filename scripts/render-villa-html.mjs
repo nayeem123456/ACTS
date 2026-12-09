@@ -31,7 +31,9 @@ const englishPriorityRoutes = ['landscaping', 'swimming-pool-construction'].map(
   lang: 'en', path: `/services/${slug}`, slug,
 }))
 
-for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes]) {
+const mechanicalRoute = { lang: 'en', path: '/services/mechanical-works', slug: 'mechanical-works' }
+
+for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes, mechanicalRoute]) {
   const isVilla = slug === villaSlug
   const other = lang === 'ar' ? 'en' : 'ar'
   const dir = lang === 'ar' ? 'rtl' : 'ltr'
@@ -49,7 +51,9 @@ for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes]) 
   const schemaScript = `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
   // React replaces the fallback root with its own Service JSON-LD on startup.
   const languageNav = isVilla ? `<nav aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a data-villa-switch href="${villaPaths[other]}" hreflang="${other}" lang="${other}">${other === 'ar' ? 'العربية' : 'English'}</a></nav>` : ''
-  const relatedNav = isVilla ? '' : `<nav aria-label="Related services"><ul>${[...englishPriorityRoutes, ...localeRoutes.filter((entry) => entry.lang === 'en')]
+  const relatedNav = isVilla ? '' : slug === mechanicalRoute.slug
+    ? '<nav aria-label="Related services"><ul><li><a href="/services/plumbing">Plumbing</a></li><li><a href="/services/hvac">HVAC</a></li><li><a href="/services/annual-maintenance">Annual maintenance</a></li></ul></nav>'
+    : `<nav aria-label="Related services"><ul>${[...englishPriorityRoutes, ...localeRoutes.filter((entry) => entry.lang === 'en')]
     .filter((entry) => entry.path !== path)
     .map((entry) => `<li><a href="${esc(entry.path)}">${esc(dubaiServiceSeo[entry.slug].en.heading)}</a></li>`).join('')}</ul></nav>`
   const example = villaGalleryExample[lang]

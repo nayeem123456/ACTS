@@ -17,6 +17,18 @@ export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSe
       quoteHelp: 'لطلب عرض سعر، أرسل موقع الفيلا في دبي والغرف التي ترغب في تجديدها والتغييرات المطلوبة في التشطيبات أو توزيع المساحات. استفسر عن زيارة ميدانية إذا لم يتضح نطاق العمل.',
     },
   },
+  'mechanical-works': {
+    en: {
+      heading: 'Mechanical Works in Dubai',
+      description: 'ACTS installs, upgrades and maintains mechanical systems for Dubai buildings, including ventilation, ductwork and pumping systems.',
+      quoteHelp: 'For a quote, share your location, building type, and whether you need a new installation, an upgrade or maintenance. Include the equipment or areas involved and any limits on site access.',
+    },
+    ar: {
+      heading: 'الأعمال الميكانيكية في دبي',
+      description: 'تتولى أكتس تركيب الأنظمة الميكانيكية وتحديثها وصيانتها في مباني دبي، بما في ذلك التهوية ومجاري الهواء وأنظمة الضخ.',
+      quoteHelp: 'لطلب عرض سعر، أرسل الموقع ونوع المبنى، واذكر ما إذا كنت تحتاج إلى تركيب جديد أو تحديث أو صيانة. حدّد المعدات أو المناطق المعنية وأي قيود على الدخول إلى الموقع.',
+    },
+  },
   landscaping: {
     en: {
       heading: 'Landscaping in Dubai',
