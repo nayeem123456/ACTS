@@ -17,7 +17,7 @@ import { SEOHead } from '../components/ui/SEOHead'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { NotFound } from './NotFound'
 import { getServiceBySlug, allServices, getServiceImage } from '../data/services'
-import { dubaiServiceSeo } from '../data/dubaiServiceSeo'
+import { dubaiServiceSeo, villaGalleryExample } from '../data/dubaiServiceSeo'
 import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
@@ -86,6 +86,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
 
   const isRenovation = service.slug.includes('renovat')
   const isVillaPilot = service.slug === villaSlug
+  const galleryExample = isVillaPilot ? villaGalleryExample[isArabic ? 'ar' : 'en'] : null
   const canonicalPath = isVillaPilot
     ? pilotSlug ? villaPaths.ar : villaPaths.en
     : `/services/${service.slug}`
@@ -258,6 +259,20 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                     ))}
                   </ul>
                 </div>
+              )}
+
+              {galleryExample && (
+                <section aria-labelledby="villa-gallery-example-title" style={{ marginBottom: '3rem' }}>
+                  <h2 id="villa-gallery-example-title" style={{ fontSize: '1.35rem', marginBottom: '0.75rem' }}>
+                    {galleryExample.heading}
+                  </h2>
+                  <p style={{ color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>
+                    {galleryExample.description}
+                  </p>
+                  <Link to={villaGalleryExample.path} style={{ color: 'var(--color-gold)', textDecoration: 'underline' }}>
+                    {galleryExample.linkLabel}
+                  </Link>
+                </section>
               )}
 
               {/* Matching Project Media Highlights */}

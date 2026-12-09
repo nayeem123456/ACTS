@@ -13,7 +13,7 @@ const loadSourceData = async (file) => {
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 }
 const { villaPaths, villaSlug } = await loadSourceData('src/config/villaLocale.ts')
-const { dubaiServiceSeo } = await loadSourceData('src/data/dubaiServiceSeo.ts')
+const { dubaiServiceSeo, villaGalleryExample } = await loadSourceData('src/data/dubaiServiceSeo.ts')
 
 function esc(value) {
   return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
@@ -50,7 +50,11 @@ for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes]) 
   const relatedNav = isVilla ? '' : `<nav aria-label="Related services"><ul>${[...englishPriorityRoutes, ...localeRoutes.filter((entry) => entry.lang === 'en')]
     .filter((entry) => entry.path !== path)
     .map((entry) => `<li><a href="${esc(entry.path)}">${esc(dubaiServiceSeo[entry.slug].en.heading)}</a></li>`).join('')}</ul></nav>`
-  const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${relatedNav}</main></div>`
+  const example = villaGalleryExample[lang]
+  const gallerySection = isVilla
+    ? `<section aria-labelledby="villa-gallery-example-title"><h2 id="villa-gallery-example-title">${esc(example.heading)}</h2><p>${esc(example.description)}</p><a href="${esc(villaGalleryExample.path)}">${esc(example.linkLabel)}</a></section>`
+    : ''
+  const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${relatedNav}${gallerySection}</main></div>`
   const alternates = isVilla ? Object.entries(villaPaths).map(([language, localePath]) => `<link rel="alternate" hreflang="${language}" href="${esc(domain + localePath)}" data-acts-locale-alternate="true" />`).join('') : ''
   let html = replace(template, /<html lang="en" dir="ltr">/, `<html lang="${lang}" dir="${dir}">`)
   html = replace(html, /<title>.*?<\/title>/, `<title>${title}</title>`)

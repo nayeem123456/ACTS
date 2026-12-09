@@ -42,3 +42,18 @@ export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSe
     },
   },
 }
+
+// A single example described in the existing public ACTS project gallery.
+export const villaGalleryExample = {
+  path: '/projects',
+  en: {
+    heading: 'A villa exterior renovation in Dubai',
+    description: 'The ACTS project gallery shows a Dubai villa exterior with marble tiling, stone cladding, and a landscaped garden.',
+    linkLabel: 'See the villa in the ACTS project gallery',
+  },
+  ar: {
+    heading: 'تجديد الواجهة الخارجية لفيلا في دبي',
+    description: 'يعرض معرض مشاريع أكتس الواجهة الخارجية لفيلا في دبي مع تبليط رخامي وكسوة حجرية وحديقة منسّقة.',
+    linkLabel: 'شاهد الفيلا في معرض مشاريع أكتس',
+  },
+} as const
