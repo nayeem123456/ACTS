@@ -118,7 +118,7 @@ const metadataServices = [
   ['floor-wall-tiling', 'floorWallTiling'],
 ]
 for (const [slug, translationKey] of metadataServices) {
-  const { pageTitle, metaDescription } = en.services[translationKey]
+  const { pageTitle, metaDescription, intro, body } = en.services[translationKey]
   const title = pageTitle + ' | ACTS UAE'
   const path = '/services/' + slug
   const canonical = domain + path
@@ -134,6 +134,15 @@ for (const [slug, translationKey] of metadataServices) {
   ]) {
     const pattern = new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`)
     html = replace(html, pattern, `<meta ${attribute}="${name}" content="${esc(value)}" />`)
+  }
+  if (slug === 'floor-wall-tiling') {
+    const tilingSchema = {
+      '@context': 'https://schema.org', '@type': 'Service',
+      name: pageTitle, description: metaDescription, url: canonical,
+      provider: { '@type': 'Organization', name: 'ACTS', url: domain + '/' },
+    }
+    const fallback = `<div id="root"><script type="application/ld+json">${JSON.stringify(tilingSchema).replace(/</g, '\\u003c')}</script><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(pageTitle)}</h1><p>${esc(intro)}</p><p>${esc(body)}</p><a href="/contact">Contact ACTS</a></main></div>`
+    html = replace(html, /<div id="root"><\/div>/, fallback)
   }
   await writeFile(resolve(dist, '.' + path + '.html'), html)
 }
