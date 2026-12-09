@@ -116,6 +116,7 @@ const mepPages = new Map([
   ['electrical-works', 'electricalWorks'],
   ['plumbing', 'plumbing'],
   ['hvac', 'hvac'],
+  ['air-conditioning', 'airConditioning'],
 ])
 const interiorScopePages = new Map([
   ['renovation-refurbishment', 'generalRenovation'],
@@ -171,7 +172,7 @@ for (const [slug, translationKey] of metadataServices) {
       }).join('')}</ul></nav>`
       : ''
     const serviceScope = mepPages.has(slug)
-      ? `<h2>What we do</h2><ul>${en.services[translationKey].workTypes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul><nav aria-label="Related services"><ul><li><a href="/services/mechanical-works">Mechanical works</a></li><li><a href="/services/annual-maintenance">Annual maintenance</a></li></ul></nav>`
+      ? `<h2>What we do</h2><ul>${en.services[translationKey].workTypes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul><nav aria-label="Related services"><ul>${slug === 'air-conditioning' ? '<li><a href="/services/hvac">HVAC systems</a></li>' : ''}<li><a href="/services/mechanical-works">Mechanical works</a></li><li><a href="/services/annual-maintenance">Annual maintenance</a></li></ul></nav>`
       : annualScope || interiorScope
     const heading = (mepPages.has(slug) || interiorScopePages.has(slug)) ? en.services[translationKey].name : pageTitle
     const fallback = `<div id="root"><script type="application/ld+json">${JSON.stringify(serviceSchema).replace(/</g, '\\u003c')}</script><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(heading)}</h1><p>${esc(intro)}</p><p>${esc(body)}</p><a href="/contact">Contact ACTS</a>${serviceScope}</main></div>`
