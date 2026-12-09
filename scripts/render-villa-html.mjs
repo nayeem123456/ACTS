@@ -15,6 +15,8 @@ const loadSourceData = async (file) => {
 const { villaPaths, villaSlug } = await loadSourceData('src/config/villaLocale.ts')
 const { dubaiServiceSeo, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
 
+const { serviceCategories, getServiceBySlug } = await loadSourceData('src/data/services.ts')
+
 function esc(value) {
   return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 }
@@ -58,7 +60,11 @@ for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes]) 
   const planningSection = isVilla
     ? `<section aria-labelledby="villa-planning-guide-title"><h2 id="villa-planning-guide-title">${esc(guide.heading)}</h2>${guide.questions.map(({ question, answer }) => `<h3>${esc(question)}</h3><p>${esc(answer)}</p>`).join('')}</section>`
     : ''
-  const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${relatedNav}${planningSection}${gallerySection}</main></div>`
+  const poolPhoto = slug === 'swimming-pool-construction' ? getServiceBySlug(slug) : null
+  const poolImage = poolPhoto
+    ? `<img src="${esc(poolPhoto.imageUrl)}" alt="${esc(poolPhoto.alt)}" width="960" height="1280" loading="lazy" decoding="async" style="display:block;width:100%;max-width:35rem;height:auto;margin-top:1rem" />`
+    : ''
+  const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${poolImage}${relatedNav}${planningSection}${gallerySection}</main></div>`
   const alternates = isVilla ? Object.entries(villaPaths).map(([language, localePath]) => `<link rel="alternate" hreflang="${language}" href="${esc(domain + localePath)}" data-acts-locale-alternate="true" />`).join('') : ''
   let html = replace(template, /<html lang="en" dir="ltr">/, `<html lang="${lang}" dir="${dir}">`)
   html = replace(html, /<title>.*?<\/title>/, `<title>${title}</title>`)
@@ -76,6 +82,10 @@ for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes]) 
     'property:og:locale': `${lang}_AE`,
     'name:twitter:title': `${heading} | ACTS UAE`,
     'name:twitter:description': description,
+    ...(poolPhoto ? {
+      'property:og:image': domain + poolPhoto.imageUrl,
+      'name:twitter:image': domain + poolPhoto.imageUrl,
+    } : {}),
   }
   for (const [key, value] of Object.entries(meta)) {
     const [attribute, name] = key.split(/:(.*)/s)
@@ -118,7 +128,6 @@ for (const [slug, translationKey] of metadataServices) {
   await writeFile(resolve(dist, '.' + path + '.html'), html)
 }
 // Use the same catalogue and labels as the interactive public directory.
-const { serviceCategories } = await loadSourceData('src/data/services.ts')
 const directoryPath = '/services'
 const directoryTitle = 'Comprehensive Services Directory — ACTS UAE'
 const directoryDescription = 'Explore ACTS technical contracting and renovation services, including villa renovation, landscaping and swimming pool construction in Dubai.'

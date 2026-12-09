@@ -111,6 +111,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
         title={dubaiSeo ? title : serviceData.pageTitle || `${title} — ACTS UAE`}
         description={dubaiSeo?.description || serviceData.metaDescription || intro}
         canonicalUrl={canonicalPath}
+        ogImage={service.slug === 'swimming-pool-construction' ? service.imageUrl : undefined}
         alternateLocales={isVillaPilot ? villaPaths : undefined}
       />
 
