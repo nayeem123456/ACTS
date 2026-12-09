@@ -132,6 +132,7 @@ const specialtyScopePages = new Map([
   ['fencing-works', 'fencingWorks'],
   ['home-automation', 'homeAutomation'],
   ['underground-armoured-cable', 'undergroundCable'],
+  ['signboard-works', 'signboardWorks'],
 ])
 const metadataServices = [
   ...mepPages,
@@ -142,7 +143,7 @@ const metadataServices = [
 ]
 for (const [slug, translationKey] of metadataServices) {
   const { pageTitle, metaDescription, intro, body } = en.services[translationKey]
-  const title = ((mepPages.has(slug) || ['cement-board-partitions', 'office-workstations', 'acoustic-panels', 'parking-sheds', 'fencing-works', 'home-automation', 'underground-armoured-cable'].includes(slug)) ? pageTitle.replace(/ — ACTS UAE$/, '') : pageTitle) + ' | ACTS UAE'
+  const title = ((mepPages.has(slug) || ['cement-board-partitions', 'office-workstations', 'acoustic-panels', 'parking-sheds', 'fencing-works', 'home-automation', 'underground-armoured-cable', 'signboard-works'].includes(slug)) ? pageTitle.replace(/ — ACTS UAE$/, '') : pageTitle) + ' | ACTS UAE'
   const path = '/services/' + slug
   const canonical = domain + path
   let html = replace(template, /<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
