@@ -11,9 +11,16 @@ export const poolPaths = {
   ar: '/ar/services/swimming-pool-construction',
 } as const
 
+export const landscapingSlug = 'landscaping'
+export const landscapingPaths = {
+  en: '/services/landscaping',
+  ar: '/ar/services/landscaping',
+} as const
+
 export const localizedServiceRoutes = [
   { slug: villaSlug, paths: villaPaths },
   { slug: poolSlug, paths: poolPaths },
+  { slug: landscapingSlug, paths: landscapingPaths },
 ] as const
 
 export function serviceLocaleForPath(pathname: string) {
