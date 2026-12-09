@@ -142,3 +142,35 @@ export const poolPlanningGuide = {
     ],
   },
 } as const
+
+// Buyer guidance reflects Dubai utility advice, not a fixed watering prescription.
+export const landscapingPlanningGuide = {
+  en: {
+    heading: 'Planning garden irrigation in Dubai',
+    questions: [
+      {
+        question: 'Can shrubs and lawn use the same irrigation schedule?',
+        answer: 'Ask for separate zones when planting beds and natural lawn have different watering needs. A drip line can deliver water close to shrub roots. For lawn sprinklers, check that the spray covers the lawn rather than nearby paving.',
+      },
+      {
+        question: 'What should I check before replacing an irrigation system?',
+        answer: 'Note where water pools or plants stay dry, and photograph the current valves and timer. Check for leaks and ask how to adjust the schedule as the weather changes. Water during cooler hours to limit evaporation.',
+      },
+    ],
+    source: { label: 'DEWA garden irrigation guidance', url: 'https://www.dewa.gov.ae/en/consumer/sustainability/sustainability-and-conservation/smart-living-tools' },
+  },
+  ar: {
+    heading: 'تخطيط ري الحدائق في دبي',
+    questions: [
+      {
+        question: 'هل يناسب جدول ري واحد الشجيرات والعشب الطبيعي؟',
+        answer: 'اطلب تقسيم الحديقة إلى مناطق ري مستقلة إذا اختلفت احتياجات أحواض الزراعة عن احتياجات العشب الطبيعي. يمكن للري بالتنقيط إيصال الماء إلى قرب جذور الشجيرات. وإذا استخدمت الرشاشات للعشب، فتأكد من توجيهها نحوه لا نحو الممرات.',
+      },
+      {
+        question: 'ما الذي ينبغي فحصه قبل استبدال نظام الري؟',
+        answer: 'حدد أماكن تجمع الماء أو جفاف النباتات، والتقط صوراً للصمامات والمؤقت الحالي. افحص التسربات واسأل عن طريقة تعديل جدول الري مع تغيّر الطقس. اختر ساعات أقل حرارة للري للحد من التبخر.',
+      },
+    ],
+    source: { label: 'إرشادات ديوا لري المزروعات', url: 'https://www.dewa.gov.ae/ar-AE/consumer/sustainability/sustainability-and-conservation/irrigation' },
+  },
+} as const

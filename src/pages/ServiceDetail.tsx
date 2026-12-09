@@ -17,12 +17,12 @@ import { SEOHead } from '../components/ui/SEOHead'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { NotFound } from './NotFound'
 import { getServiceBySlug, allServices, getServiceImage } from '../data/services'
-import { dubaiServiceSeo, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
+import { dubaiServiceSeo, landscapingPlanningGuide, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
 import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
 import { siteConfig, toAbsoluteUrl } from '../config/site'
-import { poolSlug, serviceLocaleForPath, villaSlug } from '../config/villaLocale'
+import { landscapingSlug, poolSlug, serviceLocaleForPath, villaSlug } from '../config/villaLocale'
 import { JsonLd } from '../components/ui/JsonLd'
 
 export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
@@ -89,8 +89,10 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
   const isVillaPilot = service.slug === villaSlug
   const localeKey = isArabic ? 'ar' : 'en'
   const planningGuide = isVillaPilot ? villaPlanningGuide[localeKey]
-    : service.slug === poolSlug ? poolPlanningGuide[localeKey] : null
-  const planningGuideId = isVillaPilot ? 'villa-planning-guide-title' : 'pool-planning-guide-title'
+    : service.slug === poolSlug ? poolPlanningGuide[localeKey]
+    : service.slug === landscapingSlug ? landscapingPlanningGuide[localeKey] : null
+  const planningGuideId = isVillaPilot ? 'villa-planning-guide-title'
+    : service.slug === landscapingSlug ? 'landscaping-planning-guide-title' : 'pool-planning-guide-title'
   const galleryExample = isVillaPilot ? villaGalleryExample[isArabic ? 'ar' : 'en'] : null
   const serviceLocale = serviceLocaleForPath(pathname)
   const canonicalPath = serviceLocale?.paths[serviceLocale.lang] ?? `/services/${service.slug}`
@@ -280,6 +282,10 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                       <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>{answer}</p>
                     </div>
                   ))}
+                  {service.slug === landscapingSlug && {
+                    en: <a href={landscapingPlanningGuide.en.source.url}>{landscapingPlanningGuide.en.source.label}</a>,
+                    ar: <a href={landscapingPlanningGuide.ar.source.url}>{landscapingPlanningGuide.ar.source.label}</a>,
+                  }[localeKey]}
                 </section>
               )}
 
