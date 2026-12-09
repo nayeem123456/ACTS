@@ -140,7 +140,7 @@ const en = {
       name: 'Renovation & Refurbishment',
       description:
         'General renovation and refurbishment services for residential and commercial properties in the UAE.',
-      pageTitle: 'Renovation & Refurbishment Services — ACTS UAE',
+      pageTitle: 'Home & Commercial Renovation Services in the UAE',
       metaDescription:
         'ACTS delivers renovation and refurbishment services for residential and commercial properties across the UAE. Contact us to discuss your project.',
       intro:
@@ -723,7 +723,7 @@ const en = {
       name: 'Annual Maintenance Contract Services',
       description:
         'Planned annual maintenance contract services for UAE residential and commercial properties, covering electrical, plumbing, HVAC, and general maintenance.',
-      pageTitle: 'Annual Maintenance Contract Services — ACTS UAE',
+      pageTitle: 'Annual Building Maintenance Contracts in the UAE',
       metaDescription:
         'ACTS provides annual maintenance contracts for UAE properties, covering planned and responsive maintenance for electrical, plumbing, HVAC, and general building systems.',
       intro:
@@ -769,8 +769,8 @@ const en = {
     pestControl: {
       name: 'Pest Control',
       description: 'Professional pest control programmes for villas, offices, warehouses, and commercial properties across the UAE.',
-      pageTitle: 'Pest Control Services — ACTS UAE',
-      metaDescription: 'Reliable pest control services for residential and commercial properties across the UAE.',
+      pageTitle: 'Ant & Pest Control Services in the UAE',
+      metaDescription: 'ACTS provides ant, cockroach, rodent and other pest control services for homes and commercial properties across the UAE.',
       intro: 'Protect your property with a planned pest control service designed for safe, practical, and long-lasting results.',
       body: 'Our teams assess the property, identify the source of infestation, apply suitable treatments, and provide practical prevention guidance for ongoing protection.',
       workTypes: ['Inspection and pest assessment', 'Cockroach and ant control', 'Rodent control', 'Mosquito and fly treatment', 'Preventive maintenance programmes'],

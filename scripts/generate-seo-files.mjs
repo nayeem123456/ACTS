@@ -10,10 +10,10 @@ const servicesSource = readFileSync(resolve(root, 'src/data/services.ts'), 'utf8
 const serviceSlugs = [...servicesSource.matchAll(/slug:\s*'([^']+)'/g)].map((match) => match[1])
 const routes = ['/', '/about', '/services', ...serviceSlugs.map((slug) => `/services/${slug}`), '/projects', '/contact', '/ar/services/villa-renovation-refurbishment']
 const uniqueRoutes = [...new Set(routes)]
-const lastmod = new Date().toISOString().slice(0, 10)
+// Build dates are not dates of significant page changes.
 
 const urlEntries = uniqueRoutes
-  .map((route) => `  <url>\n    <loc>${domain}${route === '/' ? '/' : route}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)
+  .map((route) => `  <url>\n    <loc>${domain}${route === '/' ? '/' : route}</loc>\n  </url>`)
   .join('\n')
 
 writeFileSync(

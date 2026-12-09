@@ -79,3 +79,57 @@ for (const { lang, path, slug } of [...localeRoutes, ...englishPriorityRoutes]) 
   await mkdir(dirname(output), { recursive: true })
   await writeFile(output, html)
 }
+
+// Give these existing services their English metadata before React starts.
+// Keep their app shell and visible content unchanged.
+const { default: en } = await loadSourceData('src/i18n/locales/en.ts')
+const metadataServices = [
+  ['renovation-refurbishment', 'generalRenovation'],
+  ['annual-maintenance', 'annualMaintenance'],
+  ['pest-control', 'pestControl'],
+]
+for (const [slug, translationKey] of metadataServices) {
+  const { pageTitle, metaDescription } = en.services[translationKey]
+  const title = pageTitle + ' | ACTS UAE'
+  const path = '/services/' + slug
+  const canonical = domain + path
+  let html = replace(template, /<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
+  html = replace(html, /<\/head>/i, `<link rel="canonical" href="${esc(canonical)}" />\n</head>`)
+  for (const [attribute, name, value] of [
+    ['name', 'description', metaDescription],
+    ['property', 'og:title', title],
+    ['property', 'og:description', metaDescription],
+    ['property', 'og:url', canonical],
+    ['name', 'twitter:title', title],
+    ['name', 'twitter:description', metaDescription],
+  ]) {
+    const pattern = new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`)
+    html = replace(html, pattern, `<meta ${attribute}="${name}" content="${esc(value)}" />`)
+  }
+  await writeFile(resolve(dist, '.' + path + '.html'), html)
+}
+// The public directory already links to these same pages after React starts.
+// Serve its priority links in a standalone HTML asset, never in the shared SPA shell.
+const directoryPath = '/services'
+const directoryTitle = 'Comprehensive Services Directory — ACTS UAE'
+const directoryDescription = 'Explore ACTS technical contracting and renovation services, including villa renovation, landscaping and swimming pool construction in Dubai.'
+const directoryCanonical = esc(domain + directoryPath)
+const directoryLinks = [...localeRoutes.filter(({ lang }) => lang === 'en'), ...englishPriorityRoutes]
+  .map(({ path, slug }) => `<li><a href="${esc(path)}">${esc(dubaiServiceSeo[slug].en.heading)}</a></li>`).join('')
+const directoryRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>Technical Contracting &amp; Renovation Services</h1><p>${esc(directoryDescription)}</p><nav aria-label="Dubai services"><ul>${directoryLinks}</ul></nav></main></div>`
+let directoryHtml = replace(template, /<title>.*?<\/title>/, `<title>${esc(directoryTitle)}</title>`)
+directoryHtml = replace(directoryHtml, /<\/head>/i, `<link rel="canonical" href="${directoryCanonical}" />\n</head>`)
+const directoryMeta = {
+  'name:description': directoryDescription,
+  'property:og:title': directoryTitle,
+  'property:og:description': directoryDescription,
+  'property:og:url': domain + directoryPath,
+  'name:twitter:title': directoryTitle,
+  'name:twitter:description': directoryDescription,
+}
+for (const [key, value] of Object.entries(directoryMeta)) {
+  const [attribute, name] = key.split(/:(.*)/s)
+  directoryHtml = replace(directoryHtml, new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`), `<meta ${attribute}="${name}" content="${esc(value)}" />`)
+}
+directoryHtml = replace(directoryHtml, /<div id="root"><\/div>/, directoryRoot)
+await writeFile(resolve(dist, '.' + directoryPath + '.html'), directoryHtml)
