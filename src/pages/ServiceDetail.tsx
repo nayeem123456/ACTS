@@ -17,7 +17,7 @@ import { SEOHead } from '../components/ui/SEOHead'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { NotFound } from './NotFound'
 import { getServiceBySlug, allServices, getServiceImage } from '../data/services'
-import { dubaiServiceSeo, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
+import { dubaiServiceSeo, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
 import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
@@ -87,7 +87,10 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
 
   const isRenovation = service.slug.includes('renovat')
   const isVillaPilot = service.slug === villaSlug
-  const planningGuide = isVillaPilot ? villaPlanningGuide[isArabic ? 'ar' : 'en'] : null
+  const localeKey = isArabic ? 'ar' : 'en'
+  const planningGuide = isVillaPilot ? villaPlanningGuide[localeKey]
+    : service.slug === poolSlug ? poolPlanningGuide[localeKey] : null
+  const planningGuideId = isVillaPilot ? 'villa-planning-guide-title' : 'pool-planning-guide-title'
   const galleryExample = isVillaPilot ? villaGalleryExample[isArabic ? 'ar' : 'en'] : null
   const serviceLocale = serviceLocaleForPath(pathname)
   const canonicalPath = serviceLocale?.paths[serviceLocale.lang] ?? `/services/${service.slug}`
@@ -267,8 +270,8 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
               )}
 
               {planningGuide && (
-                <section aria-labelledby="villa-planning-guide-title" style={{ marginBottom: '3rem' }}>
-                  <h2 id="villa-planning-guide-title" style={{ fontSize: '1.35rem', marginBottom: '0.75rem' }}>
+                <section aria-labelledby={planningGuideId} style={{ marginBottom: '3rem' }}>
+                  <h2 id={planningGuideId} style={{ fontSize: '1.35rem', marginBottom: '0.75rem' }}>
                     {planningGuide.heading}
                   </h2>
                   {planningGuide.questions.map(({ question, answer }) => (

@@ -13,7 +13,7 @@ const loadSourceData = async (file) => {
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 }
 const { localizedServiceRoutes, landscapingSlug, poolSlug, villaSlug } = await loadSourceData('src/config/villaLocale.ts')
-const { dubaiServiceSeo, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
+const { dubaiServiceSeo, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
 
 const { serviceCategories, getServiceBySlug } = await loadSourceData('src/data/services.ts')
 
@@ -66,9 +66,10 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
   const gallerySection = isVilla
     ? `<section aria-labelledby="villa-gallery-example-title"><h2 id="villa-gallery-example-title">${esc(example.heading)}</h2><p>${esc(example.description)}</p><a href="${esc(villaGalleryExample.path)}">${esc(example.linkLabel)}</a></section>`
     : ''
-  const guide = villaPlanningGuide[lang]
-  const planningSection = isVilla
-    ? `<section aria-labelledby="villa-planning-guide-title"><h2 id="villa-planning-guide-title">${esc(guide.heading)}</h2>${guide.questions.map(({ question, answer }) => `<h3>${esc(question)}</h3><p>${esc(answer)}</p>`).join('')}</section>`
+  const guide = isVilla ? villaPlanningGuide[lang] : slug === poolSlug ? poolPlanningGuide[lang] : null
+  const guideId = isVilla ? 'villa-planning-guide-title' : 'pool-planning-guide-title'
+  const planningSection = guide
+    ? `<section aria-labelledby="${guideId}"><h2 id="${guideId}">${esc(guide.heading)}</h2>${guide.questions.map(({ question, answer }) => `<h3>${esc(question)}</h3><p>${esc(answer)}</p>`).join('')}</section>`
     : ''
   const poolPhoto = slug === poolSlug ? getServiceBySlug(slug) : null
   const poolImage = poolPhoto

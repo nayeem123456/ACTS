@@ -111,3 +111,34 @@ export const villaPlanningGuide = {
     ],
   },
 } as const
+
+
+// Scope questions for comparing quotes, not promises of cost or approvals.
+export const poolPlanningGuide = {
+  en: {
+    heading: 'Planning a swimming pool in Dubai',
+    questions: [
+      {
+        question: 'What should I compare in two pool construction quotes?',
+        answer: 'Check that both quotes cover the same pool dimensions, shell and waterproofing, finish, filtration, lighting, testing and handover. Ask which items, such as paving around the pool or access work, are included and which are priced separately.',
+      },
+      {
+        question: 'Should I refurbish my pool or build a new one?',
+        answer: 'For an existing pool, list any leaks, damaged finishes or equipment problems and ask which parts can be retained after an inspection. For a new pool, share the space available, access to the garden and your preferred dimensions before comparing scopes.',
+      },
+    ],
+  },
+  ar: {
+    heading: 'التخطيط لإنشاء مسبح في دبي',
+    questions: [
+      {
+        question: 'ما الذي أقارنه بين عرضَي سعر لإنشاء مسبح؟',
+        answer: 'تحقّق من أن العرضين يتناولان أبعاد المسبح نفسها، والهيكل والعزل المائي والتشطيبات والترشيح والإضاءة والاختبار والتسليم. اسأل عمّا يشمله السعر، وما يُحسب بشكل منفصل، مثل رصف المنطقة المحيطة بالمسبح أو تجهيز ممر الدخول.',
+      },
+      {
+        question: 'هل أجدّد المسبح القائم أم أنشئ مسبحاً جديداً؟',
+        answer: 'إذا كان لديك مسبح قائم، اذكر أي تسرّب أو تلف في التشطيبات أو أعطال في المعدات، واسأل عمّا يمكن الإبقاء عليه بعد المعاينة. ولإنشاء مسبح جديد، حدّد المساحة المتاحة وطريقة الوصول إلى الحديقة والأبعاد المفضّلة قبل مقارنة نطاق الأعمال.',
+      },
+    ],
+  },
+} as const
