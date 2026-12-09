@@ -17,7 +17,7 @@ import { SEOHead } from '../components/ui/SEOHead'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { NotFound } from './NotFound'
 import { getServiceBySlug, allServices, getServiceImage } from '../data/services'
-import { dubaiServiceSeo, villaGalleryExample } from '../data/dubaiServiceSeo'
+import { dubaiServiceSeo, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
 import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
@@ -86,6 +86,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
 
   const isRenovation = service.slug.includes('renovat')
   const isVillaPilot = service.slug === villaSlug
+  const planningGuide = isVillaPilot ? villaPlanningGuide[isArabic ? 'ar' : 'en'] : null
   const galleryExample = isVillaPilot ? villaGalleryExample[isArabic ? 'ar' : 'en'] : null
   const canonicalPath = isVillaPilot
     ? pilotSlug ? villaPaths.ar : villaPaths.en
@@ -259,6 +260,20 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                     ))}
                   </ul>
                 </div>
+              )}
+
+              {planningGuide && (
+                <section aria-labelledby="villa-planning-guide-title" style={{ marginBottom: '3rem' }}>
+                  <h2 id="villa-planning-guide-title" style={{ fontSize: '1.35rem', marginBottom: '0.75rem' }}>
+                    {planningGuide.heading}
+                  </h2>
+                  {planningGuide.questions.map(({ question, answer }) => (
+                    <div key={question} style={{ marginBottom: '1rem' }}>
+                      <h3 style={{ fontSize: '1.1rem', marginBottom: '0.35rem' }}>{question}</h3>
+                      <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>{answer}</p>
+                    </div>
+                  ))}
+                </section>
               )}
 
               {galleryExample && (

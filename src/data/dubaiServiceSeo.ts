@@ -57,3 +57,33 @@ export const villaGalleryExample = {
     linkLabel: 'شاهد الفيلا في معرض مشاريع أكتس',
   },
 } as const
+
+// Buyer guidance only: no fixed rates, duration or promise to obtain approvals.
+export const villaPlanningGuide = {
+  en: {
+    heading: 'Planning a villa renovation in Dubai',
+    questions: [
+      {
+        question: 'What affects the cost of a villa renovation?',
+        answer: 'A kitchen or bathroom upgrade is a different scope from changing the layout of a whole villa. The rooms involved, the finishes you choose, and whether electrical, plumbing or air-conditioning systems need work all affect the quote. When comparing quotes, check which materials, removal work and finishing are included.',
+      },
+      {
+        question: 'What should I confirm before choosing a start date?',
+        answer: 'Confirm the rooms and changes in scope, whether you need to keep parts of the villa usable, and how materials and workers can access the property. Ask your community management what permissions or access arrangements apply before agreeing on a start date.',
+      },
+    ],
+  },
+  ar: {
+    heading: 'التخطيط لتجديد فيلا في دبي',
+    questions: [
+      {
+        question: 'ما العوامل التي تؤثر في تكلفة تجديد الفيلا؟',
+        answer: 'يختلف نطاق تجديد مطبخ أو حمّام عن تغيير توزيع المساحات في الفيلا بأكملها. يتأثر عرض السعر بعدد الغرف المعنية ونوع التشطيبات والحاجة إلى أعمال الكهرباء أو السباكة أو التكييف. وعند مقارنة العروض، تحقّق من المواد وأعمال الإزالة والتشطيبات المشمولة في كل عرض.',
+      },
+      {
+        question: 'ما الذي ينبغي تأكيده قبل تحديد موعد بدء العمل؟',
+        answer: 'حدّد الغرف والتغييرات المطلوبة، وما إذا كنت بحاجة إلى إبقاء بعض أجزاء الفيلا قابلة للاستخدام، وكيفية دخول العمال وإيصال المواد. واستفسر من إدارة المجمّع السكني عن التصاريح أو ترتيبات الدخول التي تنطبق على مشروعك قبل الاتفاق على موعد البدء.',
+      },
+    ],
+  },
+} as const
