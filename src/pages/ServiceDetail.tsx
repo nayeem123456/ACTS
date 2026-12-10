@@ -29,8 +29,11 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
   const { pathname } = useLocation()
   const params = useParams<{ slug: string }>()
   const slug = pilotSlug ?? params.slug
-  const { t, i18n } = useTranslation()
-  const isArabic = i18n.language === 'ar'
+  const serviceLocale = serviceLocaleForPath(pathname)
+  // The explicit route wins on the first render, before i18n subscriptions update.
+  const { t, i18n } = useTranslation(undefined, { lng: serviceLocale?.lang })
+  const pageLanguage = serviceLocale?.lang ?? i18n.language
+  const isArabic = pageLanguage === 'ar'
 
   const [rfqOpen, setRfqOpen] = useState(false)
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -47,7 +50,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
 
   // Extract service data from i18n
   const serviceKey = service.nameKey.split('.')[1]
-  const serviceData = (i18n.getResourceBundle(i18n.language, 'translation')?.services || {})[serviceKey] || {}
+  const serviceData = (i18n.getResourceBundle(pageLanguage, 'translation')?.services || {})[serviceKey] || {}
 
   const dubaiSeo = Object.prototype.hasOwnProperty.call(dubaiServiceSeo, service.slug)
     ? dubaiServiceSeo[service.slug][isArabic ? 'ar' : 'en']
@@ -94,7 +97,6 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
   const planningGuideId = isVillaPilot ? 'villa-planning-guide-title'
     : service.slug === landscapingSlug ? 'landscaping-planning-guide-title' : 'pool-planning-guide-title'
   const galleryExample = isVillaPilot ? villaGalleryExample[isArabic ? 'ar' : 'en'] : null
-  const serviceLocale = serviceLocaleForPath(pathname)
   const canonicalPath = serviceLocale?.paths[serviceLocale.lang] ?? `/services/${service.slug}`
   const poolAltArabic = service.slug === poolSlug && isArabic
     ? mediaManifest.find((media) => media.optimizedPath === service.imageUrl)?.altAr
@@ -119,6 +121,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
         title={dubaiSeo ? title : serviceData.pageTitle || `${title} — ACTS UAE`}
         description={dubaiSeo?.description || serviceData.metaDescription || intro}
         canonicalUrl={canonicalPath}
+        contentLanguage={pageLanguage}
         ogImage={service.slug === poolSlug ? service.imageUrl : undefined}
         alternateLocales={serviceLocale?.paths}
       />

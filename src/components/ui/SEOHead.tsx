@@ -6,6 +6,7 @@ interface SEOHeadProps {
   title?: string
   description?: string
   canonicalUrl?: string
+  contentLanguage?: string
   alternateLocales?: Readonly<Record<'en' | 'ar', string>>
   ogImage?: string
   ogType?: string
@@ -17,6 +18,7 @@ export function SEOHead({
   title,
   description,
   canonicalUrl,
+  contentLanguage,
   alternateLocales,
   ogImage = '/hero-uae-skyline.jpg',
   ogType = 'website',
@@ -24,7 +26,7 @@ export function SEOHead({
   structuredData,
 }: SEOHeadProps) {
   const { i18n } = useTranslation()
-  const currentLang = i18n.language
+  const currentLang = contentLanguage ?? i18n.language
 
   useEffect(() => {
     // 1. Title
@@ -75,7 +77,7 @@ export function SEOHead({
       canonicalLink.setAttribute('href', absoluteCanonicalUrl)
     }
 
-    // Keep alternate locale links scoped to the villa pilot pair.
+    // Keep alternate locale links scoped to the current page.
     document.head.querySelectorAll('link[data-acts-locale-alternate]').forEach((tag) => tag.remove())
     if (alternateLocales && !robots.includes('noindex')) {
       for (const [hreflang, path] of Object.entries(alternateLocales)) {
