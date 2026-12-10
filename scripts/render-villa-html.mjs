@@ -133,6 +133,7 @@ const specialtyScopePages = new Map([
   ['home-automation', 'homeAutomation'],
   ['underground-armoured-cable', 'undergroundCable'],
   ['signboard-works', 'signboardWorks'],
+  ['pest-control', 'pestControl'],
 ])
 // Finish the existing sitemap inventory without expanding service claims.
 const compactScopePages = new Map([
@@ -145,7 +146,6 @@ const metadataServices = [
   ...mepPages,
   ...specialtyScopePages,
   ['annual-maintenance', 'annualMaintenance'],
-  ['pest-control', 'pestControl'],
   ['floor-wall-tiling', 'floorWallTiling'],
 ]
 for (const [slug, translationKey] of metadataServices) {
