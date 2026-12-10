@@ -126,6 +126,10 @@ export const poolPlanningGuide = {
         question: 'Should I refurbish my pool or build a new one?',
         answer: 'For an existing pool, list any leaks, damaged finishes or equipment problems and ask which parts can be retained after an inspection. For a new pool, share the space available, access to the garden and your preferred dimensions before comparing scopes.',
       },
+      {
+        question: 'What can affect a swimming pool construction timeline in Dubai?',
+        answer: 'Before scheduling, check how much room there is for excavation equipment and whether the pool layout, equipment location and any required permissions are settled. Ask the contractor to separate excavation and shell work from waterproofing, finishes and final testing. If paving or landscaping is part of the job, confirm how it fits into the programme before agreeing on a handover date.',
+      },
     ],
   },
   ar: {
@@ -138,6 +142,10 @@ export const poolPlanningGuide = {
       {
         question: 'هل أجدّد المسبح القائم أم أنشئ مسبحاً جديداً؟',
         answer: 'إذا كان لديك مسبح قائم، اذكر أي تسرّب أو تلف في التشطيبات أو أعطال في المعدات، واسأل عمّا يمكن الإبقاء عليه بعد المعاينة. ولإنشاء مسبح جديد، حدّد المساحة المتاحة وطريقة الوصول إلى الحديقة والأبعاد المفضّلة قبل مقارنة نطاق الأعمال.',
+      },
+      {
+        question: 'ما العوامل التي قد تؤثر في مدة إنشاء مسبح في دبي؟',
+        answer: 'قبل تحديد موعد البدء، تحقّق من المساحة المتاحة لدخول معدات الحفر، ومن اعتماد مخطط المسبح وموقع المعدات واستيفاء أي موافقات مطلوبة. اطلب من المقاول فصل مراحل الحفر وتنفيذ الهيكل عن العزل المائي والتشطيبات والاختبار النهائي. وإذا شمل العمل الرصف أو تنسيق الحديقة، فاسأل عن ترتيب هذه الأعمال ضمن الجدول قبل الاتفاق على موعد التسليم.',
       },
     ],
   },
