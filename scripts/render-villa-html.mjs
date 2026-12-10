@@ -277,6 +277,10 @@ const projectsRoot = `<div id="root"><main style="max-width:50rem;margin:3rem au
 projectsHtml = replace(projectsHtml, /<div id="root"><\/div>/, projectsRoot)
 await writeFile(resolve(dist, '.' + projectsPath + '.html'), projectsHtml)
 
+const { siteConfig: contactSite } = await loadSourceData('src/config/site.ts', (source) =>
+  source.replaceAll('import.meta.env.', 'process.env.'))
+const { buildOrganizationSchema } = await loadSourceData('src/data/organizationSchema.ts')
+const organizationJson = JSON.stringify(buildOrganizationSchema(domain, contactSite)).replace(/</g, '\\u003c')
 const aboutPath = '/about'
 const aboutTitle = en.about.pageTitle + ' | ACTS UAE'
 let aboutHtml = replace(template, /<title>.*?<\/title>/, `<title>${esc(aboutTitle)}</title>`)
@@ -294,13 +298,11 @@ for (const [key, value] of Object.entries(aboutMeta)) {
   const name = rest.join(':')
   aboutHtml = replace(aboutHtml, new RegExp(`<meta ${attribute}="${name}" content="[^"]*"\\s*\\/?\\s*>`), `<meta ${attribute}="${name}" content="${esc(value)}" />`)
 }
-const aboutRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(en.about.headline)}</h1><p>${esc(en.about.overviewText)}</p><nav aria-label="Explore ACTS"><ul><li><a href="/services">Explore ACTS services</a></li><li><a href="/projects">See the project gallery</a></li><li><a href="/contact">Contact ACTS</a></li></ul></nav></main></div>`
+const aboutRoot = `<div id="root"><script type="application/ld+json">${organizationJson}</script><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(en.about.headline)}</h1><p>${esc(en.about.overviewText)}</p><nav aria-label="Explore ACTS"><ul><li><a href="/services">Explore ACTS services</a></li><li><a href="/projects">See the project gallery</a></li><li><a href="/contact">Contact ACTS</a></li></ul></nav><p><a href="tel:${esc(contactSite.phone)}">${esc(contactSite.phoneDisplay)}</a></p></main></div>`
 aboutHtml = replace(aboutHtml, /<div id="root"><\/div>/, aboutRoot)
 await writeFile(resolve(dist, '.' + aboutPath + '.html'), aboutHtml)
 
 const { contactPageText } = await loadSourceData('src/data/contactPageText.ts')
-const { siteConfig: contactSite } = await loadSourceData('src/config/site.ts', (source) =>
-  source.replaceAll('import.meta.env.', 'process.env.'))
 const contactPath = '/contact'
 const contactTitle = contactPageText.title + ' | ' + contactSite.companyName + ' UAE'
 let contactHtml = replace(template, /<title>.*?<\/title>/, `<title>${esc(contactTitle)}</title>`)

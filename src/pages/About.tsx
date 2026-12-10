@@ -4,6 +4,11 @@ import { ShieldCheck, Target, Award, ArrowRight, Clock, Compass, Activity, Build
 import { SEOHead } from '../components/ui/SEOHead'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { RFQModal } from '../components/ui/RFQModal'
+import { JsonLd } from '../components/ui/JsonLd'
+import { siteConfig } from '../config/site'
+import { buildOrganizationSchema } from '../data/organizationSchema'
+
+const organizationSchema = buildOrganizationSchema(siteConfig.domain, siteConfig)
 
 export function About() {
   const { t, i18n } = useTranslation()
@@ -12,6 +17,7 @@ export function About() {
 
   return (
     <>
+      <JsonLd data={organizationSchema} />
       <SEOHead
         title={t('about.pageTitle')}
         description={t('about.metaDescription')}
