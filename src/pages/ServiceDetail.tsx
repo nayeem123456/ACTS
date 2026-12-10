@@ -22,7 +22,7 @@ import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
 import { siteConfig, toAbsoluteUrl } from '../config/site'
-import { landscapingSlug, poolSlug, serviceLocaleForPath, villaSlug } from '../config/villaLocale'
+import { landscapingSlug, localizedServiceRoutes, poolSlug, serviceLocaleForPath, villaSlug } from '../config/villaLocale'
 import { JsonLd } from '../components/ui/JsonLd'
 
 export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
@@ -395,7 +395,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                     {related.map((rel: any) => (
                       <Link
                         key={rel.id}
-                        to={`/services/${rel.slug}`}
+                        to={(serviceLocale && localizedServiceRoutes.find(({ slug }) => slug === rel.slug)?.paths[serviceLocale.lang]) || `/services/${rel.slug}`}
                         className="related-service-link"
                       >
                         <Wrench size={14} style={{ color: 'var(--color-gold)', flexShrink: 0 }} />

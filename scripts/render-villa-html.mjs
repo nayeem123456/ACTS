@@ -54,10 +54,10 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
   const schemaScript = `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
   // React replaces the fallback root with its own Service JSON-LD on startup.
   const languageNav = paths ? `<nav${isVilla ? '' : ' style="min-height:44px;margin-bottom:12px"'} aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a data-${isVilla ? 'villa' : slug === poolSlug ? 'pool' : 'landscaping'}-switch href="${paths[other]}" hreflang="${other}" lang="${other}">${other === 'ar' ? 'العربية' : 'English'}</a></nav>` : ''
-  const relatedNav = isVilla ? '' : slug === poolSlug && lang === 'ar'
-    ? '<nav aria-label="خدمات ذات صلة"><ul><li><a href="/ar/services/villa-renovation-refurbishment">تجديد الفلل في دبي</a></li></ul></nav>'
-    : slug === landscapingSlug && lang === 'ar'
-    ? '<nav aria-label="خدمات ذات صلة"><ul><li><a href="/ar/services/villa-renovation-refurbishment">تجديد الفلل في دبي</a></li><li><a href="/ar/services/swimming-pool-construction">إنشاء مسابح في دبي</a></li></ul></nav>' : technicalServices[slug]
+  const relatedNav = paths
+    ? `<nav aria-label="${lang === 'ar' ? 'خدمات ذات صلة' : 'Related services'}"><ul>${localeRoutes.filter((entry) => entry.lang === lang).reverse()
+      .filter((entry) => entry.path !== path)
+      .map((entry) => `<li><a href="${esc(entry.path)}">${esc(dubaiServiceSeo[entry.slug][lang].heading)}</a></li>`).join('')}</ul></nav>` : technicalServices[slug]
     ? `<nav aria-label="Related services"><ul>${technicalServices[slug].map(([linkSlug, label]) => `<li><a href="/services/${esc(linkSlug)}">${esc(label)}</a></li>`).join('')}</ul></nav>`
     : `<nav aria-label="Related services"><ul>${localeRoutes.filter((entry) => entry.lang === 'en').reverse()
     .filter((entry) => entry.path !== path)
