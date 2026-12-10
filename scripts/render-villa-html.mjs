@@ -12,7 +12,7 @@ const loadSourceData = async (file, mapInput = (input) => input) => {
   const { outputText } = ts.transpileModule(input, { compilerOptions: { module: ts.ModuleKind.ESNext } })
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 }
-const { localizedServiceRoutes, landscapingSlug, mechanicalSlug, poolSlug, villaSlug } = await loadSourceData('src/config/villaLocale.ts')
+const { localizedServiceRoutes, epoxySlug, landscapingSlug, mechanicalSlug, poolSlug, villaSlug } = await loadSourceData('src/config/villaLocale.ts')
 const { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
 
 const { serviceCategories, getServiceBySlug } = await loadSourceData('src/data/services.ts')
@@ -29,8 +29,8 @@ function replace(html, pattern, replacement) {
 const localeRoutes = localizedServiceRoutes.flatMap(({ slug, paths }) =>
   Object.entries(paths).map(([lang, path]) => ({ lang, path, slug, paths })))
 const technicalServices = {
-  'mechanical-works': [['plumbing', 'Plumbing'], ['hvac', 'HVAC'], ['annual-maintenance', 'Annual maintenance']],
-  'epoxy-floor': [['civil-works', 'Civil works'], ['interior-painting', 'Interior painting']],
+  [mechanicalSlug]: [['plumbing', 'Plumbing', 'السباكة'], ['hvac', 'HVAC', 'التكييف والتهوية'], ['annual-maintenance', 'Annual maintenance', 'الصيانة السنوية']],
+  [epoxySlug]: [['civil-works', 'Civil works', 'الأعمال المدنية'], ['interior-painting', 'Interior painting', 'الدهانات الداخلية']],
 }
 const technicalRoutes = Object.keys(technicalServices).filter((slug) => !localizedServiceRoutes.some((entry) => entry.slug === slug)).map((slug) => ({
   lang: 'en', path: `/services/${slug}`, slug,
@@ -38,7 +38,6 @@ const technicalRoutes = Object.keys(technicalServices).filter((slug) => !localiz
 
 for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes]) {
   const isVilla = slug === villaSlug
-  const isMechanical = slug === mechanicalSlug
   const other = lang === 'ar' ? 'en' : 'ar'
   const dir = lang === 'ar' ? 'rtl' : 'ltr'
   const { heading, description, quoteHelp } = dubaiServiceSeo[slug][lang]
@@ -54,20 +53,15 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
   }
   const schemaScript = `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
   // React replaces the fallback root with its own Service JSON-LD on startup.
-  const languageNav = paths ? `<nav${isVilla ? '' : ' style="min-height:44px;margin-bottom:12px"'} aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a data-${isVilla ? 'villa' : slug === poolSlug ? 'pool' : isMechanical ? 'mechanical' : 'landscaping'}-switch href="${paths[other]}" hreflang="${other}" lang="${other}">${other === 'ar' ? 'العربية' : 'English'}</a></nav>` : ''
-  const mechanicalArabicLinks = [['plumbing', 'السباكة'], ['hvac', 'التكييف والتهوية'], ['annual-maintenance', 'الصيانة السنوية']]
-  const relatedNav = isMechanical && lang === 'ar'
-    ? `<nav aria-label="خدمات ذات صلة باللغة الإنجليزية"><ul>${mechanicalArabicLinks.map(([linkSlug, label]) => `<li><a href="/services/${esc(linkSlug)}" hreflang="en">${esc(label)} (بالإنجليزية)</a></li>`).join('')}</ul></nav>`
-    : isMechanical && lang === 'en'
-    ? `<nav aria-label="Related services"><ul>${technicalServices[slug].map(([linkSlug, label]) => `<li><a href="/services/${esc(linkSlug)}">${esc(label)}</a></li>`).join('')}</ul></nav>`
-    : paths
-    ? `<nav aria-label="${lang === 'ar' ? 'خدمات ذات صلة' : 'Related services'}"><ul>${localeRoutes.filter((entry) => entry.lang === lang && entry.slug !== mechanicalSlug).reverse()
+  const languageNav = paths ? `<nav${isVilla ? '' : ' style="min-height:44px;margin-bottom:12px"'} aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a data-${isVilla ? 'villa' : slug === poolSlug ? 'pool' : slug === mechanicalSlug ? 'mechanical' : slug === epoxySlug ? 'epoxy' : 'landscaping'}-switch href="${paths[other]}" hreflang="${other}" lang="${other}">${other === 'ar' ? 'العربية' : 'English'}</a></nav>` : ''
+  const technicalLinks = technicalServices[slug]
+  const relatedNav = technicalLinks
+    ? lang === 'ar'
+      ? `<nav aria-label="خدمات ذات صلة باللغة الإنجليزية"><ul>${technicalLinks.map(([linkSlug, , label]) => `<li><a href="/services/${esc(linkSlug)}" hreflang="en">${esc(label)} (بالإنجليزية)</a></li>`).join('')}</ul></nav>`
+      : `<nav aria-label="Related services"><ul>${technicalLinks.map(([linkSlug, label]) => `<li><a href="/services/${esc(linkSlug)}">${esc(label)}</a></li>`).join('')}</ul></nav>`
+    : `<nav aria-label="${lang === 'ar' ? 'خدمات ذات صلة' : 'Related services'}"><ul>${localeRoutes.filter((entry) => entry.lang === lang && !Object.hasOwn(technicalServices, entry.slug)).reverse()
       .filter((entry) => entry.path !== path)
-      .map((entry) => `<li><a href="${esc(entry.path)}">${esc(dubaiServiceSeo[entry.slug][lang].heading)}</a></li>`).join('')}</ul></nav>` : technicalServices[slug]
-    ? `<nav aria-label="Related services"><ul>${technicalServices[slug].map(([linkSlug, label]) => `<li><a href="/services/${esc(linkSlug)}">${esc(label)}</a></li>`).join('')}</ul></nav>`
-    : `<nav aria-label="Related services"><ul>${localeRoutes.filter((entry) => entry.lang === 'en' && entry.slug !== mechanicalSlug).reverse()
-    .filter((entry) => entry.path !== path)
-    .map((entry) => `<li><a href="${esc(entry.path)}">${esc(dubaiServiceSeo[entry.slug].en.heading)}</a></li>`).join('')}</ul></nav>`
+      .map((entry) => `<li><a href="${esc(entry.path)}">${esc(dubaiServiceSeo[entry.slug][lang].heading)}</a></li>`).join('')}</ul></nav>`
   const example = villaGalleryExample[lang]
   const gallerySection = isVilla
     ? `<section aria-labelledby="villa-gallery-example-title"><h2 id="villa-gallery-example-title">${esc(example.heading)}</h2><p>${esc(example.description)}</p><a href="${esc(villaGalleryExample.path)}">${esc(example.linkLabel)}</a></section>`

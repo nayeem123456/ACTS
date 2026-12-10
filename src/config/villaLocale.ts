@@ -23,11 +23,18 @@ export const mechanicalPaths = {
   ar: '/ar/services/mechanical-works',
 } as const
 
+export const epoxySlug = 'epoxy-floor'
+export const epoxyPaths = {
+  en: '/services/epoxy-floor',
+  ar: '/ar/services/epoxy-floor',
+} as const
+
 export const localizedServiceRoutes = [
   { slug: villaSlug, paths: villaPaths },
   { slug: poolSlug, paths: poolPaths },
   { slug: landscapingSlug, paths: landscapingPaths },
   { slug: mechanicalSlug, paths: mechanicalPaths },
+  { slug: epoxySlug, paths: epoxyPaths },
 ] as const
 
 export function serviceLocaleForPath(pathname: string) {
