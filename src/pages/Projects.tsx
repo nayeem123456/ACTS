@@ -33,9 +33,7 @@ export function Projects() {
     url: asset.optimizedPath,
     title: isArabic ? asset.altAr : asset.alt,
     category: asset.category.toUpperCase(),
-    note: isArabic
-      ? 'مشروع معتمد تم تنفيذه في دولة الإمارات بواسطة أكتس (ACTS).'
-      : 'Verified turnkey project delivered across the UAE by ACTS.',
+    note: isArabic ? 'معرض مشاريع أكتس' : 'ACTS project gallery',
   }))
 
   const handleOpenPhoto = (index: number) => {
@@ -120,8 +118,8 @@ export function Projects() {
           {/* Photo Count */}
           <div className="reveal-text delay-2" style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '1.5rem' }}>
             {isArabic
-              ? `عرض ${filteredAssets.length} صورة من أصل 50+ مشروعاً منجزاً في الإمارات`
-              : `Showing ${filteredAssets.length} verified photographs from 50+ delivered UAE projects`}
+              ? `عرض ${filteredAssets.length} صورة`
+              : `Showing ${filteredAssets.length} photos`}
           </div>
 
           {/* Image Grid */}
