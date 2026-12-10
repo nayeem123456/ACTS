@@ -33,7 +33,7 @@ export function Home() {
   // FAQ accordion state
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
-  // Select verified highlight images from manifest with exact valid IDs
+  // Select existing gallery images by their manifest IDs
   const highlightAssets = mediaManifest.filter((m) =>
     ['renovation-04', 'pool-02', 'landscaping-02', 'renovation-01', 'civil-01', 'landscaping-04'].includes(m.id)
   )
@@ -43,8 +43,8 @@ export function Home() {
     title: isArabic ? asset.altAr : asset.alt,
     category: asset.category.toUpperCase(),
     note: isArabic
-      ? 'صورة أصلية من مكتبة مشاريع أكتس المنجزة في الإمارات.'
-      : 'Authentic project photograph from ACTS UAE portfolio.',
+      ? 'صورة من معرض أكتس.'
+      : 'Photo from the ACTS gallery.',
   }))
 
   const handleOpenPhoto = (index: number) => {
@@ -648,15 +648,15 @@ export function Home() {
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '2.5rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
-              <span className="section-label reveal-badge">{t('home.featuredProjectsTitle')}</span>
+              <span className="section-label reveal-badge">{isArabic ? 'معرض الصور' : 'Photo Gallery'}</span>
               <h2 className="section-title reveal-text delay-1">
-                {isArabic ? 'أبرز مشاريعنا المنجزة في الإمارات' : 'Selected Project Highlights Across the UAE'}
+                {isArabic ? 'صور مختارة للتجديد والمسابح وتنسيق الحدائق' : 'Renovation, Pool and Landscaping Photos'}
               </h2>
               <div className="gold-line reveal-text delay-2" />
             </div>
 
             <Link to="/projects" className="btn btn--ghost reveal-on-scroll delay-2" style={{ color: 'var(--color-gold)' }}>
-              <span>{isArabic ? 'عرض معرض المشاريع (50+ مشروع)' : 'View Full Portfolio (50+ Projects)'}</span>
+              <span>{isArabic ? 'عرض جميع الصور' : 'View All Photos'}</span>
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -671,7 +671,7 @@ export function Home() {
                 tabIndex={0}
                 role="button"
                 onKeyDown={(e) => e.key === 'Enter' && handleOpenPhoto(index)}
-                aria-label={`View ${asset.alt}`}
+                aria-label={isArabic ? `عرض ${asset.altAr}` : `View ${asset.alt}`}
               >
                 <img
                   src={asset.optimizedPath}
