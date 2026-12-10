@@ -182,3 +182,14 @@ export const landscapingPlanningGuide = {
     source: { label: 'إرشادات ديوا لري المزروعات', url: 'https://www.dewa.gov.ae/ar-AE/consumer/sustainability/sustainability-and-conservation/irrigation' },
   },
 } as const
+
+export const landscapingQuoteGuide = {
+  en: {
+    heading: 'How to compare Dubai garden landscaping quotes',
+    answer: 'Ask each contractor to itemize removal of old surfaces, preparation under new paving or turf, and what is included for irrigation and outdoor lighting. If you’re keeping part of the garden, mark it on a photo so both quotes cover the same area. Before agreeing, confirm which materials are included and who will show you how to operate any new irrigation controls.',
+  },
+  ar: {
+    heading: 'كيف تقارن بين عرضَي سعر لتنسيق حديقة في دبي؟',
+    answer: 'اطلب من كل مقاول تفصيل تكلفة إزالة الأسطح القديمة وتجهيز الأرض أسفل التبليط أو العشب الصناعي الجديد، وتوضيح ما يشمله العرض من أعمال الري والإضاءة الخارجية. إذا أردت الإبقاء على جزء من الحديقة، حدده في صورة حتى يغطي العرضان المساحة نفسها. وقبل الموافقة، تأكد من المواد المشمولة ومن سيشرح لك طريقة تشغيل أدوات التحكم الجديدة بالري، إن وُجدت.',
+  },
+} as const

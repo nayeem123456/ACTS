@@ -13,7 +13,7 @@ const loadSourceData = async (file, mapInput = (input) => input) => {
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 }
 const { localizedServiceRoutes, landscapingSlug, poolSlug, villaSlug } = await loadSourceData('src/config/villaLocale.ts')
-const { dubaiServiceSeo, landscapingPlanningGuide, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
+const { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
 
 const { serviceCategories, getServiceBySlug } = await loadSourceData('src/data/services.ts')
 
@@ -71,11 +71,15 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
   const planningSection = guide
     ? `<section aria-labelledby="${guideId}"><h2 id="${guideId}">${esc(guide.heading)}</h2>${guide.questions.map(({ question, answer }) => `<h3>${esc(question)}</h3><p>${esc(answer)}</p>`).join('')}${guide.source ? `<a href="${esc(guide.source.url)}">${esc(guide.source.label)}</a>` : ''}</section>`
     : ''
+  const quoteGuide = landscapingQuoteGuide[lang]
+  const quoteSection = slug === landscapingSlug
+    ? `<section aria-labelledby="landscaping-quote-guide-title"><h2 id="landscaping-quote-guide-title">${esc(quoteGuide.heading)}</h2><p>${esc(quoteGuide.answer)}</p></section>`
+    : ''
   const poolPhoto = slug === poolSlug ? getServiceBySlug(slug) : null
   const poolImage = poolPhoto
     ? `<img src="${esc(poolPhoto.imageUrl)}" alt="${esc(lang === 'ar' ? 'حمام سباحة مكتمل مع موزاييك وعشب صناعي وحديقة منسقة' : poolPhoto.alt)}" width="960" height="1280" loading="lazy" decoding="async" style="display:block;width:100%;max-width:35rem;height:auto;margin-top:1rem" />`
     : ''
-  const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${poolImage}${relatedNav}${planningSection}${gallerySection}</main></div>`
+  const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${poolImage}${relatedNav}${planningSection}${quoteSection}${gallerySection}</main></div>`
   const alternates = paths ? Object.entries(paths).map(([language, localePath]) => `<link rel="alternate" hreflang="${language}" href="${esc(domain + localePath)}" data-acts-locale-alternate="true" />`).join('') : ''
   let html = replace(template, /<html lang="en" dir="ltr">/, `<html lang="${lang}" dir="${dir}">`)
   html = replace(html, /<title>.*?<\/title>/, `<title>${title}</title>`)

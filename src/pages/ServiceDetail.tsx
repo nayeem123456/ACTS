@@ -17,7 +17,7 @@ import { SEOHead } from '../components/ui/SEOHead'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { NotFound } from './NotFound'
 import { getServiceBySlug, allServices, getServiceImage } from '../data/services'
-import { dubaiServiceSeo, landscapingPlanningGuide, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
+import { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
 import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
@@ -286,6 +286,17 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                     en: <a href={landscapingPlanningGuide.en.source.url}>{landscapingPlanningGuide.en.source.label}</a>,
                     ar: <a href={landscapingPlanningGuide.ar.source.url}>{landscapingPlanningGuide.ar.source.label}</a>,
                   }[localeKey]}
+                </section>
+              )}
+
+              {service.slug === landscapingSlug && (
+                <section aria-labelledby="landscaping-quote-guide-title" style={{ marginBottom: '3rem' }}>
+                  <h2 id="landscaping-quote-guide-title" style={{ fontSize: '1.35rem', marginBottom: '0.75rem' }}>
+                    {landscapingQuoteGuide[localeKey].heading}
+                  </h2>
+                  <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+                    {landscapingQuoteGuide[localeKey].answer}
+                  </p>
                 </section>
               )}
 
