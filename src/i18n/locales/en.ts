@@ -238,7 +238,7 @@ const en = {
       name: 'Air Conditioning',
       description:
         'Air conditioning system supply, installation, and maintenance for UAE residential and commercial properties.',
-      pageTitle: 'Air Conditioning Services — ACTS UAE',
+      pageTitle: 'AC Installation & Servicing in the UAE',
       metaDescription:
         'ACTS supplies and installs air conditioning systems for UAE homes and commercial buildings. Contact us for consultation and installation.',
       intro:
@@ -262,7 +262,7 @@ const en = {
       name: 'HVAC',
       description:
         'Heating, ventilation, and air conditioning system design, installation, and maintenance for UAE buildings.',
-      pageTitle: 'HVAC Systems — ACTS UAE',
+      pageTitle: 'HVAC Design, Installation & Commissioning in the UAE',
       metaDescription:
         'ACTS provides HVAC system design, installation, and maintenance for UAE residential and commercial buildings.',
       intro:
