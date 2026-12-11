@@ -16,6 +16,8 @@ const { localizedServiceRoutes, epoxySlug, landscapingSlug, mechanicalSlug, pool
 const { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
 
 const { serviceCategories, getServiceBySlug } = await loadSourceData('src/data/services.ts')
+const { default: en } = await loadSourceData('src/i18n/locales/en.ts')
+const { default: localizedMechanicalArabic } = await loadSourceData('src/i18n/locales/ar.ts')
 
 function esc(value) {
   return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
@@ -79,7 +81,10 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
   const poolImage = poolPhoto
     ? `<img src="${esc(poolPhoto.imageUrl)}" alt="${esc(lang === 'ar' ? 'حمام سباحة مكتمل مع موزاييك وعشب صناعي وحديقة منسقة' : poolPhoto.alt)}" width="960" height="1280" loading="lazy" decoding="async" style="display:block;width:100%;max-width:35rem;height:auto;margin-top:1rem" />`
     : ''
-  const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${poolImage}${relatedNav}${planningSection}${quoteSection}${gallerySection}</main></div>`
+  const serviceScope = slug === mechanicalSlug ? (lang === 'ar' ? localizedMechanicalArabic : en).services.mechanicalWorks.workTypes : null
+  const scopeHeading = lang === 'ar' ? 'نطاق الأعمال والمهام المشمولة' : 'Scope of Work & Capabilities'
+  const scopeSection = serviceScope ? `<section aria-labelledby="mechanical-scope-title"><h2 id="mechanical-scope-title">${esc(scopeHeading)}</h2><ul>${serviceScope.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></section>` : ''
+  const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${poolImage}${scopeSection}${relatedNav}${planningSection}${quoteSection}${gallerySection}</main></div>`
   const alternates = paths ? Object.entries(paths).map(([language, localePath]) => `<link rel="alternate" hreflang="${language}" href="${esc(domain + localePath)}" data-acts-locale-alternate="true" />`).join('') : ''
   let html = replace(template, /<html lang="en" dir="ltr">/, `<html lang="${lang}" dir="${dir}">`)
   html = replace(html, /<title>.*?<\/title>/, `<title>${title}</title>`)
@@ -115,7 +120,6 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
 
 // Give these existing services their English metadata before React starts.
 // For selected routes, show the existing service copy before the app starts.
-const { default: en } = await loadSourceData('src/i18n/locales/en.ts')
 const mepPages = new Map([
   ['electrical-works', 'electricalWorks'],
   ['plumbing', 'plumbing'],
