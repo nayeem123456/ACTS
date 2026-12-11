@@ -37,7 +37,7 @@ export const serviceCategories: ServiceCategory[] = [
         descriptionKey: 'services.villaRenovation.description',
         imageUrl: '/media/images/renovation-refurbishment/villa-exterior-pool-garden.jpg',
         alt: 'Completed luxury villa exterior with pool and landscaped garden in UAE',
-        relatedSlugs: ['landscaping', 'swimming-pool-construction', 'civil-works'],
+        relatedSlugs: ['landscaping', 'swimming-pool-construction', 'civil-works', 'mechanical-works'],
       },
       {
         id: 'general-renovation',

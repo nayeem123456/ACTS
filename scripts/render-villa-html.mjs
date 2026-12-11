@@ -61,7 +61,10 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
     ? lang === 'ar'
       ? `<nav aria-label="خدمات ذات صلة باللغة الإنجليزية"><ul>${technicalLinks.map(([linkSlug, , label]) => `<li><a href="/services/${esc(linkSlug)}" hreflang="en">${esc(label)} (بالإنجليزية)</a></li>`).join('')}</ul></nav>`
       : `<nav aria-label="Related services"><ul>${technicalLinks.map(([linkSlug, label]) => `<li><a href="/services/${esc(linkSlug)}">${esc(label)}</a></li>`).join('')}</ul></nav>`
-    : `<nav aria-label="${lang === 'ar' ? 'خدمات ذات صلة' : 'Related services'}"><ul>${localeRoutes.filter((entry) => entry.lang === lang && !Object.hasOwn(technicalServices, entry.slug)).reverse()
+    : `<nav aria-label="${lang === 'ar' ? 'خدمات ذات صلة' : 'Related services'}"><ul>${localeRoutes.filter((entry) => entry.lang === lang && (
+      !Object.hasOwn(technicalServices, entry.slug) ||
+      (isVilla && entry.slug === mechanicalSlug && getServiceBySlug(slug).relatedSlugs.includes(entry.slug))
+    )).reverse()
       .filter((entry) => entry.path !== path)
       .map((entry) => `<li><a href="${esc(entry.path)}">${esc(dubaiServiceSeo[entry.slug][lang].heading)}</a></li>`).join('')}</ul></nav>`
   const example = villaGalleryExample[lang]
