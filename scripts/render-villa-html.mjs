@@ -155,7 +155,7 @@ const metadataServices = [
 for (const [slug, translationKey] of metadataServices) {
   const { pageTitle, metaDescription, intro, body } = en.services[translationKey]
   const compact = compactScopePages.has(slug)
-  const title = ((compact || mepPages.has(slug) || ['cement-board-partitions', 'office-workstations', 'acoustic-panels', 'parking-sheds', 'fencing-works', 'home-automation', 'underground-armoured-cable', 'signboard-works'].includes(slug)) ? pageTitle.replace(/ — ACTS UAE$/, '') : pageTitle) + ' | ACTS UAE'
+  const title = pageTitle.replace(/ — ACTS UAE$/, '') + ' | ACTS UAE'
   const path = '/services/' + slug
   const canonical = domain + path
   let html = replace(template, /<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
