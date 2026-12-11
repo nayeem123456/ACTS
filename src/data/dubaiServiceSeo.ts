@@ -193,3 +193,14 @@ export const landscapingQuoteGuide = {
     answer: 'اطلب من كل مقاول تفصيل تكلفة إزالة الأسطح القديمة وتجهيز الأرض أسفل التبليط أو العشب الصناعي الجديد، وتوضيح ما يشمله العرض من أعمال الري والإضاءة الخارجية. إذا أردت الإبقاء على جزء من الحديقة، حدده في صورة حتى يغطي العرضان المساحة نفسها. وقبل الموافقة، تأكد من المواد المشمولة ومن سيشرح لك طريقة تشغيل أدوات التحكم الجديدة بالري، إن وُجدت.',
   },
 } as const
+
+export const signboardQuoteGuide = {
+  en: {
+    heading: "Request a signboard quote in Dubai",
+    answer: "Send the site location, a photo of the mounting surface, approximate dimensions and your logo or artwork. Say whether you need lighting and whether the sign is new or a replacement. When comparing quotes, check whether fabrication, removal of the old sign and installation are included. For exterior signs, ask building management and the relevant authority which approvals apply before scheduling installation.",
+  },
+  ar: {
+    heading: "طلب عرض سعر للافتة في دبي",
+    answer: "أرسل موقع التركيب وصورة لسطح التثبيت والأبعاد التقريبية والشعار أو التصميم. وضّح إذا كنت تحتاج إلى إضاءة، وما إذا كانت اللافتة جديدة أم بديلة عن لوحة قائمة. عند مقارنة العروض، تحقّق مما إذا كان السعر يشمل التصنيع وإزالة اللافتة القديمة والتركيب. للافتات الخارجية، استفسر من إدارة المبنى والجهة المختصة عن الموافقات المطلوبة قبل تحديد موعد التركيب.",
+  },
+} as const

@@ -13,7 +13,7 @@ const loadSourceData = async (file, mapInput = (input) => input) => {
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 }
 const { localizedServiceRoutes, epoxySlug, landscapingSlug, mechanicalSlug, poolSlug, villaSlug } = await loadSourceData('src/config/villaLocale.ts')
-const { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
+const { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, signboardQuoteGuide, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
 
 const { serviceCategories, getServiceBySlug } = await loadSourceData('src/data/services.ts')
 const { default: en } = await loadSourceData('src/i18n/locales/en.ts')
@@ -209,8 +209,11 @@ for (const [slug, translationKey] of metadataServices) {
     const serviceScope = mepPages.has(slug)
       ? `<h2>What we do</h2><ul>${en.services[translationKey].workTypes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul><nav aria-label="Related services"><ul>${slug === 'air-conditioning' ? '<li><a href="/services/hvac">HVAC systems</a></li>' : ''}<li><a href="/services/mechanical-works">Mechanical works</a></li><li><a href="/services/annual-maintenance">Annual maintenance</a></li></ul></nav>`
       : annualScope || specialtyScope
+    const signboardQuote = slug === 'signboard-works'
+      ? `<section aria-labelledby="signboard-quote-guide-title"><h2 id="signboard-quote-guide-title">${esc(signboardQuoteGuide.en.heading)}</h2><p>${esc(signboardQuoteGuide.en.answer)}</p></section>`
+      : ''
     const heading = (mepPages.has(slug) || specialtyScopePages.has(slug)) ? en.services[translationKey].name : pageTitle
-    const fallback = `<div id="root"><script type="application/ld+json">${JSON.stringify(serviceSchema).replace(/</g, '\\u003c')}</script><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(heading)}</h1><p>${esc(intro)}</p><p>${esc(body)}</p><a href="/contact">Contact ACTS</a>${serviceScope}</main></div>`
+    const fallback = `<div id="root"><script type="application/ld+json">${JSON.stringify(serviceSchema).replace(/</g, '\\u003c')}</script><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(heading)}</h1><p>${esc(intro)}</p><p>${esc(body)}</p><a href="/contact">Contact ACTS</a>${serviceScope}${signboardQuote}</main></div>`
     html = replace(html, /<div id="root"><\/div>/, fallback)
   }
   await writeFile(resolve(dist, '.' + path + '.html'), html)

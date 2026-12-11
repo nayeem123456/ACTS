@@ -17,7 +17,7 @@ import { SEOHead } from '../components/ui/SEOHead'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { NotFound } from './NotFound'
 import { getServiceBySlug, allServices, getServiceImage } from '../data/services'
-import { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
+import { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, signboardQuoteGuide, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
 import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
@@ -299,6 +299,17 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                   </h2>
                   <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
                     {landscapingQuoteGuide[localeKey].answer}
+                  </p>
+                </section>
+              )}
+
+              {service.slug === 'signboard-works' && (
+                <section aria-labelledby="signboard-quote-guide-title" style={{ marginBottom: '3rem' }}>
+                  <h2 id="signboard-quote-guide-title" style={{ fontSize: '1.35rem', marginBottom: '0.75rem' }}>
+                    {signboardQuoteGuide[localeKey].heading}
+                  </h2>
+                  <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+                    {signboardQuoteGuide[localeKey].answer}
                   </p>
                 </section>
               )}
