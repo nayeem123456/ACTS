@@ -289,7 +289,7 @@ export const serviceCategories: ServiceCategory[] = [
         descriptionKey: 'services.officeWorkstations.description',
         imageUrl: '/media/images/client-services/office-workstations.jpg',
         alt: 'Office workstations and commercial joinery fit-out',
-        relatedSlugs: ['kitchen-joinery', 'gypsum-partitions'],
+        relatedSlugs: ['kitchen-joinery', 'gypsum-partitions', 'signboard-works'],
       },
       {
         id: 'acoustic-panels',
