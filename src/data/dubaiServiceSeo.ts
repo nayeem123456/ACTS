@@ -56,12 +56,12 @@ export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSe
   'swimming-pool-construction': {
     en: {
       heading: 'Swimming Pool Construction in Dubai',
-      description: 'ACTS builds swimming pools in Dubai, including concrete pool shells, mosaic finishes, filtration, and underwater lighting.',
+      description: 'ACTS builds and maintains pools for villas and commercial properties in Dubai. Construction covers concrete shells, mosaic finishes, filtration, and lighting.',
       quoteHelp: 'For a quote, share your location, approximate pool size, and whether you are planning a new pool or refurbishing an existing one.',
     },
     ar: {
       heading: 'إنشاء مسابح في دبي',
-      description: 'تتولى أكتس إنشاء المسابح في دبي، بما يشمل الهياكل الخرسانية وتشطيبات الفسيفساء وأنظمة الترشيح والإضاءة تحت الماء.',
+      description: 'تنشئ أكتس المسابح وتصونها للفلل والعقارات التجارية في دبي. وتشمل أعمال الإنشاء الهياكل الخرسانية وتشطيبات الفسيفساء وأنظمة الترشيح والإضاءة.',
       quoteHelp: 'لطلب عرض سعر، أرسل موقع العقار وأبعاد المسبح التقريبية، واذكر ما إذا كنت تخطط لإنشاء مسبح جديد أو تجديد مسبح قائم.',
     },
   },
