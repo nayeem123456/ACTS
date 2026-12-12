@@ -699,7 +699,7 @@ const en = {
       name: 'Signboard Works',
       description:
         'Signage design, fabrication, and installation for UAE commercial and residential properties.',
-      pageTitle: 'Signboard Works — ACTS UAE',
+      pageTitle: 'Signboard Fabrication & Installation in Dubai and the UAE',
       metaDescription:
         'ACTS provides signboard fabrication and installation for UAE businesses and properties, including illuminated and non-illuminated signage.',
       intro:
