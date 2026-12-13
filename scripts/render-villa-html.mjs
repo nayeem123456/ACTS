@@ -334,3 +334,13 @@ for (const [key, value] of Object.entries(contactMeta)) {
 const contactRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(contactPageText.heading)}</h1><p>${esc(contactPageText.introduction)}</p><ul><li><a href="${esc('tel:' + contactSite.phone)}">Call ACTS</a></li><li><a href="${esc(contactSite.whatsappLink)}">Message ACTS on WhatsApp</a></li><li><a href="${esc('mailto:' + contactSite.email)}">Email ACTS</a></li></ul><p><a href="/services">Explore ACTS services</a></p></main></div>`
 contactHtml = replace(contactHtml, /<div id="root"><\/div>/, contactRoot)
 await writeFile(resolve(dist, '.' + contactPath + '.html'), contactHtml)
+
+// Render the homepage's existing priority service links in the initial response.
+// Keep the app script and other page templates unchanged.
+const homepageServiceLinks = [villaSlug, poolSlug, landscapingSlug].map((slug) => {
+  const service = getServiceBySlug(slug)
+  if (!service) throw new Error(`Unknown homepage service: ${slug}`)
+  return `<li><a href="/services/${esc(slug)}">${englishLabel(service.nameKey)}</a></li>`
+}).join('')
+const homepageRoot = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>ACTS Renovation &amp; Technical Services</h1><nav aria-label="Explore ACTS services"><h2>Explore our services</h2><ul>${homepageServiceLinks}</ul><p><a href="/services">View all services</a></p></nav></main></div>`
+await writeFile(resolve(dist, 'index.html'), replace(template, /<div id="root"><\/div>/, homepageRoot))
