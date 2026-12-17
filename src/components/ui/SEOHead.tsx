@@ -31,7 +31,9 @@ export function SEOHead({
   useEffect(() => {
     // 1. Title
     const formattedTitle = title
-      ? `${title} | ${siteConfig.companyName} UAE`
+      ? /ACTS UAE$|أكتس الإمارات$/.test(title.trim())
+        ? title
+        : `${title} | ${siteConfig.companyName} UAE`
       : siteConfig.defaultTitle
     document.title = formattedTitle
 
@@ -58,6 +60,7 @@ export function SEOHead({
     setMetaTag('property', 'og:image', absoluteImageUrl)
     setMetaTag('property', 'og:url', absoluteCanonicalUrl)
     setMetaTag('property', 'og:type', ogType)
+    setMetaTag('property', 'og:site_name', siteConfig.siteName)
     setMetaTag('property', 'og:locale', currentLang === 'ar' ? 'ar_AE' : 'en_AE')
     setMetaTag('name', 'twitter:card', 'summary_large_image')
     setMetaTag('name', 'twitter:title', formattedTitle)
