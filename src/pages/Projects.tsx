@@ -52,7 +52,7 @@ export function Projects() {
   return (
     <>
       <SEOHead
-        title={isArabic ? 'معرض المشاريع (50+ مشروع) — أكتس الإمارات' : 'Projects Portfolio (50+ Projects) — ACTS UAE'}
+        title={isArabic ? 'مشاريع التجديد والمسابح وتنسيق الحدائق في الإمارات' : 'Renovation, Pool & Landscaping Projects in the UAE'}
         description={t('projects.metaDescription')}
         canonicalUrl="/projects"
       />

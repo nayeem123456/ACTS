@@ -118,7 +118,10 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
     <>
       <JsonLd data={serviceSchema} />
       <SEOHead
-        title={dubaiSeo ? title : (serviceData.pageTitle || title).replace(/ — ACTS UAE$/, '')}
+        title={(() => {
+          const base = (dubaiSeo ? title : serviceData.pageTitle || title).replace(/ — ACTS UAE$/, '')
+          return !isArabic && !/Dubai|UAE/.test(base) ? `${base} in Dubai` : base
+        })()}
         description={dubaiSeo?.description || serviceData.metaDescription || intro}
         canonicalUrl={canonicalPath}
         contentLanguage={pageLanguage}

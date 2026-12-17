@@ -52,7 +52,7 @@ export function Services() {
   return (
     <>
       <SEOHead
-        title={isArabic ? 'دليل الخدمات الشامل — أكتس الإمارات' : 'Comprehensive Services Directory — ACTS UAE'}
+        title={isArabic ? 'خدمات التجديد والخدمات الفنية في دبي والإمارات' : 'Renovation & Technical Services in Dubai, UAE'}
         description={
           isArabic
             ? 'دليل خدمات شركة أكتس: مقاول معتمد لدى شركاء مشاريع في الإمارات، 10 سنوات شركة، 22 سنة خبرة، وتشطيبات أكثر سلاسة وجودة.'

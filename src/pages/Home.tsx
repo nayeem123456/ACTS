@@ -98,8 +98,12 @@ export function Home() {
   return (
     <>
       <SEOHead
-        title={t('hero.headline').split('\n')[0]}
-        description={t('hero.subheadline')}
+        title={isArabic ? 'تجديد الفلل والخدمات الفنية في دبي' : 'Villa Renovation & Technical Services in Dubai'}
+        description={
+          isArabic
+            ? 'تجديد الفلل وبناء المسابح وتنسيق الحدائق والخدمات الكهروميكانيكية والتشطيبات في دبي وجميع أنحاء الإمارات من أكتس. اتصل على +971 50 296 0925.'
+            : 'Villa renovation, swimming pools, landscaping, MEP and fit-out in Dubai & across the UAE by ACTS (10 yrs company, 22 yrs experience). Call +971 50 296 0925.'
+        }
         canonicalUrl="/"
       />
 
@@ -134,12 +138,13 @@ export function Home() {
           <h1 className="hero__headline">
             {isArabic ? (
               <>
-                نُحوّل المساحات. <em>نرتقي بالمعايير.</em>
+                تجديد الفلل والخدمات الفنية في دبي <br />
+                <em>نُحوّل المساحات. نرتقي بالمعايير.</em>
               </>
             ) : (
               <>
-                Transforming Spaces. <br />
-                <em>Elevating Standards.</em>
+                Villa Renovation & Technical Services in Dubai <br />
+                <em>Transforming Spaces. Elevating Standards.</em>
               </>
             )}
           </h1>
@@ -709,9 +714,9 @@ export function Home() {
             {walkthroughVideos.map((video, index) => (
               <article key={video.id} className={`video-card reveal-card delay-${index + 1}`}>
                 <video
-                  autoPlay
                   loop
                   muted
+                  controls
                   preload="none"
                   playsInline
                   disablePictureInPicture
