@@ -16,6 +16,7 @@ import { SEOHead } from '../components/ui/SEOHead'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
 import { siteConfig } from '../config/site'
+import { servicePathForLanguage } from '../config/villaLocale'
 import { mediaManifest } from '../data/mediaManifest'
 import { walkthroughVideos } from '../data/videos'
 
@@ -110,15 +111,18 @@ export function Home() {
       {/* ─── Hero Section ────────────────────────────────────────── */}
       <section className="hero">
         <div className="hero__bg">
-          <img
-            src="/hero-uae-skyline.jpg"
-            alt={t('hero.imageAlt')}
-            className="hero__img"
-            width={1376}
-            height={768}
-            fetchPriority="high"
-            decoding="async"
-          />
+          <picture>
+            <source type="image/webp" srcSet="/hero-uae-skyline-960.webp 960w, /hero-uae-skyline-1376.webp 1376w" sizes="100vw" />
+            <img
+              src="/hero-uae-skyline.jpg"
+              alt={t('hero.imageAlt')}
+              className="hero__img"
+              width={1376}
+              height={768}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
           <div className="hero__overlay" />
         </div>
 
@@ -387,7 +391,7 @@ export function Home() {
               </ul>
 
               <div className="reveal-on-scroll delay-4" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <Link to="/services/villa-renovation-refurbishment" className="btn btn--primary">
+                <Link to={servicePathForLanguage('villa-renovation-refurbishment', isArabic ? 'ar' : 'en')} className="btn btn--primary">
                   <span>{t('home.renovationCta')}</span>
                   <ArrowRight size={16} />
                 </Link>
@@ -422,7 +426,7 @@ export function Home() {
 
           <div className="services-grid">
             {/* 1. Renovation */}
-            <Link to="/services/villa-renovation-refurbishment" className="service-card reveal-card delay-1">
+            <Link to={servicePathForLanguage('villa-renovation-refurbishment', isArabic ? 'ar' : 'en')} className="service-card reveal-card delay-1">
               <div className="service-card__img-wrap">
                 <img
                   src="/media/images/renovation-refurbishment/villa-exterior-pool-garden.jpg"
@@ -453,7 +457,7 @@ export function Home() {
             </Link>
 
             {/* 2. Swimming Pools */}
-            <Link to="/services/swimming-pool-construction" className="service-card reveal-card delay-2">
+            <Link to={servicePathForLanguage('swimming-pool-construction', isArabic ? 'ar' : 'en')} className="service-card reveal-card delay-2">
               <div className="service-card__img-wrap">
                 <img
                   src="/media/images/swimming-pools/pool-completed-with-garden.jpg"
@@ -484,7 +488,7 @@ export function Home() {
             </Link>
 
             {/* 3. Landscape */}
-            <Link to="/services/landscaping" className="service-card reveal-card delay-3">
+            <Link to={servicePathForLanguage('landscaping', isArabic ? 'ar' : 'en')} className="service-card reveal-card delay-3">
               <div className="service-card__img-wrap">
                 <img
                   src="/media/images/landscaping-outdoor/landscaping-garden-steppers.jpg"

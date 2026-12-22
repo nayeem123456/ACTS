@@ -6,7 +6,7 @@ import { useTheme } from '../../hooks/useTheme'
 import { useScrolled } from '../../hooks/useScrolled'
 import { serviceCategories } from '../../data/services'
 import { setPreferredLanguage } from '../../i18n'
-import { serviceLocaleForPath } from '../../config/villaLocale'
+import { serviceLocaleForPath, servicePathForLanguage } from '../../config/villaLocale'
 import { searchContent, SearchResult } from '../../utils/searchIndex'
 
 interface NavbarProps {
@@ -21,6 +21,7 @@ export function Navbar({ onOpenRFQ }: NavbarProps) {
   const scrolled = useScrolled(50)
   const location = useLocation()
   const serviceLocale = serviceLocaleForPath(location.pathname)
+  const navigationLanguage = serviceLocale?.lang ?? (isArabic ? 'ar' : 'en')
   const alternateLanguage = serviceLocale?.lang === 'ar' ? 'en' : 'ar'
   const languageLabel = alternateLanguage === 'ar' ? 'العربية' : 'English'
 
@@ -122,7 +123,7 @@ export function Navbar({ onOpenRFQ }: NavbarProps) {
                     {cat.services.slice(0, 4).map((service) => (
                       <Link
                         key={service.id}
-                        to={`/services/${service.slug}`}
+                        to={servicePathForLanguage(service.slug, navigationLanguage)}
                         className="navbar__dropdown-item"
                       >
                         {t(service.nameKey)}
@@ -384,7 +385,7 @@ export function Navbar({ onOpenRFQ }: NavbarProps) {
                     {cat.services.map((s) => (
                       <Link
                         key={s.id}
-                        to={`/services/${s.slug}`}
+                        to={servicePathForLanguage(s.slug, navigationLanguage)}
                         className="mobile-menu__service"
                         onClick={() => setMobileMenuOpen(false)}
                       >

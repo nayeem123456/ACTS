@@ -16,7 +16,6 @@ const { localizedServiceRoutes } = await import(`data:text/javascript;base64,${B
 const routes = ['/', '/about', '/services', ...serviceSlugs.map((slug) => `/services/${slug}`), '/projects', '/contact', ...localizedServiceRoutes.map(({ paths }) => paths.ar)]
 const uniqueRoutes = [...new Set(routes)]
 if (uniqueRoutes.length !== routes.length) throw new Error('Duplicate routes in sitemap generation')
-const lastmod = new Date().toISOString().slice(0, 10)
 const alternates = new Map()
 for (const { paths } of localizedServiceRoutes) {
   alternates.set(paths.en, paths)
@@ -29,7 +28,7 @@ const urlEntries = uniqueRoutes
     const links = pair
       ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${domain}${pair.en}"/>\n    <xhtml:link rel="alternate" hreflang="ar" href="${domain}${pair.ar}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${domain}${pair.en}"/>`
       : ''
-    return `  <url>\n    <loc>${domain}${route === '/' ? '/' : route}</loc>\n    <lastmod>${lastmod}</lastmod>${links}\n  </url>`
+    return `  <url>\n    <loc>${domain}${route === '/' ? '/' : route}</loc>${links}\n  </url>`
   })
   .join('\n')
 

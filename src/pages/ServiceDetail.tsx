@@ -22,8 +22,9 @@ import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
 import { siteConfig, toAbsoluteUrl } from '../config/site'
-import { landscapingSlug, localizedServiceRoutes, poolSlug, serviceLocaleForPath, villaSlug } from '../config/villaLocale'
+import { landscapingSlug, poolSlug, serviceLocaleForPath, servicePathForLanguage, villaSlug } from '../config/villaLocale'
 import { JsonLd } from '../components/ui/JsonLd'
+import { buildOrganizationProvider } from '../data/organizationSchema'
 
 export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
   const { pathname } = useLocation()
@@ -56,6 +57,10 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
     ? dubaiServiceSeo[service.slug][isArabic ? 'ar' : 'en']
     : undefined
   const title = dubaiSeo?.heading || serviceData.name || t(service.nameKey)
+  // Keep the dedicated English fallback H1 and Service name after hydration.
+  const heading = !isArabic && (service.slug === 'floor-wall-tiling' || service.slug === 'annual-maintenance')
+    ? serviceData.pageTitle || title
+    : title
   const intro = dubaiSeo?.description || serviceData.intro || serviceData.description || t(service.descriptionKey)
   const body = serviceData.body || ''
   const workTypes: string[] = serviceData.workTypes || []
@@ -98,30 +103,23 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
     : service.slug === landscapingSlug ? 'landscaping-planning-guide-title' : 'pool-planning-guide-title'
   const galleryExample = isVillaPilot ? villaGalleryExample[isArabic ? 'ar' : 'en'] : null
   const canonicalPath = serviceLocale?.paths[serviceLocale.lang] ?? `/services/${service.slug}`
-  const poolAltArabic = service.slug === poolSlug && isArabic
+  const featuredAltArabic = isArabic && (isVillaPilot || service.slug === landscapingSlug || service.slug === poolSlug)
     ? mediaManifest.find((media) => media.optimizedPath === service.imageUrl)?.altAr
     : undefined
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: title,
+    name: heading,
     description: intro,
     url: toAbsoluteUrl(canonicalPath),
-    provider: {
-      '@type': 'Organization',
-      name: siteConfig.companyName,
-      url: toAbsoluteUrl('/'),
-    },
+    provider: buildOrganizationProvider(siteConfig.domain, siteConfig),
   }
 
   return (
     <>
       <JsonLd data={serviceSchema} />
       <SEOHead
-        title={(() => {
-          const base = (dubaiSeo ? title : serviceData.pageTitle || title).replace(/ — ACTS UAE$/, '')
-          return !isArabic && !/Dubai|UAE/.test(base) ? `${base} in Dubai` : base
-        })()}
+        title={(dubaiSeo ? title : serviceData.pageTitle || title).replace(/ — ACTS UAE$/, '')}
         description={dubaiSeo?.description || serviceData.metaDescription || intro}
         canonicalUrl={canonicalPath}
         contentLanguage={pageLanguage}
@@ -145,7 +143,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
               {service.category.toUpperCase()}
             </span>
             <h1 className="reveal-text delay-1" style={{ fontSize: 'clamp(2.2rem, 5vw, 3.2rem)', fontWeight: 800, margin: '0.25rem 0 1rem', lineHeight: 1.15 }}>
-              {title}
+              {heading}
             </h1>
             <div className="gold-line reveal-text delay-2" />
             <p className="reveal-text delay-2" style={{ fontSize: '1.15rem', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '1.5rem', maxWidth: '820px' }}>
@@ -156,7 +154,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
             <div className="reveal-on-scroll delay-3" style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
               <span className="developer-pill">
                 <ShieldCheck size={15} />
-                <span>UAE-Wide Project Standards</span>
+                <span>{isArabic ? 'معايير المشاريع في جميع أنحاء الإمارات' : 'UAE-Wide Project Standards'}</span>
               </span>
               {isRenovation && (
                 <span className="developer-pill" style={{ background: 'hsla(38, 55%, 60%, 0.2)', borderColor: 'var(--color-gold)' }}>
@@ -217,7 +215,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                 >
                   <img
                     src={getServiceImage(service)}
-                    alt={poolAltArabic || service.alt || title}
+                    alt={featuredAltArabic || service.alt || title}
                   decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
@@ -288,10 +286,14 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                       <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>{answer}</p>
                     </div>
                   ))}
-                  {service.slug === landscapingSlug && {
-                    en: <a href={landscapingPlanningGuide.en.source.url}>{landscapingPlanningGuide.en.source.label}</a>,
-                    ar: <a href={landscapingPlanningGuide.ar.source.url}>{landscapingPlanningGuide.ar.source.label}</a>,
-                  }[localeKey]}
+                  {isVillaPilot && (
+                    <ul>
+                      {villaPlanningGuide[localeKey].sources.map(({ label, url }) => <li key={url}><a href={url}>{label}</a></li>)}
+                    </ul>
+                  )}
+                  {'source' in planningGuide && planningGuide.source && (
+                    <a href={planningGuide.source.url}>{planningGuide.source.label}</a>
+                  )}
                 </section>
               )}
 
@@ -423,7 +425,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                     {related.map((rel: any) => (
                       <Link
                         key={rel.id}
-                        to={(serviceLocale && localizedServiceRoutes.find(({ slug }) => slug === rel.slug)?.paths[serviceLocale.lang]) || `/services/${rel.slug}`}
+                        to={servicePathForLanguage(rel.slug, isArabic ? 'ar' : 'en')}
                         className="related-service-link"
                       >
                         <Wrench size={14} style={{ color: 'var(--color-gold)', flexShrink: 0 }} />

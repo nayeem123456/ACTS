@@ -45,3 +45,7 @@ export function serviceLocaleForPath(pathname: string) {
   }
   return undefined
 }
+
+export function servicePathForLanguage(slug: string, language: VillaLanguage) {
+  return localizedServiceRoutes.find((route) => route.slug === slug)?.paths[language] ?? `/services/${slug}`
+}

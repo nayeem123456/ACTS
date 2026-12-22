@@ -93,8 +93,12 @@ export const villaPlanningGuide = {
       },
       {
         question: 'What should I confirm before choosing a start date?',
-        answer: 'Confirm the rooms and changes in scope, whether you need to keep parts of the villa usable, and how materials and workers can access the property. Ask your community management what permissions or access arrangements apply before agreeing on a start date.',
+        answer: 'Confirm the rooms and changes in scope, whether you need to keep parts of the villa usable, and how materials and workers can access the property. Ask your community management what permissions or access arrangements apply before agreeing on a start date. In an Emaar community, for example, home modifications require a community no-objection certificate (NOC). Structural changes may also require separate approval from the relevant building authority. Ask who will arrange each approval and what documents are needed.',
       },
+    ],
+    sources: [
+      { label: 'Emaar community modification guidance', url: 'https://www.emaar.com/en/faq' },
+      { label: 'Dubai Municipality building services', url: 'https://www.dm.gov.ae/dubai-municipality-services/' },
     ],
   },
   ar: {
@@ -106,8 +110,12 @@ export const villaPlanningGuide = {
       },
       {
         question: 'ما الذي ينبغي تأكيده قبل تحديد موعد بدء العمل؟',
-        answer: 'حدّد الغرف والتغييرات المطلوبة، وما إذا كنت بحاجة إلى إبقاء بعض أجزاء الفيلا قابلة للاستخدام، وكيفية دخول العمال وإيصال المواد. واستفسر من إدارة المجمّع السكني عن التصاريح أو ترتيبات الدخول التي تنطبق على مشروعك قبل الاتفاق على موعد البدء.',
+        answer: 'حدّد الغرف والتغييرات المطلوبة، وما إذا كنت بحاجة إلى إبقاء بعض أجزاء الفيلا قابلة للاستخدام، وكيفية دخول العمال وإيصال المواد. واستفسر من إدارة المجمّع السكني عن التصاريح أو ترتيبات الدخول التي تنطبق على مشروعك قبل الاتفاق على موعد البدء. ففي مجمّعات إعمار، مثلاً، تتطلّب تعديلات المنازل شهادة عدم ممانعة من إدارة المجمّع. وقد تتطلّب التعديلات الإنشائية أيضاً موافقة منفصلة من الجهة المختصة بالبناء. اسأل عمّن سيتولى استصدار كل موافقة وما المستندات المطلوبة.',
       },
+    ],
+    sources: [
+      { label: 'إرشادات إعمار لتعديلات المنازل', url: 'https://www.emaar.com/en/faq' },
+      { label: 'خدمات البناء في بلدية دبي', url: 'https://www.dm.gov.ae/dubai-municipality-services/' },
     ],
   },
 } as const
@@ -116,6 +124,7 @@ export const villaPlanningGuide = {
 // Scope questions for comparing quotes, not promises of cost or approvals.
 export const poolPlanningGuide = {
   en: {
+    source: { url: 'https://www.dm.gov.ae/dubai-municipality-services/', label: 'Dubai Municipality pool drawing approvals' },
     heading: 'Planning a swimming pool in Dubai',
     questions: [
       {
@@ -128,11 +137,12 @@ export const poolPlanningGuide = {
       },
       {
         question: 'What can affect a swimming pool construction timeline in Dubai?',
-        answer: 'Before scheduling, check how much room there is for excavation equipment and whether the pool layout, equipment location and any required permissions are settled. Ask the contractor to separate excavation and shell work from waterproofing, finishes and final testing. If paving or landscaping is part of the job, confirm how it fits into the programme before agreeing on a handover date.',
+        answer: 'For a new villa pool, confirm who will submit the drawings for approval and whether that is included in the quote. Before scheduling, check how much room there is for excavation equipment and whether the pool layout, equipment location and any required permissions are settled. Ask the contractor to separate excavation and shell work from waterproofing, finishes and final testing. If paving or landscaping is part of the job, confirm how it fits into the programme before agreeing on a handover date.',
       },
     ],
   },
   ar: {
+    source: { url: 'https://www.dm.gov.ae/dubai-municipality-services/', label: 'اعتماد مخططات المسابح لدى بلدية دبي' },
     heading: 'التخطيط لإنشاء مسبح في دبي',
     questions: [
       {
@@ -145,7 +155,7 @@ export const poolPlanningGuide = {
       },
       {
         question: 'ما العوامل التي قد تؤثر في مدة إنشاء مسبح في دبي؟',
-        answer: 'قبل تحديد موعد البدء، تحقّق من المساحة المتاحة لدخول معدات الحفر، ومن اعتماد مخطط المسبح وموقع المعدات واستيفاء أي موافقات مطلوبة. اطلب من المقاول فصل مراحل الحفر وتنفيذ الهيكل عن العزل المائي والتشطيبات والاختبار النهائي. وإذا شمل العمل الرصف أو تنسيق الحديقة، فاسأل عن ترتيب هذه الأعمال ضمن الجدول قبل الاتفاق على موعد التسليم.',
+        answer: 'قبل إنشاء مسبح جديد في الفيلا، حدّد من سيقدّم المخططات للاعتماد، وتحقّق مما إذا كان ذلك مشمولاً في عرض السعر. قبل تحديد موعد البدء، تحقّق من المساحة المتاحة لدخول معدات الحفر، ومن اعتماد مخطط المسبح وموقع المعدات واستيفاء أي موافقات مطلوبة. اطلب من المقاول فصل مراحل الحفر وتنفيذ الهيكل عن العزل المائي والتشطيبات والاختبار النهائي. وإذا شمل العمل الرصف أو تنسيق الحديقة، فاسأل عن ترتيب هذه الأعمال ضمن الجدول قبل الاتفاق على موعد التسليم.',
       },
     ],
   },

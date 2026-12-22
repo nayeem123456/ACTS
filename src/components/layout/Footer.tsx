@@ -1,11 +1,14 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Phone, MessageSquare, Mail, MapPin, ShieldCheck } from 'lucide-react'
 import { siteConfig } from '../../config/site'
+import { serviceLocaleForPath, servicePathForLanguage } from '../../config/villaLocale'
 
 export function Footer() {
   const { t, i18n } = useTranslation()
-  const isArabic = i18n.language === 'ar'
+  const { pathname } = useLocation()
+  const isArabic = (serviceLocaleForPath(pathname)?.lang ?? i18n.language) === 'ar'
+  const navigationLanguage = isArabic ? 'ar' : 'en'
 
   return (
     <footer className="footer" role="contentinfo">
@@ -70,17 +73,17 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/services/villa-renovation-refurbishment" className="footer__nav-link">
+                <Link to={servicePathForLanguage('villa-renovation-refurbishment', navigationLanguage)} className="footer__nav-link">
                   {isArabic ? 'تجديد وتأهيل الفلل' : 'Villa Renovation'}
                 </Link>
               </li>
               <li>
-                <Link to="/services/swimming-pool-construction" className="footer__nav-link">
+                <Link to={servicePathForLanguage('swimming-pool-construction', navigationLanguage)} className="footer__nav-link">
                   {isArabic ? 'بناء المسابح الخرسانية' : 'Swimming Pools'}
                 </Link>
               </li>
               <li>
-                <Link to="/services/landscaping" className="footer__nav-link">
+                <Link to={servicePathForLanguage('landscaping', navigationLanguage)} className="footer__nav-link">
                   {isArabic ? 'المناظر الطبيعية والحدائق' : 'Landscape Gardening'}
                 </Link>
               </li>

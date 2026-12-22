@@ -18,6 +18,10 @@ const { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPl
 const { serviceCategories, getServiceBySlug } = await loadSourceData('src/data/services.ts')
 const { default: en } = await loadSourceData('src/i18n/locales/en.ts')
 const { default: ar } = await loadSourceData('src/i18n/locales/ar.ts')
+const { siteConfig: contactSite } = await loadSourceData('src/config/site.ts', (source) =>
+  source.replaceAll('import.meta.env.', 'process.env.'))
+const { buildOrganizationSchema, buildOrganizationProvider } = await loadSourceData('src/data/organizationSchema.ts')
+const serviceProvider = buildOrganizationProvider(domain, contactSite)
 
 function esc(value) {
   return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
@@ -51,7 +55,7 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
     name: heading,
     description,
     url: domain + path,
-    provider: { '@type': 'Organization', name: 'ACTS', url: domain + '/' },
+    provider: serviceProvider,
   }
   const schemaScript = `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
   // React replaces the fallback root with its own Service JSON-LD on startup.
@@ -74,7 +78,7 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
   const guide = isVilla ? villaPlanningGuide[lang] : slug === poolSlug ? poolPlanningGuide[lang] : slug === landscapingSlug ? landscapingPlanningGuide[lang] : null
   const guideId = isVilla ? 'villa-planning-guide-title' : slug === landscapingSlug ? 'landscaping-planning-guide-title' : 'pool-planning-guide-title'
   const planningSection = guide
-    ? `<section aria-labelledby="${guideId}"><h2 id="${guideId}">${esc(guide.heading)}</h2>${guide.questions.map(({ question, answer }) => `<h3>${esc(question)}</h3><p>${esc(answer)}</p>`).join('')}${guide.source ? `<a href="${esc(guide.source.url)}">${esc(guide.source.label)}</a>` : ''}</section>`
+    ? `<section aria-labelledby="${guideId}"><h2 id="${guideId}">${esc(guide.heading)}</h2>${guide.questions.map(({ question, answer }) => `<h3>${esc(question)}</h3><p>${esc(answer)}</p>`).join('')}${isVilla ? '<ul>' + villaPlanningGuide[lang].sources.map(({ label, url }) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('') + '</ul>' : ''}${guide.source ? `<a href="${esc(guide.source.url)}">${esc(guide.source.label)}</a>` : ''}</section>`
     : ''
   const quoteGuide = landscapingQuoteGuide[lang]
   const quoteSection = slug === landscapingSlug
@@ -187,20 +191,26 @@ for (const [slug, translationKey] of metadataServices) {
   }
   if (compact) {
     const { name, description } = en.services[translationKey]
+    const compactService = {
+      '@context': 'https://schema.org', '@type': 'Service',
+      name, description: intro, url: canonical,
+      provider: serviceProvider,
+    }
+    const schemaScript = `<script type="application/ld+json">${JSON.stringify(compactService).replace(/</g, '\\u003c')}</script>`
     const related = getServiceBySlug(slug).relatedSlugs.map((relatedSlug) => {
       const service = getServiceBySlug(relatedSlug)
       if (!service) throw new Error(`Missing related service: ${relatedSlug}`)
       const label = service.nameKey.split('.').reduce((entry, part) => entry?.[part], en)
       return `<li><a href="/services/${esc(relatedSlug)}">${esc(label)}</a></li>`
     }).join('')
-    const root = `<div id="root"><main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(name)}</h1><p>${esc(description)}</p><p><a href="/contact">Contact ACTS</a></p><nav aria-label="Related services"><ul>${related}</ul></nav></main></div>`
+    const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem"><h1>${esc(name)}</h1><p>${esc(description)}</p><p><a href="/contact">Contact ACTS</a></p><nav aria-label="Related services"><ul>${related}</ul></nav></main></div>`
     html = replace(html, /<div id="root"><\/div>/, root)
   }
   if (slug === 'floor-wall-tiling' || slug === 'annual-maintenance' || mepPages.has(slug) || specialtyScopePages.has(slug)) {
     const serviceSchema = {
       '@context': 'https://schema.org', '@type': 'Service',
       name: (mepPages.has(slug) || specialtyScopePages.has(slug)) ? en.services[translationKey].name : pageTitle, description: metaDescription, url: canonical,
-      provider: { '@type': 'Organization', name: 'ACTS', url: domain + '/' },
+      provider: serviceProvider,
     }
     const annualScope = slug === 'annual-maintenance'
       ? `<h2>What the contract covers</h2><ul>${en.services[translationKey].workTypes.map((item) => `<li>${esc(item)}</li>`).join('')}</ul><nav aria-label="Related services"><ul><li><a href="/services/electrical-works">Electrical works</a></li><li><a href="/services/plumbing">Plumbing</a></li><li><a href="/services/hvac">HVAC</a></li></ul></nav>`
@@ -288,9 +298,7 @@ const projectsRoot = `<div id="root"><main style="max-width:50rem;margin:3rem au
 projectsHtml = replace(projectsHtml, /<div id="root"><\/div>/, projectsRoot)
 await writeFile(resolve(dist, '.' + projectsPath + '.html'), projectsHtml)
 
-const { siteConfig: contactSite } = await loadSourceData('src/config/site.ts', (source) =>
-  source.replaceAll('import.meta.env.', 'process.env.'))
-const { buildOrganizationSchema } = await loadSourceData('src/data/organizationSchema.ts')
+
 const organizationJson = JSON.stringify(buildOrganizationSchema(domain, contactSite)).replace(/</g, '\\u003c')
 const aboutPath = '/about'
 const aboutTitle = en.about.pageTitle + ' | ACTS UAE'

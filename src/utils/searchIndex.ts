@@ -1,4 +1,5 @@
 import { allServices } from '../data/services'
+import { servicePathForLanguage } from '../config/villaLocale'
 import en from '../i18n/locales/en'
 import ar from '../i18n/locales/ar'
 
@@ -64,7 +65,7 @@ export function searchContent(query: string, lang: 'en' | 'ar' = 'en'): SearchRe
         title,
         description,
         category: categoryName,
-        url: `/services/${service.slug}`,
+        url: servicePathForLanguage(service.slug, lang),
         type: 'service',
       })
     }
