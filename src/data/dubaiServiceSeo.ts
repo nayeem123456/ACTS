@@ -56,7 +56,7 @@ export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSe
   'swimming-pool-construction': {
     en: {
       heading: 'Swimming Pool Construction in Dubai',
-      description: 'ACTS builds and maintains pools for villas and commercial properties in Dubai. Construction covers concrete shells, mosaic finishes, filtration, and lighting.',
+      description: 'ACTS provides swimming pool construction and maintenance in Dubai for villas and commercial properties, including concrete shells, waterproofing, mosaic finishes, filtration and lighting.',
       quoteHelp: 'For a quote, share your location, approximate pool size, and whether you are planning a new pool or refurbishing an existing one.',
     },
     ar: {
@@ -153,6 +153,10 @@ export const poolPlanningGuide = {
       {
         question: 'What should I compare in two pool construction quotes?',
         answer: 'Check that both quotes cover the same pool dimensions, shell and waterproofing, finish, filtration, lighting, testing and handover. Ask which items, such as paving around the pool or access work, are included and which are priced separately.',
+      },
+      {
+        question: 'What affects the cost of a pool construction service in Dubai?',
+        answer: 'Two pools of the same size can require different budgets. A sloping site, restricted excavation access, existing services beneath the garden, a deeper pool or a longer pipe run to the equipment area can alter the work. Finishes, filtration equipment and optional features also affect the scope. Share photos of the proposed location and access route along with the approximate dimensions; ask for a site-specific quote rather than relying on a standard price.',
       },
       {
         question: 'Should I refurbish my pool or build a new one?',
