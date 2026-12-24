@@ -95,6 +95,10 @@ export const villaPlanningGuide = {
         question: 'What should I confirm before choosing a start date?',
         answer: 'Confirm the rooms and changes in scope, whether you need to keep parts of the villa usable, and how materials and workers can access the property. Ask your community management what permissions or access arrangements apply before agreeing on a start date. In an Emaar community, for example, home modifications require a community no-objection certificate (NOC). Structural changes may also require separate approval from the relevant building authority. Ask who will arrange each approval and what documents are needed.',
       },
+      {
+        question: 'What should I check before accepting the finished villa renovation?',
+        answer: 'Keep a written record of any changes agreed during the renovation, including adjustments to cost and time. Walk through the finished rooms with the contractor, test lights and fittings where applicable, and note damaged or unfinished items on a snag list. Agree who will address each item and when, and ask for any relevant equipment manuals, maintenance instructions and agreed warranty details before handover.',
+      },
     ],
     sources: [
       { label: 'Emaar community modification guidance', url: 'https://www.emaar.com/en/faq' },
@@ -111,6 +115,10 @@ export const villaPlanningGuide = {
       {
         question: 'ما الذي ينبغي تأكيده قبل تحديد موعد بدء العمل؟',
         answer: 'حدّد الغرف والتغييرات المطلوبة، وما إذا كنت بحاجة إلى إبقاء بعض أجزاء الفيلا قابلة للاستخدام، وكيفية دخول العمال وإيصال المواد. واستفسر من إدارة المجمّع السكني عن التصاريح أو ترتيبات الدخول التي تنطبق على مشروعك قبل الاتفاق على موعد البدء. ففي مجمّعات إعمار، مثلاً، تتطلّب تعديلات المنازل شهادة عدم ممانعة من إدارة المجمّع. وقد تتطلّب التعديلات الإنشائية أيضاً موافقة منفصلة من الجهة المختصة بالبناء. اسأل عمّن سيتولى استصدار كل موافقة وما المستندات المطلوبة.',
+      },
+      {
+        question: 'ما الذي ينبغي فحصه قبل استلام أعمال تجديد الفيلا؟',
+        answer: 'احتفظ بسجل مكتوب للتغييرات المتفق عليها أثناء التجديد، بما في ذلك أي تعديل في التكلفة أو المدة. تفقّد الغرف المنجزة مع المقاول، واختبر الإضاءة والتجهيزات بحسب طبيعة العمل، وسجّل أي عيوب أو أعمال غير مكتملة في قائمة ملاحظات. اتفق على المسؤول عن معالجة كل ملاحظة وموعد إنجازها، واطلب أدلة تشغيل المعدات وتعليمات الصيانة وتفاصيل الضمان المتفق عليها، إن وجدت، قبل الاستلام.',
       },
     ],
     sources: [
