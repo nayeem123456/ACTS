@@ -13,7 +13,7 @@ const loadSourceData = async (file, mapInput = (input) => input) => {
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 }
 const { localizedServiceRoutes, epoxySlug, landscapingSlug, mechanicalSlug, poolSlug, villaSlug } = await loadSourceData('src/config/villaLocale.ts')
-const { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, signboardQuoteGuide, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
+const { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, poolGalleryExample, signboardQuoteGuide, villaGalleryExample, villaPlanningGuide } = await loadSourceData('src/data/dubaiServiceSeo.ts')
 
 const { serviceCategories, getServiceBySlug } = await loadSourceData('src/data/services.ts')
 const { default: en } = await loadSourceData('src/i18n/locales/en.ts')
@@ -71,9 +71,11 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
     )).reverse()
       .filter((entry) => entry.path !== path)
       .map((entry) => `<li><a href="${esc(entry.path)}">${esc(dubaiServiceSeo[entry.slug][lang].heading)}</a></li>`).join('')}</ul></nav>`
-  const example = villaGalleryExample[lang]
-  const gallerySection = isVilla
-    ? `<section aria-labelledby="villa-gallery-example-title"><h2 id="villa-gallery-example-title">${esc(example.heading)}</h2><p>${esc(example.description)}</p><a href="${esc(villaGalleryExample.path)}">${esc(example.linkLabel)}</a></section>`
+  const galleryData = isVilla ? villaGalleryExample : slug === poolSlug ? poolGalleryExample : null
+  const example = galleryData?.[lang]
+  const galleryId = isVilla ? 'villa-gallery-example-title' : 'pool-gallery-example-title'
+  const gallerySection = galleryData && example
+    ? `<section aria-labelledby="${galleryId}"><h2 id="${galleryId}">${esc(example.heading)}</h2><p>${esc(example.description)}</p><a href="${esc(galleryData.path)}">${esc(example.linkLabel)}</a></section>`
     : ''
   const guide = isVilla ? villaPlanningGuide[lang] : slug === poolSlug ? poolPlanningGuide[lang] : slug === landscapingSlug ? landscapingPlanningGuide[lang] : null
   const guideId = isVilla ? 'villa-planning-guide-title' : slug === landscapingSlug ? 'landscaping-planning-guide-title' : 'pool-planning-guide-title'

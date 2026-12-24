@@ -82,6 +82,21 @@ export const villaGalleryExample = {
   },
 } as const
 
+// Text-only references to existing public gallery descriptions; no new media placement.
+export const poolGalleryExample = {
+  path: '/projects',
+  en: {
+    heading: 'Pool finishes and garden layout',
+    description: 'The ACTS project gallery shows blue mosaic pool finishes with entry steps and a completed pool alongside artificial turf and a landscaped garden. When planning a new pool in Dubai, share your preferred finish, entry style and garden layout so the pool and surrounding works can be discussed together.',
+    linkLabel: 'Explore swimming pool examples in the ACTS project gallery',
+  },
+  ar: {
+    heading: 'تشطيبات المسابح وتنسيق المساحات المحيطة',
+    description: 'يعرض معرض مشاريع أكتس تشطيبات مسابح بالموزاييك الأزرق مع درجات الدخول، ومسبحاً مكتملاً بجوار عشب صناعي وحديقة منسّقة. عند التخطيط لإنشاء مسبح جديد في دبي، أرسل نوع التشطيب وطريقة الدخول وتوزيع الحديقة المفضلة لديك لمناقشة أعمال المسبح والمساحات المحيطة معاً.',
+    linkLabel: 'تصفّح أمثلة المسابح في معرض مشاريع أكتس',
+  },
+} as const
+
 // Buyer guidance only: no fixed rates, duration or promise to obtain approvals.
 export const villaPlanningGuide = {
   en: {

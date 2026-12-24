@@ -17,7 +17,7 @@ import { SEOHead } from '../components/ui/SEOHead'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { NotFound } from './NotFound'
 import { getServiceBySlug, allServices, getServiceImage } from '../data/services'
-import { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, signboardQuoteGuide, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
+import { dubaiServiceSeo, landscapingPlanningGuide, landscapingQuoteGuide, poolPlanningGuide, poolGalleryExample, signboardQuoteGuide, villaGalleryExample, villaPlanningGuide } from '../data/dubaiServiceSeo'
 import { mediaManifest } from '../data/mediaManifest'
 import { MediaLightbox, LightboxItem } from '../components/ui/MediaLightbox'
 import { RFQModal } from '../components/ui/RFQModal'
@@ -101,7 +101,9 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
     : service.slug === landscapingSlug ? landscapingPlanningGuide[localeKey] : null
   const planningGuideId = isVillaPilot ? 'villa-planning-guide-title'
     : service.slug === landscapingSlug ? 'landscaping-planning-guide-title' : 'pool-planning-guide-title'
-  const galleryExample = isVillaPilot ? villaGalleryExample[isArabic ? 'ar' : 'en'] : null
+  const galleryExampleData = isVillaPilot ? villaGalleryExample : service.slug === poolSlug ? poolGalleryExample : null
+  const galleryExample = galleryExampleData?.[localeKey]
+  const galleryExampleId = isVillaPilot ? 'villa-gallery-example-title' : 'pool-gallery-example-title'
   const canonicalPath = serviceLocale?.paths[serviceLocale.lang] ?? `/services/${service.slug}`
   const featuredAltArabic = isArabic && (isVillaPilot || service.slug === landscapingSlug || service.slug === poolSlug)
     ? mediaManifest.find((media) => media.optimizedPath === service.imageUrl)?.altAr
@@ -319,15 +321,15 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
                 </section>
               )}
 
-              {galleryExample && (
-                <section aria-labelledby="villa-gallery-example-title" style={{ marginBottom: '3rem' }}>
-                  <h2 id="villa-gallery-example-title" style={{ fontSize: '1.35rem', marginBottom: '0.75rem' }}>
+              {galleryExample && galleryExampleData && (
+                <section aria-labelledby={galleryExampleId} style={{ marginBottom: '3rem' }}>
+                  <h2 id={galleryExampleId} style={{ fontSize: '1.35rem', marginBottom: '0.75rem' }}>
                     {galleryExample.heading}
                   </h2>
                   <p style={{ color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>
                     {galleryExample.description}
                   </p>
-                  <Link to={villaGalleryExample.path} style={{ color: 'var(--color-gold)', textDecoration: 'underline' }}>
+                  <Link to={galleryExampleData.path} style={{ color: 'var(--color-gold)', textDecoration: 'underline' }}>
                     {galleryExample.linkLabel}
                   </Link>
                 </section>
