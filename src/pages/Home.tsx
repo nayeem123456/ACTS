@@ -519,7 +519,7 @@ export function Home() {
             </Link>
 
             {/* 4. Joinery */}
-            <Link to="/services/carpentry" className="service-card reveal-card delay-1">
+            <Link to={servicePathForLanguage('carpentry', isArabic ? 'ar' : 'en')} className="service-card reveal-card delay-1">
               <div className="service-card__img-wrap">
                 <img
                   src="/media/images/renovation-refurbishment/villa-entrance-carpentry-door.jpg"

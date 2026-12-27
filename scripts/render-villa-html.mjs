@@ -38,6 +38,7 @@ const technicalServices = {
   [mechanicalSlug]: [['plumbing', 'Plumbing', 'السباكة'], ['hvac', 'HVAC', 'التكييف والتهوية'], ['annual-maintenance', 'Annual maintenance', 'الصيانة السنوية']],
   [epoxySlug]: [['civil-works', 'Civil works', 'الأعمال المدنية'], ['interior-painting', 'Interior painting', 'الدهانات الداخلية']],
 }
+const addedLocaleKeys = { 'fencing-works': 'fencingWorks', 'cement-board-partitions': 'cementBoardPartitions', carpentry: 'carpentry' }
 const technicalRoutes = Object.keys(technicalServices).filter((slug) => !localizedServiceRoutes.some((entry) => entry.slug === slug)).map((slug) => ({
   lang: 'en', path: `/services/${slug}`, slug,
 }))
@@ -59,13 +60,25 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
   }
   const schemaScript = `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
   // React replaces the fallback root with its own Service JSON-LD on startup.
-  const languageNav = paths ? `<nav${isVilla ? '' : ' style="min-height:44px;margin-bottom:12px"'} aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a data-${isVilla ? 'villa' : slug === poolSlug ? 'pool' : slug === mechanicalSlug ? 'mechanical' : slug === epoxySlug ? 'epoxy' : 'landscaping'}-switch href="${paths[other]}" hreflang="${other}" lang="${other}">${other === 'ar' ? 'العربية' : 'English'}</a></nav>` : ''
+  const languageNav = paths ? `<nav${isVilla ? '' : ' style="min-height:44px;margin-bottom:12px"'} aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a data-${isVilla ? 'villa' : slug === poolSlug ? 'pool' : slug === mechanicalSlug ? 'mechanical' : slug === epoxySlug ? 'epoxy' : slug === landscapingSlug ? 'landscaping' : 'service'}-switch href="${paths[other]}" hreflang="${other}" lang="${other}">${other === 'ar' ? 'العربية' : 'English'}</a></nav>` : ''
   const technicalLinks = technicalServices[slug]
-  const relatedNav = technicalLinks
+  const addedKey = addedLocaleKeys[slug]
+  const addedRelated = addedKey ? getServiceBySlug(slug).relatedSlugs.map((relatedSlug) => {
+    const related = getServiceBySlug(relatedSlug)
+    if (!related) throw new Error(`Missing related service: ${relatedSlug}`)
+    const localRoute = localizedServiceRoutes.find((entry) => entry.slug === relatedSlug)
+    const linkPath = localRoute?.paths[lang] ?? `/services/${relatedSlug}`
+    const bundle = lang === 'ar' && localRoute ? ar : en
+    const label = related.nameKey.split('.').reduce((entry, part) => entry?.[part], bundle)
+    return `<li><a href="${esc(linkPath)}" hreflang="${lang === 'ar' && localRoute ? 'ar' : 'en'}">${esc(label)}${lang === 'ar' && !localRoute ? ' (بالإنجليزية)' : ''}</a></li>`
+  }).join('') : null
+  const relatedNav = addedRelated !== null
+    ? `<nav aria-label="${lang === 'ar' ? 'خدمات ذات صلة' : 'Related services'}"><ul>${addedRelated}</ul></nav>`
+    : technicalLinks
     ? lang === 'ar'
       ? `<nav aria-label="خدمات ذات صلة باللغة الإنجليزية"><ul>${technicalLinks.map(([linkSlug, , label]) => `<li><a href="/services/${esc(linkSlug)}" hreflang="en">${esc(label)} (بالإنجليزية)</a></li>`).join('')}</ul></nav>`
       : `<nav aria-label="Related services"><ul>${technicalLinks.map(([linkSlug, label]) => `<li><a href="/services/${esc(linkSlug)}">${esc(label)}</a></li>`).join('')}</ul></nav>`
-    : `<nav aria-label="${lang === 'ar' ? 'خدمات ذات صلة' : 'Related services'}"><ul>${localeRoutes.filter((entry) => entry.lang === lang && (
+    : `<nav aria-label="${lang === 'ar' ? 'خدمات ذات صلة' : 'Related services'}"><ul>${localeRoutes.filter((entry) => entry.lang === lang && !Object.hasOwn(addedLocaleKeys, entry.slug) && (
       !Object.hasOwn(technicalServices, entry.slug) ||
       (isVilla && entry.slug === mechanicalSlug && getServiceBySlug(slug).relatedSlugs.includes(entry.slug))
     )).reverse()
@@ -94,11 +107,11 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
   const serviceScope = slug === mechanicalSlug ? localeServices.mechanicalWorks.workTypes
     : slug === poolSlug ? localeServices.swimmingPool.workTypes
     : slug === landscapingSlug ? localeServices.landscaping.workTypes
-    : isVilla ? localeServices.villaRenovation.workTypes : null
+    : isVilla ? localeServices.villaRenovation.workTypes : addedKey ? localeServices[addedKey].workTypes : null
   const scopeHeading = lang === 'ar' ? 'نطاق الأعمال والمهام المشمولة' : 'Scope of Work & Capabilities'
   const scopeId = slug === poolSlug ? 'pool-scope-title'
     : slug === landscapingSlug ? 'landscaping-scope-title'
-    : isVilla ? 'villa-scope-title' : 'mechanical-scope-title'
+    : isVilla ? 'villa-scope-title' : addedKey ? slug + '-scope-title' : 'mechanical-scope-title'
   const scopeSection = serviceScope ? `<section aria-labelledby="${scopeId}"><h2 id="${scopeId}">${esc(scopeHeading)}</h2><ul>${serviceScope.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></section>` : ''
   const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p><p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${poolImage}${scopeSection}${relatedNav}${planningSection}${quoteSection}${gallerySection}</main></div>`
   const alternates = paths ? Object.entries(paths).map(([language, localePath]) => `<link rel="alternate" hreflang="${language}" href="${esc(domain + localePath)}" data-acts-locale-alternate="true" />`).join('') : ''
@@ -173,6 +186,7 @@ const metadataServices = [
   ['floor-wall-tiling', 'floorWallTiling'],
 ]
 for (const [slug, translationKey] of metadataServices) {
+  if (Object.hasOwn(addedLocaleKeys, slug)) continue // Preserve the bilingual canonical and alternate HTML generated above.
   const { pageTitle, metaDescription, intro, body } = en.services[translationKey]
   const compact = compactScopePages.has(slug)
   const title = pageTitle.replace(/ — ACTS UAE$/, '') + ' | ACTS UAE'

@@ -5,6 +5,42 @@ type ServiceSeoCopy = {
 }
 
 export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSeoCopy }> = {
+  "fencing-works": {
+    "en": {
+      "heading": "Fence and Boundary Wall Installation in Dubai",
+      "description": "ACTS supplies and installs steel and aluminium fencing panels, masonry boundary walls, decorative screens and gates for residential and commercial properties in Dubai.",
+      "quoteHelp": "Share your location, the approximate fence length and height, preferred material, existing boundary conditions, and the number and type of gates. Ask whether the quote includes posts, foundations, removal of existing fencing and gate automation, where required."
+    },
+    "ar": {
+      "heading": "تركيب الأسوار والجدران الحدودية في دبي",
+      "description": "تورد أكتس وتركّب ألواح الأسوار الفولاذية والألمنيوم وجدران الحدود والشاشات الزخرفية والبوابات للعقارات السكنية والتجارية في دبي.",
+      "quoteHelp": "لطلب عرض سعر، أرسل الموقع والطول والارتفاع التقريبيين للسور والمادة المطلوبة وحالة الحدود الحالية وعدد البوابات وأنواعها. استفسر عما إذا كان العرض يشمل الأعمدة والأساسات وإزالة السور القائم وأتمتة البوابات عند الحاجة."
+    }
+  },
+  "cement-board-partitions": {
+    "en": {
+      "heading": "Cement Board Partition Installation in Dubai",
+      "description": "ACTS installs cement board partition systems for Dubai properties, including bathrooms and other wet areas, external cladding and substrates for tile finishes.",
+      "quoteHelp": "Share your location, wall dimensions, whether it is a wet or external area, and the finish required. Ask which board system, framing, joint treatment and any separate waterproofing or tiling work are included; moisture-resistant board does not replace a complete waterproofing system."
+    },
+    "ar": {
+      "heading": "تركيب قواطع ألواح الأسمنت في دبي",
+      "description": "تركّب أكتس أنظمة قواطع ألواح الأسمنت للعقارات في دبي، بما يشمل الحمامات والمناطق الرطبة الأخرى والكسوة الخارجية وأسطح تركيب البلاط.",
+      "quoteHelp": "أرسل الموقع وأبعاد الجدار، وحدّد ما إذا كانت المنطقة رطبة أو خارجية ونوع التشطيب المطلوب. استفسر عن نظام الألواح والهيكل ومعالجة الفواصل وأي أعمال عزل مائي أو تبليط منفصلة يشملها العرض؛ فالألواح المقاومة للرطوبة لا تغني عن نظام عزل مائي متكامل."
+    }
+  },
+  "carpentry": {
+    "en": {
+      "heading": "Custom Carpentry and Woodwork in Dubai",
+      "description": "ACTS provides fitted carpentry and woodwork in Dubai for homes and commercial spaces, including doors, window frames, timber cladding, decorative screens and built-in furniture.",
+      "quoteHelp": "Share the room or outdoor location, dimensions, reference pictures, preferred wood finish and whether removal of existing items is required. Compare quotes for fabrication, fitting, hardware and finish separately; identify any electrical or plumbing interfaces before work begins."
+    },
+    "ar": {
+      "heading": "أعمال النجارة والخشب حسب الطلب في دبي",
+      "description": "تقدّم أكتس أعمال النجارة والخشب المخصصة للمنازل والمساحات التجارية في دبي، بما يشمل الأبواب وإطارات النوافذ والكسوة الخشبية والشاشات الزخرفية والأثاث المدمج.",
+      "quoteHelp": "أرسل موقع الغرفة أو المساحة الخارجية والأبعاد والصور المرجعية والتشطيب الخشبي المطلوب، واذكر ما إذا كانت هناك أعمال إزالة. قارن العروض من حيث التصنيع والتركيب والإكسسوارات والتشطيب وحدّد نقاط التداخل مع أعمال الكهرباء أو السباكة قبل البدء."
+    }
+  },
   'villa-renovation-refurbishment': {
     en: {
       heading: 'Villa Renovation in Dubai',
