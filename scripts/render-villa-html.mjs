@@ -38,7 +38,7 @@ const technicalServices = {
   [mechanicalSlug]: [['plumbing', 'Plumbing', 'السباكة'], ['hvac', 'HVAC', 'التكييف والتهوية'], ['annual-maintenance', 'Annual maintenance', 'الصيانة السنوية']],
   [epoxySlug]: [['civil-works', 'Civil works', 'الأعمال المدنية'], ['interior-painting', 'Interior painting', 'الدهانات الداخلية']],
 }
-const addedLocaleKeys = { 'fencing-works': 'fencingWorks', 'cement-board-partitions': 'cementBoardPartitions', carpentry: 'carpentry' }
+const addedLocaleKeys = { 'civil-works': 'civilWorks', 'fencing-works': 'fencingWorks', 'cement-board-partitions': 'cementBoardPartitions', carpentry: 'carpentry' }
 const technicalRoutes = Object.keys(technicalServices).filter((slug) => !localizedServiceRoutes.some((entry) => entry.slug === slug)).map((slug) => ({
   lang: 'en', path: `/services/${slug}`, slug,
 }))

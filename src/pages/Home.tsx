@@ -550,7 +550,7 @@ export function Home() {
             </Link>
 
             {/* 5. Tiling & Stone Cladding */}
-            <Link to="/services/civil-works" className="service-card reveal-card delay-2">
+            <Link to={servicePathForLanguage('civil-works', isArabic ? 'ar' : 'en')} className="service-card reveal-card delay-2">
               <div className="service-card__img-wrap">
                 <img
                   src="/media/images/renovation-refurbishment/stone-cladding-water-feature.jpg"

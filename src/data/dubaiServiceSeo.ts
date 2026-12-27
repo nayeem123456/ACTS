@@ -5,6 +5,18 @@ type ServiceSeoCopy = {
 }
 
 export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSeoCopy }> = {
+  'civil-works': {
+    en: {
+      heading: 'Civil Works and Masonry in Dubai',
+      description: 'ACTS undertakes civil works for residential and commercial properties in Dubai, including concrete, masonry, drainage, groundwork and structural modifications supporting renovations and outdoor projects.',
+      quoteHelp: 'Share your Dubai location, drawings or site photos, approximate quantities and the work required. Ask for a written scope covering labour, materials, removal of existing finishes and reinstatement where applicable. Confirm who will coordinate any affected building services and necessary project approvals before work begins.',
+    },
+    ar: {
+      heading: 'الأعمال المدنية وأعمال البناء في دبي',
+      description: 'تنفّذ أكتس الأعمال المدنية للعقارات السكنية والتجارية في دبي، بما يشمل أعمال الخرسانة والبناء والصرف وتجهيز الأرض والتعديلات الإنشائية الداعمة لمشاريع التجديد والأعمال الخارجية.',
+      quoteHelp: 'أرسل موقع المشروع في دبي والمخططات أو صور الموقع والكميات التقريبية والأعمال المطلوبة. اطلب عرضاً مكتوباً يوضّح العمالة والمواد وإزالة التشطيبات القائمة وإعادتها عند الحاجة. اتفق على المسؤول عن تنسيق خدمات المبنى المتأثرة والموافقات اللازمة للمشروع قبل بدء التنفيذ.',
+    },
+  },
   "fencing-works": {
     "en": {
       "heading": "Fence and Boundary Wall Installation in Dubai",
