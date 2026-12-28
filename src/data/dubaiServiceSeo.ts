@@ -5,6 +5,18 @@ type ServiceSeoCopy = {
 }
 
 export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSeoCopy }> = {
+  'annual-maintenance': {
+    en: {
+      heading: 'Annual Maintenance Contracts in Dubai',
+      description: 'Plan recurring maintenance for your Dubai property with ACTS. Discuss the relevant cooling, electrical and plumbing systems, the visit schedule and repair arrangements before agreeing the annual scope.',
+      quoteHelp: 'Share your property type and location, equipment or areas needing service, recurring faults and access requirements. Ask which visits, parts and repairs are included in the written quotation.',
+    },
+    ar: {
+      heading: 'عقود الصيانة السنوية في دبي',
+      description: 'خطّط لصيانة دورية لعقارك في دبي مع أكتس. ناقش أنظمة التكييف والكهرباء والسباكة المعنية وجدول الزيارات وترتيبات الإصلاح قبل الاتفاق على نطاق الصيانة السنوية.',
+      quoteHelp: 'أرسل نوع العقار وموقعه والمعدات أو المناطق التي تحتاج إلى صيانة والأعطال المتكررة ومتطلبات الدخول، واستفسر عن الزيارات والقطع والإصلاحات المشمولة في عرض السعر المكتوب.',
+    },
+  },
   'civil-works': {
     en: {
       heading: 'Civil Works and Masonry in Dubai',

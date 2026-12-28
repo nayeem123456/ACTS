@@ -58,7 +58,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
     : undefined
   const title = dubaiSeo?.heading || serviceData.name || t(service.nameKey)
   // Keep the dedicated English fallback H1 and Service name after hydration.
-  const heading = !isArabic && (service.slug === 'floor-wall-tiling' || service.slug === 'annual-maintenance')
+  const heading = !dubaiSeo && !isArabic && (service.slug === 'floor-wall-tiling' || service.slug === 'annual-maintenance')
     ? serviceData.pageTitle || title
     : title
   const intro = dubaiSeo?.description || serviceData.intro || serviceData.description || t(service.descriptionKey)
