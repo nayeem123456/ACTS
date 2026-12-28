@@ -38,7 +38,7 @@ const technicalServices = {
   [mechanicalSlug]: [['plumbing', 'Plumbing', 'السباكة'], ['hvac', 'HVAC', 'التكييف والتهوية'], ['annual-maintenance', 'Annual maintenance', 'الصيانة السنوية']],
   [epoxySlug]: [['civil-works', 'Civil works', 'الأعمال المدنية'], ['interior-painting', 'Interior painting', 'الدهانات الداخلية']],
 }
-const addedLocaleKeys = { 'civil-works': 'civilWorks', 'fencing-works': 'fencingWorks', 'cement-board-partitions': 'cementBoardPartitions', carpentry: 'carpentry', 'annual-maintenance': 'annualMaintenance', 'electrical-works': 'electricalWorks', 'parking-sheds': 'parkingSheds' }
+const addedLocaleKeys = { 'civil-works': 'civilWorks', 'fencing-works': 'fencingWorks', 'cement-board-partitions': 'cementBoardPartitions', carpentry: 'carpentry', 'annual-maintenance': 'annualMaintenance', 'electrical-works': 'electricalWorks', 'parking-sheds': 'parkingSheds', 'solar-systems': 'solarSystems' }
 const technicalRoutes = Object.keys(technicalServices).filter((slug) => !localizedServiceRoutes.some((entry) => entry.slug === slug)).map((slug) => ({
   lang: 'en', path: `/services/${slug}`, slug,
 }))
@@ -115,7 +115,7 @@ for (const { lang, path, slug, paths } of [...localeRoutes, ...technicalRoutes])
     : slug === landscapingSlug ? 'landscaping-scope-title'
     : isVilla ? 'villa-scope-title' : addedKey ? slug + '-scope-title' : 'mechanical-scope-title'
   const scopeSection = serviceScope ? `<section aria-labelledby="${scopeId}"><h2 id="${scopeId}">${esc(scopeHeading)}</h2><ul>${serviceScope.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></section>` : ''
-  const annualBody = slug === 'annual-maintenance' ? `<p>${esc(localeServices.annualMaintenance.body)}</p>` : slug === 'electrical-works' ? `<p>${esc(localeServices.electricalWorks.body)}</p>` : slug === 'parking-sheds' ? `<p>${esc(localeServices.parkingSheds.body)}</p>` : ''
+  const annualBody = slug === 'annual-maintenance' ? `<p>${esc(localeServices.annualMaintenance.body)}</p>` : slug === 'electrical-works' ? `<p>${esc(localeServices.electricalWorks.body)}</p>` : slug === 'parking-sheds' ? `<p>${esc(localeServices.parkingSheds.body)}</p>` : slug === 'solar-systems' ? `<p>${esc(localeServices.solarSystems.body)}</p>` : ''
   const root = `<div id="root">${schemaScript}<main style="max-width:50rem;margin:3rem auto;padding:1rem">${languageNav}<h1>${esc(heading)}</h1><p>${esc(description)}</p>${annualBody}<p>${esc(quoteHelp)}</p><a href="/contact">${lang === 'ar' ? 'تواصل مع أكتس' : 'Contact ACTS'}</a>${poolImage}${scopeSection}${relatedNav}${planningSection}${quoteSection}${gallerySection}</main></div>`
   const alternates = paths ? Object.entries(paths).map(([language, localePath]) => `<link rel="alternate" hreflang="${language}" href="${esc(domain + localePath)}" data-acts-locale-alternate="true" />`).join('') : ''
   let html = replace(template, /<html lang="en" dir="ltr">/, `<html lang="${lang}" dir="${dir}">`)

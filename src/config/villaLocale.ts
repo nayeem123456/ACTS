@@ -42,6 +42,7 @@ export const localizedServiceRoutes = [
   { slug: 'annual-maintenance', paths: { en: '/services/annual-maintenance', ar: '/ar/services/annual-maintenance' } },
   { slug: 'electrical-works', paths: { en: '/services/electrical-works', ar: '/ar/services/electrical-works' } },
   { slug: 'parking-sheds', paths: { en: '/services/parking-sheds', ar: '/ar/services/parking-sheds' } },
+  { slug: 'solar-systems', paths: { en: '/services/solar-systems', ar: '/ar/services/solar-systems' } },
 ] as const
 
 export function serviceLocaleForPath(pathname: string) {

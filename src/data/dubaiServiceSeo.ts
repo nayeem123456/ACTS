@@ -5,6 +5,18 @@ type ServiceSeoCopy = {
 }
 
 export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSeoCopy }> = {
+  'solar-systems': {
+    en: {
+      heading: 'Solar PV System Design and Installation in Dubai',
+      description: 'Discuss solar photovoltaic (PV) system design and installation for residential and commercial properties in Dubai, including rooftop mounting, inverters and electrical integration.',
+      quoteHelp: 'Share the property location, roof dimensions, recent electricity usage and whether you are considering a grid-connected system or battery storage. Ask for a written equipment and installation scope; for grid-connected work, confirm the approved contractor and utility connection arrangements before committing.',
+    },
+    ar: {
+      heading: 'تصميم وتركيب أنظمة الطاقة الشمسية الكهروضوئية في دبي',
+      description: 'ناقش تصميم وتركيب أنظمة الطاقة الشمسية الكهروضوئية للعقارات السكنية والتجارية في دبي، بما يشمل تثبيت الألواح على الأسطح والمحولات والتكامل الكهربائي.',
+      quoteHelp: 'أرسل موقع العقار وأبعاد السطح واستهلاك الكهرباء خلال الفترة الأخيرة، وحدّد ما إذا كنت تفكّر في نظام متصل بالشبكة أو تخزين الطاقة بالبطاريات. اطلب نطاقاً مكتوباً للمعدات والتركيب، وتأكّد من المقاول المعتمد وترتيبات الربط مع الجهة المختصة قبل الالتزام بنظام متصل بالشبكة.',
+    },
+  },
   'parking-sheds': {
     en: {
       heading: 'Car Parking Shade Fabrication in Dubai',
