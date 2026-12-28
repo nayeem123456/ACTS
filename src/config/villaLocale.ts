@@ -40,6 +40,7 @@ export const localizedServiceRoutes = [
   { slug: 'cement-board-partitions', paths: { en: '/services/cement-board-partitions', ar: '/ar/services/cement-board-partitions' } },
   { slug: 'carpentry', paths: { en: '/services/carpentry', ar: '/ar/services/carpentry' } },
   { slug: 'annual-maintenance', paths: { en: '/services/annual-maintenance', ar: '/ar/services/annual-maintenance' } },
+  { slug: 'electrical-works', paths: { en: '/services/electrical-works', ar: '/ar/services/electrical-works' } },
 ] as const
 
 export function serviceLocaleForPath(pathname: string) {

@@ -5,6 +5,18 @@ type ServiceSeoCopy = {
 }
 
 export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSeoCopy }> = {
+  'electrical-works': {
+    en: {
+      heading: 'Electrical Works in Dubai',
+      description: 'Plan electrical installations, upgrades and maintenance for residential and commercial properties in Dubai with ACTS, including wiring, distribution boards, power points and indoor or outdoor lighting.',
+      quoteHelp: 'Share your property type and Dubai location, rooms or areas needing work, whether it is a renovation or an existing installation, and planned lighting or equipment changes. Ask for a written scope and how testing and handover will be handled.',
+    },
+    ar: {
+      heading: 'الأعمال الكهربائية في دبي',
+      description: 'تقدّم أكتس خدمات تركيب وتطوير وصيانة الأنظمة الكهربائية للعقارات السكنية والتجارية في دبي، بما يشمل التمديدات الكهربائية ولوحات التوزيع ومنافذ الطاقة والإنارة الداخلية والخارجية.',
+      quoteHelp: 'أرسل نوع العقار وموقعه في دبي والغرف أو المناطق التي تحتاج إلى العمل، واذكر ما إذا كان المطلوب تجديداً أو تطوير تركيب قائم وأي تغييرات مرتقبة في الإنارة أو المعدات. استفسر عن نطاق العمل المكتوب وترتيبات الاختبار والتسليم.',
+    },
+  },
   'annual-maintenance': {
     en: {
       heading: 'Annual Maintenance Contracts in Dubai',
