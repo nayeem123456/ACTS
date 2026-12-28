@@ -5,6 +5,18 @@ type ServiceSeoCopy = {
 }
 
 export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSeoCopy }> = {
+  'parking-sheds': {
+    en: {
+      heading: 'Car Parking Shade Fabrication in Dubai',
+      description: 'Plan steel-framed parking shades and carports for villas, compounds and commercial properties in Dubai, including polycarbonate or metal roofing, foundation work and anchoring.',
+      quoteHelp: 'Share the Dubai location, parking area measurements, number of vehicles, preferred roofing material and photos of the existing surface and access. Ask for a clear written scope covering fabrication, roofing and anchoring.',
+    },
+    ar: {
+      heading: 'تصنيع وتركيب مظلات السيارات في دبي',
+      description: 'تصميم وتصنيع وتركيب مظلات سيارات بهياكل فولاذية للفلل والمجمعات والمواقع التجارية في دبي، مع خيارات أسقف من البولي كربونات أو المعدن وأعمال الأساسات والتثبيت.',
+      quoteHelp: 'أرسل موقع العقار في دبي وأبعاد الموقف وعدد السيارات ونوع السقف المفضل وصور الأرضية الحالية ومسار الدخول. اطلب نطاق عمل مكتوباً يوضح التصنيع والسقف والتثبيت.',
+    },
+  },
   'electrical-works': {
     en: {
       heading: 'Electrical Works in Dubai',
