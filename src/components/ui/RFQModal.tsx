@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { X, MessageCircle, Phone, Mail, ArrowRight, ShieldCheck } from 'lucide-react'
 import { siteConfig } from '../../config/site'
@@ -19,14 +19,48 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
   const { i18n } = useTranslation()
   const isArabic = i18n.language === 'ar'
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const onCloseRef = useRef(onClose)
+  const titleId = useId()
+
+  useEffect(() => { onCloseRef.current = onClose }, [onClose])
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
+    if (!isOpen) return
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus({ preventScroll: true })
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        event.stopPropagation()
+        onCloseRef.current()
+        return
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return
+      const controls = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(el => el.getClientRects().length > 0 && el.tabIndex >= 0)
+      if (!controls.length) {
+        event.preventDefault()
+        dialogRef.current.focus({ preventScroll: true })
+        return
+      }
+      const first = controls[0]
+      const last = controls[controls.length - 1]
+      const current = document.activeElement
+      if (!dialogRef.current.contains(current) || (event.shiftKey && current === first) || (!event.shiftKey && current === last)) {
+        event.preventDefault()
+        ;(event.shiftKey ? last : first).focus({ preventScroll: true })
+      }
     }
+    document.addEventListener('keydown', handleKey, true)
     return () => {
-      document.body.style.overflow = ''
+      document.removeEventListener('keydown', handleKey, true)
+      document.body.style.overflow = previousOverflow
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true })
     }
   }, [isOpen])
 
@@ -45,8 +79,11 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
+      aria-labelledby={titleId}
       style={{
         position: 'fixed',
         inset: 0,
@@ -78,9 +115,10 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
-          aria-label="Close dialog"
+          aria-label={isArabic ? 'إغلاق النافذة' : 'Close dialog'}
           style={{
             position: 'absolute',
             top: '1.25rem',
@@ -117,7 +155,7 @@ export function RFQModal({ isOpen, onClose, initialData }: RFQModalProps) {
           >
             {isArabic ? 'تواصل فوري مع المقاول' : 'Direct Vendor Contact'}
           </span>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, margin: '0 0 0.5rem', color: 'var(--text-primary)' }}>
+          <h2 id={titleId} style={{ fontSize: '1.5rem', fontWeight: 700, margin: '0 0 0.5rem', color: 'var(--text-primary)' }}>
             {isArabic ? 'تواصل معنا مباشرة الآن' : 'Contact Us Directly'}
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>

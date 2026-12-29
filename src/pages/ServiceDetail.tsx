@@ -456,7 +456,7 @@ export function ServiceDetail({ pilotSlug }: { pilotSlug?: string }) {
       <RFQModal
         isOpen={rfqOpen}
         onClose={() => setRfqOpen(false)}
-        initialData={{ serviceType: service.slug, serviceLabel: dubaiSeo ? title : undefined }}
+        initialData={{ serviceType: service.slug, serviceLabel: heading }}
       />
     </>
   )
