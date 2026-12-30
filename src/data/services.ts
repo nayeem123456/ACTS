@@ -65,7 +65,7 @@ export const serviceCategories: ServiceCategory[] = [
         nameKey: 'services.electricalWorks.name',
         descriptionKey: 'services.electricalWorks.description',
         imageUrl: '/media/images/civil-works/outdoor-structure-installation.jpg',
-        alt: 'Electrical and technical infrastructure works for UAE properties',
+        alt: 'Outdoor pergola frame installation with vertical slats and overhead beams',
         relatedSlugs: ['plumbing', 'underground-armoured-cable', 'home-automation'],
       },
       {
@@ -330,7 +330,7 @@ export const serviceCategories: ServiceCategory[] = [
     nameKey: 'services.categories.maintenance',
     services: [
       { id: 'annual-maintenance', slug: 'annual-maintenance', category: 'maintenance', categoryKey: 'maintenance', nameKey: 'services.annualMaintenance.name', descriptionKey: 'services.annualMaintenance.description', imageUrl: '/media/images/client-services/annual-maintenance.jpg', alt: 'Annual maintenance contract services', relatedSlugs: ['hvac', 'electrical-works', 'plumbing'] },
-      { id: 'pest-control', slug: 'pest-control', category: 'maintenance', categoryKey: 'maintenance', nameKey: 'services.pestControl.name', descriptionKey: 'services.pestControl.description', imageUrl: '/media/images/landscaping-outdoor/landscaping-night-garden.jpg', alt: 'Professional pest control service for UAE properties', relatedSlugs: ['fumigation', 'annual-maintenance'] },
+      { id: 'pest-control', slug: 'pest-control', category: 'maintenance', categoryKey: 'maintenance', nameKey: 'services.pestControl.name', descriptionKey: 'services.pestControl.description', imageUrl: '/media/images/landscaping-outdoor/landscaping-night-garden.jpg', alt: 'Illuminated garden walkway with stepping stones and planted borders', relatedSlugs: ['fumigation', 'annual-maintenance'] },
       { id: 'fumigation', slug: 'fumigation', category: 'maintenance', categoryKey: 'maintenance', nameKey: 'services.fumigation.name', descriptionKey: 'services.fumigation.description', imageUrl: '/media/images/client-services/fumigation.jpg', alt: 'Professional fumigation service for residential and commercial properties', relatedSlugs: ['pest-control', 'annual-maintenance'] },
     ],
   },
