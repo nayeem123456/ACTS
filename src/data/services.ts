@@ -119,7 +119,7 @@ export const serviceCategories: ServiceCategory[] = [
         categoryKey: 'mep',
         nameKey: 'services.homeAutomation.name',
         descriptionKey: 'services.homeAutomation.description',
-        imageUrl: '/media/images/client-services/home-automation.png',
+        imageUrl: '/media/images/client-services/home-automation.webp',
         alt: 'Smart home automation and integrated controls',
         relatedSlugs: ['electrical-works', 'hvac', 'villa-renovation-refurbishment'],
       },

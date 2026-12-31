@@ -364,7 +364,7 @@ await writeFile(resolve(dist, '.' + contactPath + '.html'), contactHtml)
 
 // Render the homepage's existing priority service links in the initial response.
 // Keep the app script and other page templates unchanged.
-const homepageServiceLinks = [villaSlug, poolSlug, landscapingSlug].map((slug) => {
+const homepageServiceLinks = [villaSlug, poolSlug, landscapingSlug, 'home-automation'].map((slug) => {
   const service = getServiceBySlug(slug)
   if (!service) throw new Error(`Unknown homepage service: ${slug}`)
   return `<li><a href="/services/${esc(slug)}">${englishLabel(service.nameKey)}</a></li>`

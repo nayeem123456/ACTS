@@ -615,7 +615,7 @@ export function Home() {
             <Link to="/services/home-automation" className="service-card reveal-card delay-1">
               <div className="service-card__img-wrap">
                 <img
-                  src="/media/images/client-services/home-automation.png"
+                  src="/media/images/client-services/home-automation.webp"
                   alt="Modern home automation and integrated smart controls for a UAE residence"
                   className="service-card__img"
                   loading="lazy"
