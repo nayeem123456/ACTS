@@ -5,6 +5,30 @@ type ServiceSeoCopy = {
 }
 
 export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSeoCopy }> = {
+  plumbing: {
+    en: {
+      heading: 'Plumbing and Sanitary Installation in Dubai',
+      description: 'Plan plumbing installations, upgrades and repairs for homes and commercial properties in Dubai with ACTS, including hot and cold water supply, drainage, sanitary fixtures and kitchen or bathroom renovations.',
+      quoteHelp: 'Share the property location, the rooms and fixtures involved, photos or drawings if available, and whether you need new pipework or repairs. Ask which materials, fixture installation, testing and reinstatement of disturbed finishes are included in the written scope.',
+    },
+    ar: {
+      heading: 'أعمال السباكة وتركيب الأدوات الصحية في دبي',
+      description: 'خطّط لأعمال تركيب وتطوير وإصلاح السباكة للمنازل والعقارات التجارية في دبي مع أكتس، بما يشمل تمديدات المياه الساخنة والباردة والصرف والأدوات الصحية وتجديد المطابخ والحمامات.',
+      quoteHelp: 'أرسل موقع العقار والغرف والأدوات الصحية المعنية والصور أو المخططات إن توفّرت، وحدّد ما إذا كنت تحتاج إلى تمديدات جديدة أو إصلاحات. استفسر عن المواد وتركيب الأدوات الصحية والاختبارات وإعادة التشطيبات المتأثرة المشمولة في نطاق العمل المكتوب.',
+    },
+  },
+  'renovation-refurbishment': {
+    en: {
+      heading: 'Home and Commercial Renovation Services in Dubai',
+      description: 'ACTS renovates apartments, offices and commercial properties in Dubai, coordinating partitions, ceilings, flooring, joinery, building services and final finishes within the agreed scope.',
+      quoteHelp: 'Share the site location, floor area, existing layout or photos, intended changes and target completion date. For a working office or commercial unit, identify areas that must remain in use and access restrictions. Confirm any landlord, building management or applicable approval requirements and who will handle them before agreeing the written work scope.',
+    },
+    ar: {
+      heading: 'خدمات تجديد المنازل والمباني التجارية في دبي',
+      description: 'تقدّم أكتس خدمات تجديد الشقق والمكاتب والعقارات التجارية في دبي، مع تنسيق أعمال القواطع والأسقف والأرضيات والنجارة وأنظمة المبنى والتشطيبات النهائية ضمن النطاق المتفق عليه.',
+      quoteHelp: 'أرسل موقع العقار ومساحته ومخططه الحالي أو صوره والتعديلات المطلوبة والموعد المستهدف للإنجاز. إذا كان المكتب أو المحل التجاري قيد التشغيل، حدّد المساحات التي يجب أن تظل متاحة وقيود الدخول. تأكّد من متطلبات المالك وإدارة المبنى والموافقات اللازمة ومن المسؤول عنها قبل الاتفاق على نطاق العمل المكتوب.',
+    },
+  },
   'solar-systems': {
     en: {
       heading: 'Solar PV System Design and Installation in Dubai',
