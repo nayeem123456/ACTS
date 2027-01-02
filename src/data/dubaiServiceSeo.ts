@@ -5,6 +5,30 @@ type ServiceSeoCopy = {
 }
 
 export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSeoCopy }> = {
+  'air-conditioning': {
+    en: {
+      heading: 'Air Conditioning Installation and Servicing in Dubai',
+      description: 'ACTS supplies and installs air conditioning for Dubai villas, apartments and commercial spaces, including split, ducted and centralised systems, servicing and upgrades coordinated with electrical and civil works.',
+      quoteHelp: 'Share your property location, floor area, current AC type and whether you need a new installation, servicing or replacement. Ask which equipment, installation, testing and maintenance work is included in the quotation.',
+    },
+    ar: {
+      heading: 'تركيب وصيانة أنظمة تكييف الهواء في دبي',
+      description: 'تورد أكتس وتركّب أنظمة تكييف الهواء للفلل والشقق والمساحات التجارية في دبي، بما يشمل المكيفات المنفصلة والأنظمة ذات مجاري الهواء والأنظمة المركزية، مع أعمال الصيانة والتحديث بالتنسيق مع أعمال الكهرباء والأعمال المدنية.',
+      quoteHelp: 'أرسل موقع العقار ومساحته ونوع التكييف الحالي، وحدّد ما إذا كنت تحتاج إلى تركيب جديد أو صيانة أو استبدال. استفسر عن المعدات وأعمال التركيب والاختبار والصيانة المشمولة في عرض السعر.',
+    },
+  },
+  hvac: {
+    en: {
+      heading: 'HVAC System Design, Installation and Commissioning in Dubai',
+      description: 'ACTS coordinates heating, ventilation and air conditioning projects for Dubai commercial buildings, hotels and larger residential properties, from system design and ductwork to equipment installation, commissioning and planned maintenance.',
+      quoteHelp: 'Share the building type, floor area, existing system and drawings if available. Ask for a written scope covering equipment selection, ductwork, installation, commissioning, testing and planned maintenance, including coordination with the other building services.',
+    },
+    ar: {
+      heading: 'تصميم وتركيب وتشغيل أنظمة التدفئة والتهوية وتكييف الهواء في دبي',
+      description: 'تنسّق أكتس مشاريع أنظمة التدفئة والتهوية وتكييف الهواء (HVAC) للمباني التجارية والفنادق والمشاريع السكنية الكبيرة في دبي، من تصميم الأنظمة ومجاري الهواء إلى تركيب المعدات والتشغيل والصيانة الدورية.',
+      quoteHelp: 'أرسل نوع المبنى ومساحته والنظام القائم والمخططات إن توفّرت. اطلب نطاقاً مكتوباً يشمل اختيار المعدات ومجاري الهواء والتركيب والتشغيل والاختبار والصيانة الدورية، مع توضيح التنسيق مع خدمات المبنى الأخرى.',
+    },
+  },
   'home-automation': {
     en: {
       heading: 'Smart Home Automation Systems in Dubai',

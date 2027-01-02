@@ -46,6 +46,8 @@ export const localizedServiceRoutes = [
   { slug: 'plumbing', paths: { en: '/services/plumbing', ar: '/ar/services/plumbing' } },
   { slug: 'renovation-refurbishment', paths: { en: '/services/renovation-refurbishment', ar: '/ar/services/renovation-refurbishment' } },
   { slug: 'home-automation', paths: { en: '/services/home-automation', ar: '/ar/services/home-automation' } },
+  { slug: 'air-conditioning', paths: { en: '/services/air-conditioning', ar: '/ar/services/air-conditioning' } },
+  { slug: 'hvac', paths: { en: '/services/hvac', ar: '/ar/services/hvac' } },
   { slug: 'signboard-works', paths: { en: '/services/signboard-works', ar: '/ar/services/signboard-works' } },
 ] as const
 
