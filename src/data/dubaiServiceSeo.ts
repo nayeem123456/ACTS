@@ -5,6 +5,30 @@ type ServiceSeoCopy = {
 }
 
 export const dubaiServiceSeo: Record<string, { en: ServiceSeoCopy; ar: ServiceSeoCopy }> = {
+  'home-automation': {
+    en: {
+      heading: 'Smart Home Automation Systems in Dubai',
+      description: 'ACTS designs and installs smart home controls for Dubai villas and residences, integrating lighting automation, climate control, smart switches and panels with the electrical and renovation scope.',
+      quoteHelp: 'Share the property location, rooms, existing switches or controls, and the functions you want to automate. Ask whether the proposed system includes wiring, equipment, programming, commissioning and instructions for everyday use.',
+    },
+    ar: {
+      heading: 'أنظمة أتمتة المنازل الذكية في دبي',
+      description: 'تصمّم أكتس وتركّب أنظمة التحكم الذكي للفلل والمساكن في دبي، بما يشمل أتمتة الإضاءة والتحكم في المناخ والمفاتيح ولوحات التحكم الذكية ضمن نطاق أعمال الكهرباء والتجديد.',
+      quoteHelp: 'أرسل موقع العقار والغرف والمفاتيح أو أدوات التحكم القائمة والوظائف التي ترغب في أتمتتها. استفسر عمّا إذا كان النظام المقترح يشمل التمديدات والمعدات والبرمجة والتشغيل وشرح طريقة الاستخدام اليومي.',
+    },
+  },
+  'signboard-works': {
+    en: {
+      heading: 'Signboard Fabrication and Installation in Dubai',
+      description: 'ACTS fabricates and installs illuminated and non-illuminated signs in Dubai for commercial and residential properties, including fascia, directional and building identification signs.',
+      quoteHelp: 'Discuss the intended signage location, visibility, material and lighting needs with the team so the proposed fabrication and mounting scope fits your property.',
+    },
+    ar: {
+      heading: 'تصنيع وتركيب اللافتات في دبي',
+      description: 'تصنّع أكتس وتركّب اللافتات المضيئة وغير المضيئة للعقارات التجارية والسكنية في دبي، بما يشمل لافتات الواجهات والتوجيه وتعريف المباني.',
+      quoteHelp: 'ناقش موقع اللافتة ووضوح رؤيتها والمادة المطلوبة واحتياجات الإضاءة مع الفريق لتحديد نطاق التصنيع والتثبيت المناسب لعقارك.',
+    },
+  },
   plumbing: {
     en: {
       heading: 'Plumbing and Sanitary Installation in Dubai',

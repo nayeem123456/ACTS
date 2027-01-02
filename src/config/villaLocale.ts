@@ -45,6 +45,8 @@ export const localizedServiceRoutes = [
   { slug: 'solar-systems', paths: { en: '/services/solar-systems', ar: '/ar/services/solar-systems' } },
   { slug: 'plumbing', paths: { en: '/services/plumbing', ar: '/ar/services/plumbing' } },
   { slug: 'renovation-refurbishment', paths: { en: '/services/renovation-refurbishment', ar: '/ar/services/renovation-refurbishment' } },
+  { slug: 'home-automation', paths: { en: '/services/home-automation', ar: '/ar/services/home-automation' } },
+  { slug: 'signboard-works', paths: { en: '/services/signboard-works', ar: '/ar/services/signboard-works' } },
 ] as const
 
 export function serviceLocaleForPath(pathname: string) {

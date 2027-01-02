@@ -612,7 +612,7 @@ export function Home() {
             </Link>
 
             {/* 7. Home Automation */}
-            <Link to="/services/home-automation" className="service-card reveal-card delay-1">
+            <Link to={servicePathForLanguage('home-automation', isArabic ? 'ar' : 'en')} className="service-card reveal-card delay-1">
               <div className="service-card__img-wrap">
                 <img
                   src="/media/images/client-services/home-automation.webp"
